@@ -1,7 +1,7 @@
 {
   zramSwap = {
     enable = true;
-    memoryPercent = 50;
+    memoryPercent = 100;
     algorithm = "zstd";
     priority = 100;
   };
@@ -13,4 +13,8 @@
       priority = 10;
     }
   ];
+
+  boot.kernel.sysctl = {
+    "vm.page-cluster" = 0;
+  };
 }
