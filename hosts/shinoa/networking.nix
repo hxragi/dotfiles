@@ -3,6 +3,8 @@
   ...
 }:
 {
+  boot.kernelModules = [ "af_packet" ];
+
   networking = {
     hostName = "shinoa";
 
