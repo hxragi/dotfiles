@@ -1,10 +1,25 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   home = config.home.homeDirectory;
+  hiddenApps = [
+    "bottom"
+    "dev.zellij.Zellij"
+    "fnott"
+    "foot-server"
+    "footclient"
+    "kvantummanager"
+    "nvim"
+    "tuned-gui"
+  ];
 in
 {
   xdg = {
     enable = true;
+
+    desktopEntries = lib.genAttrs hiddenApps (name: {
+      inherit name;
+      noDisplay = true;
+    });
 
     userDirs = {
       enable = true;
