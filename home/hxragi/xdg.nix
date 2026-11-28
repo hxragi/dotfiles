@@ -28,12 +28,7 @@ in
       download = "${home}/downloads";
       pictures = "${home}/pictures";
       projects = "${home}/projects";
-      desktop = "${home}/desktop";
       documents = "${home}/documents";
-      music = "${home}/media/music";
-      videos = "${home}/media/videos";
-      publicShare = "${home}/public";
-      templates = "${home}/templates";
     };
 
     mimeApps = {
@@ -59,9 +54,6 @@ in
 
     CARGO_HOME = "${config.xdg.dataHome}/cargo";
     RUSTUP_HOME = "${config.xdg.dataHome}/rustup";
-    GOPATH = "${config.xdg.dataHome}/go";
-    NPM_CONFIG_USERCONFIG = "${config.xdg.configHome}/npm/npmrc";
-    NODE_REPL_HISTORY = "${config.xdg.stateHome}/node_repl_history";
     CUDA_CACHE_PATH = "${config.xdg.cacheHome}/nv";
     __GL_SHADER_DISK_CACHE_PATH = "${config.xdg.cacheHome}/nv";
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${config.xdg.configHome}/java";
