@@ -1,4 +1,7 @@
+{ lib, ... }:
 {
+  networking.modemmanager.enable = lib.mkForce false;
+
   services.resolved = {
     enable = true;
 

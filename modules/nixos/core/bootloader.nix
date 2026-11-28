@@ -9,5 +9,7 @@
     };
 
     binfmt.emulatedSystems = lib.mkForce [ ];
+    bcache.enable = false;
+    kexec.enable = false;
   };
 }
