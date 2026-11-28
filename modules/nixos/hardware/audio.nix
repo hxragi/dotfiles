@@ -1,6 +1,21 @@
 {
   security.rtkit.enable = true;
 
+  security.pam.loginLimits = [
+    {
+      domain = "@audio";
+      type = "-";
+      item = "rtprio";
+      value = "95";
+    }
+    {
+      domain = "@audio";
+      type = "-";
+      item = "memlock";
+      value = "unlimited";
+    }
+  ];
+
   hardware.alsa.enablePersistence = true;
 
   services.pipewire = {

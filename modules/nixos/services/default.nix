@@ -1,5 +1,6 @@
 {
   imports = [
+    ./dbus.nix
     ./gnome-keyring.nix
     ./greetd.nix
     ./logrotate.nix

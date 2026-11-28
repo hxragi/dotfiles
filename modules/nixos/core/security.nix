@@ -4,8 +4,11 @@
 }:
 {
   security = {
+    sudo.enable = false;
+    sudo-rs.enable = true;
     protectKernelImage = lib.mkForce true;
     lockKernelModules = lib.mkForce true;
+    pam.services.su.forwardXAuth = lib.mkForce false;
   };
 
   boot.kernel.sysctl = {

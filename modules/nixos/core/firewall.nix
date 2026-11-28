@@ -14,7 +14,7 @@
   ];
 
   networking = {
-    nftables.enable = false;
+    nftables.enable = true;
 
     firewall = {
       enable = true;
