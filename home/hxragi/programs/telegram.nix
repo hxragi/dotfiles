@@ -1,3 +1,3 @@
 { pkgs, ... }: {
-  home.packages = [ pkgs.telegram-desktop ];
+  home.packages = [ pkgs.materialgram ];
 }
