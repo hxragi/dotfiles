@@ -1,6 +1,10 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  ...
+}:
 let
-  inherit (config.my.theme) fonts;
+  inherit (config.my.theme) fonts wallpaper;
 in
 {
   catppuccin.hyprlock.useDefaultConfig = false;
@@ -14,10 +18,17 @@ in
       };
 
       background = [
-        {
-          monitor = "";
-          color = "$base";
-        }
+        (
+          {
+            monitor = "";
+            color = "$base";
+          }
+          // lib.optionalAttrs (wallpaper != null) {
+            path = "${wallpaper}";
+            blur_passes = 2;
+            blur_size = 5;
+          }
+        )
       ];
 
       label = [
