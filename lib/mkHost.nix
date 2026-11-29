@@ -11,6 +11,7 @@ let
     nixpkgs
     home-manager
     disko
+    impermanence
     sops-nix
     catppuccin
     niri
@@ -30,9 +31,14 @@ nixpkgs.lib.nixosSystem {
   // extraSpecialArgs;
 
   modules = [
+    (inputs.import-tree ../modules/nixos)
     ../hosts/${host}
+    (nixpkgs.lib.optionalAttrs (builtins.pathExists "${inputs.private}/hosts/${host}.nix") {
+      imports = [ "${inputs.private}/hosts/${host}.nix" ];
+    })
 
     disko.nixosModules.disko
+    impermanence.nixosModules.impermanence
     sops-nix.nixosModules.sops
     home-manager.nixosModules.home-manager
 
@@ -61,12 +67,11 @@ nixpkgs.lib.nixosSystem {
             host
             user
             ;
-          fonts = import ./fonts.nix;
-          palette = import ./palette.nix;
         }
         // extraSpecialArgs;
 
         users.${user} = import ../home/${user};
+        sharedModules = nixpkgs.lib.optional (builtins.pathExists "${inputs.private}/home/${user}.nix") "${inputs.private}/home/${user}.nix";
       };
     }
   ]

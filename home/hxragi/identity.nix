@@ -1,7 +1,8 @@
+{ user, ... }:
 {
   home = {
-    username = "hxragi";
-    homeDirectory = "/home/hxragi";
+    username = user;
+    homeDirectory = "/home/${user}";
     stateVersion = "26.05";
   };
 }

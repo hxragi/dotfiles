@@ -1,7 +1,7 @@
 {
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
-    age.keyFile = "/var/lib/sops-nix/key.txt";
+    age.keyFile = "/persist/var/lib/sops-nix/key.txt";
 
     secrets.hxragi-password.neededForUsers = true;
   };

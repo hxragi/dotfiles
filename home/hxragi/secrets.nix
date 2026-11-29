@@ -10,7 +10,7 @@
 
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
-    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+    age.keyFile = "/persist/home/${config.home.username}/.config/sops/age/keys.txt";
 
     secrets.ssh-private-key = {
       mode = "0400";

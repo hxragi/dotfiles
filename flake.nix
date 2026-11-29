@@ -39,9 +39,20 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
+    impermanence.url = "github:nix-community/impermanence";
+
+    flake-parts.url = "github:hercules-ci/flake-parts";
+
+    import-tree.url = "github:vic/import-tree";
+
+    nix-wrapper-modules = {
+      url = "github:nix-community/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    private = {
+      url = "git+ssh://git@github.com/hxragi/dotfiles-private.git";
+      flake = false;
     };
 
     helium = {
@@ -59,11 +70,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -76,73 +82,15 @@
 
   outputs =
     inputs@{
-      self,
-      nixpkgs,
-      treefmt-nix,
+      flake-parts,
+      import-tree,
       ...
     }:
-    let
-      system = "x86_64-linux";
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [
+        (import-tree ./parts)
+      ];
 
-      pkgs = nixpkgs.legacyPackages.${system};
-
-      localPkgs = pkgs.extend (import ./overlays);
-
-      devShellsPkgs = import nixpkgs {
-        inherit system;
-        overlays = [ inputs.rust-overlay.overlays.default ];
-
-        config = {
-          allowUnfree = true;
-          android_sdk.accept_license = true;
-        };
-      };
-
-      treefmtEval = treefmt-nix.lib.evalModule pkgs ./treefmt.nix;
-
-      mkHost = import ./lib/mkHost.nix { inherit inputs; };
-
-      shinoa = mkHost {
-        host = "shinoa";
-        user = "hxragi";
-      };
-    in
-    {
-      nixosConfigurations = {
-        inherit shinoa;
-      };
-
-      formatter.${system} = treefmtEval.config.build.wrapper;
-
-      checks.${system} = {
-        formatting = treefmtEval.config.build.check self;
-
-        lint =
-          pkgs.runCommand "nix-lint"
-            {
-              nativeBuildInputs = with pkgs; [
-                deadnix
-                statix
-              ];
-            }
-            ''
-              statix check ${self}
-              deadnix --fail ${self}
-
-              touch $out
-            '';
-
-        shinoa-eval = pkgs.writeText "shinoa-eval" (
-          builtins.unsafeDiscardStringContext shinoa.config.system.build.toplevel.drvPath
-        );
-      };
-
-      packages.${system} = {
-        inherit (localPkgs) dota2-mod-manager superseedr;
-      };
-
-      devShells.${system} = import ./devShells {
-        pkgs = devShellsPkgs;
-      };
+      systems = [ "x86_64-linux" ];
     };
 }

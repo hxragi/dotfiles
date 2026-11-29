@@ -1,9 +1,22 @@
-{ pkgs, ... }: {
-  programs.steam = {
-    enable = true;
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  cfg = config.my.programs.steam;
+in
+{
+  options.my.programs.steam.enable = lib.mkEnableOption "Steam";
 
-    extraCompatPackages = [
-      (pkgs.callPackage ../../../packages/proton-cachyos.nix { })
-    ];
+  config = lib.mkIf cfg.enable {
+    programs.steam = {
+      enable = true;
+
+      extraCompatPackages = [
+        (pkgs.callPackage ../../../packages/proton-cachyos.nix { })
+      ];
+    };
   };
 }

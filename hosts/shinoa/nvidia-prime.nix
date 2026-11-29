@@ -1,4 +1,6 @@
 {
+  my.hardware.nvidia.enable = true;
+
   hardware.nvidia.prime = {
     offload = {
       enable = true;

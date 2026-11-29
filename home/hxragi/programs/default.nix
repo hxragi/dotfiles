@@ -7,12 +7,13 @@
     ./bottom.nix
     ./comma.nix
     ./delta.nix
+    ./difftastic.nix
     ./direnv.nix
     ./dota2-mod-manager.nix
     ./dysk.nix
-    ./dust.nix
+    ./dua.nix
     ./equibop
-    ./eza.nix
+    ./lla.nix
     ./fd.nix
     ./fish
     ./foot
@@ -26,6 +27,7 @@
     ./neovim
     ./niri
     ./obsidian.nix
+    ./ov.nix
     ./prismlauncher.nix
     ./procs.nix
     ./ripgrep.nix
