@@ -66,7 +66,6 @@
         ".gnupg"
         ".gemini"
         ".config/antigravity"
-        ".config/dconf"
         ".config/equibop"
         ".config/net.imput.helium"
         ".config/sops"
