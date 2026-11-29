@@ -19,6 +19,7 @@ pkgs.mkShell {
     rustToolchain
     sccache
     sqlx-cli
+    bacon
   ];
 
   RUST_BACKTRACE = "1";

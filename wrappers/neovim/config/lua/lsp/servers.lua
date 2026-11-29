@@ -8,7 +8,6 @@ local servers = {
   "ruff",
   "yamlls",
   "nixd",
-  "solidity_ls",
   "forge_lsp",
 }
 

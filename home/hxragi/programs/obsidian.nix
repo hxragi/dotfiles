@@ -1,4 +1,8 @@
-{ fonts, pkgs, ... }: {
+{ config, pkgs, ... }:
+let
+  inherit (config.my.theme) fonts;
+in
+{
   catppuccin.obsidian.enable = false;
 
   programs.obsidian = {

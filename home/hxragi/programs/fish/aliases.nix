@@ -1,14 +1,15 @@
 {
   programs.fish.shellAliases = {
-    ls = "eza --icons=always --group-directories-first";
-    ll = "eza -l --icons=always --group-directories-first -g";
-    la = "eza -a --icons=always --group-directories-first";
-    lla = "eza -la --icons=always --group-directories-first -g";
-    tree = "eza --tree --icons=always";
+    ls = "command lla -g --icons --sort-dirs-first --no-dotfiles";
+    ll = "command lla -l --icons --sort-dirs-first --hide-group --no-dotfiles";
+    la = "command lla -g -a --icons --sort-dirs-first";
+    lla = "command lla -l -a --icons --sort-dirs-first --hide-group";
+    tree = "command lla -t --icons --no-dotfiles";
     cat = "bat --style=plain";
+    less = "ov";
     grep = "rg";
     find = "fd";
-    du = "dust";
+    du = "dua";
     df = "dysk";
     ps = "procs";
   };

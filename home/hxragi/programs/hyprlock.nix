@@ -1,4 +1,7 @@
-{ fonts, ... }:
+{ config, ... }:
+let
+  inherit (config.my.theme) fonts;
+in
 {
   catppuccin.hyprlock.useDefaultConfig = false;
 

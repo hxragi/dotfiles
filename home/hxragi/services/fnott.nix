@@ -1,12 +1,11 @@
 {
-  fonts,
+  config,
   lib,
-  palette,
   ...
 }:
 let
-  p = palette.mocha;
-  hex = name: "${lib.removePrefix "#" p.${name}}ff";
+  inherit (config.my.theme) fonts palette;
+  hex = name: "${lib.removePrefix "#" palette.${name}}ff";
 in
 {
   services.fnott = {

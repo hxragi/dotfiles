@@ -1,11 +1,23 @@
 {
-  boot.kernelModules = [ "overlay" ];
+  config,
+  lib,
+  ...
+}:
+let
+  cfg = config.my.virtualisation.podman;
+in
+{
+  options.my.virtualisation.podman.enable = lib.mkEnableOption "Podman container runtime";
 
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-    dockerSocket.enable = true;
+  config = lib.mkIf cfg.enable {
+    boot.kernelModules = [ "overlay" ];
 
-    defaultNetwork.settings.dns_enabled = true;
+    virtualisation.podman = {
+      enable = true;
+      dockerCompat = true;
+      dockerSocket.enable = true;
+
+      defaultNetwork.settings.dns_enabled = true;
+    };
   };
 }

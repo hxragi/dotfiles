@@ -9,7 +9,6 @@ let
     "footclient"
     "kvantummanager"
     "nvim"
-    "tuned-gui"
   ];
 in
 {
@@ -29,6 +28,11 @@ in
       pictures = "${home}/pictures";
       projects = "${home}/projects";
       documents = "${home}/documents";
+      desktop = null;
+      music = null;
+      publicShare = null;
+      templates = null;
+      videos = null;
     };
 
     mimeApps = {

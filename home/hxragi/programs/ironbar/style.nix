@@ -1,12 +1,12 @@
 {
-  fonts,
+  config,
   lib,
-  palette,
   ...
 }:
 let
+  inherit (config.my.theme) fonts palette;
   colors = lib.concatStringsSep "\n" (
-    lib.mapAttrsToList (name: hex: "@define-color ${name} ${hex};") palette.mocha
+    lib.mapAttrsToList (name: hex: "@define-color ${name} ${hex};") palette
   );
 in
 {
