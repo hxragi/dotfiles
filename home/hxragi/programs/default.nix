@@ -26,7 +26,6 @@
     ./localsend.nix
     ./neovim
     ./niri
-    ./obsidian.nix
     ./ov.nix
     ./prismlauncher.nix
     ./procs.nix

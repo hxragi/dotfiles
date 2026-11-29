@@ -13,11 +13,6 @@
           { inherit pkgs; }
           ../wrappers/neovim
         ];
-
-        fish = inputs.nix-wrapper-modules.wrappers.fish.wrap [
-          { inherit pkgs; }
-          ../wrappers/fish
-        ];
       };
     };
 }

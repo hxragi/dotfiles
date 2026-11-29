@@ -25,11 +25,11 @@ in
       createDirectories = true;
 
       download = "${home}/downloads";
-      pictures = "${home}/pictures";
       projects = "${home}/projects";
       documents = "${home}/documents";
       desktop = null;
       music = null;
+      pictures = null;
       publicShare = null;
       templates = null;
       videos = null;
