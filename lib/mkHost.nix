@@ -17,7 +17,6 @@ let
     niri
     nur
     helium
-    obsidian-extensions
     ironbar
     nix-cachyos-kernel
     ;
@@ -49,7 +48,6 @@ nixpkgs.lib.nixosSystem {
         niri.overlays.niri
         nur.overlays.default
         helium.overlays.default
-        obsidian-extensions.overlays.default
         nix-cachyos-kernel.overlays.pinned
         (import ../overlays)
       ];

@@ -64,6 +64,10 @@
               fzf
               shfmt
               selene
+              stylua
+              nixfmt
+              yamlfmt
+              taplo
             ]
           ))
         ];
