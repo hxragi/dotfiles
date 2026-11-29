@@ -11,6 +11,12 @@
     pam.services.su.forwardXAuth = lib.mkForce false;
   };
 
+  boot.kernelModules = [
+    "usb_storage"
+    "uas"
+    "sd_mod"
+  ];
+
   boot.kernel.sysctl = {
     "kernel.kptr_restrict" = 2;
     "kernel.dmesg_restrict" = 1;
