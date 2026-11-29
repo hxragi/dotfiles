@@ -30,6 +30,8 @@
       fzf-lua
       nvim-tree-lua
       conform-nvim
+      neorg
+      img-clip-nvim
       (nvim-treesitter.withPlugins (
         parsers: with parsers; [
           bash
@@ -68,6 +70,7 @@
               nixfmt
               yamlfmt
               taplo
+              wl-clipboard
             ]
           ))
         ];
