@@ -12,7 +12,6 @@ in
   config = lib.mkIf cfg.enable {
     security.rtkit.enable = true;
 
-    # Allow @audio to acquire RT priorities directly via PAM without rtkit's 200ms RTTIME SIGKILL cap.
     security.pam.loginLimits = [
       {
         domain = "@audio";
