@@ -1,4 +1,10 @@
-{ ironbar, lib, config, ... }: {
+{
+  ironbar,
+  lib,
+  config,
+  ...
+}:
+{
   imports = [
     ironbar.homeManagerModules.default
     ./config.nix
