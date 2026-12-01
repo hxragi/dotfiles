@@ -12,10 +12,10 @@
     before = [ "sysroot.mount" ];
     unitConfig.DefaultDependencies = "no";
     serviceConfig.Type = "oneshot";
-    path = with pkgs; [
-      btrfs-progs
-      coreutils
-      util-linux
+    path = [
+      pkgs.btrfs-progs
+      pkgs.coreutils
+      pkgs.util-linux
     ];
     script = ''
       mkdir -p /btrfs_tmp
@@ -99,6 +99,8 @@
   };
 
   systemd.tmpfiles.rules = [
+    "d /persist/swap 0700 root root -"
+    "h /persist/swap - - - - +C"
     "d /persist/torrents 0755 ${user} users -"
     "h /persist/torrents - - - - +C"
     "d /persist/steam/shadercache 0755 ${user} users -"

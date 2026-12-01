@@ -8,7 +8,7 @@
 
   swapDevices = [
     {
-      device = "/swapfile";
+      device = "/persist/swap/swapfile";
       size = 8192;
       priority = 10;
     }
