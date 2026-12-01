@@ -12,7 +12,12 @@
 
     palette = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
-      default = (import ../../../lib/palette.nix).${config.catppuccin.flavor};
+      default =
+        let
+          palettes = import ../../../lib/palette.nix;
+        in
+        palettes.${config.catppuccin.flavor} or palettes.mocha;
+      description = "Catppuccin color palette for the active flavor (currently only mocha is defined in lib/palette.nix; falls back to mocha).";
     };
 
     wallpaper = lib.mkOption {
