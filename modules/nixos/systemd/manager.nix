@@ -1,6 +1,6 @@
 {
   systemd.settings.Manager = {
-    DefaultMemoryAccounting = false;
+    DefaultMemoryAccounting = true;
     DefaultTasksAccounting = false;
     DefaultIOAccounting = false;
     DefaultIPAccounting = false;
