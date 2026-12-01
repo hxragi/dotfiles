@@ -15,7 +15,7 @@ in
       enable = true;
 
       extraCompatPackages = [
-        (pkgs.callPackage ../../../packages/proton-cachyos.nix { })
+        pkgs.proton-cachyos
       ];
     };
   };
