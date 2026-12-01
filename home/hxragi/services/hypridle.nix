@@ -1,13 +1,14 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
 let
-  niri = "${config.programs.niri.package}/bin/niri";
-  hyprlock = "${pkgs.hyprlock}/bin/hyprlock";
-  pidof = "${pkgs.procps}/bin/pidof";
-  loginctl = "${pkgs.systemd}/bin/loginctl";
+  niri = lib.getExe config.programs.niri.package;
+  hyprlock = lib.getExe pkgs.hyprlock;
+  pidof = lib.getExe' pkgs.procps "pidof";
+  loginctl = lib.getExe' pkgs.systemd "loginctl";
 in
 {
   services.hypridle = {

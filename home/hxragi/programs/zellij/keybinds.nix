@@ -1,4 +1,4 @@
-{
+{ lib, ... }: {
   programs.zellij.extraConfig = ''
     keybinds {
       normal {
@@ -11,15 +11,9 @@
       }
 
       shared_except "locked" {
-        bind "Alt 1" { GoToTab 1; SwitchToMode "Normal"; }
-        bind "Alt 2" { GoToTab 2; SwitchToMode "Normal"; }
-        bind "Alt 3" { GoToTab 3; SwitchToMode "Normal"; }
-        bind "Alt 4" { GoToTab 4; SwitchToMode "Normal"; }
-        bind "Alt 5" { GoToTab 5; SwitchToMode "Normal"; }
-        bind "Alt 6" { GoToTab 6; SwitchToMode "Normal"; }
-        bind "Alt 7" { GoToTab 7; SwitchToMode "Normal"; }
-        bind "Alt 8" { GoToTab 8; SwitchToMode "Normal"; }
-        bind "Alt 9" { GoToTab 9; SwitchToMode "Normal"; }
+        ${lib.concatMapStringsSep "\n" (n: ''
+          bind "Alt ${toString n}" { GoToTab ${toString n}; SwitchToMode "Normal"; }
+        '') (lib.range 1 9)}
       }
     }
   '';

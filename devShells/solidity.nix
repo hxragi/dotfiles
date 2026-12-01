@@ -1,8 +1,8 @@
 { pkgs }:
 pkgs.mkShell {
-  packages = with pkgs; [
-    foundry
-    solc
-    slither-analyzer
+  packages = [
+    pkgs.foundry
+    pkgs.solc
+    pkgs.slither-analyzer
   ];
 }

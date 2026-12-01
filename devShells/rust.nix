@@ -9,23 +9,23 @@ let
   };
 in
 pkgs.mkShell {
-  packages = with pkgs; [
-    (cargo-llvm-cov.overrideAttrs {
+  packages = [
+    (pkgs.cargo-llvm-cov.overrideAttrs {
       doCheck = false;
     })
-    cargo-nextest
-    clang
-    wild
+    pkgs.cargo-nextest
+    pkgs.clang
+    pkgs.wild
     rustToolchain
-    sccache
-    sqlx-cli
-    bacon
+    pkgs.sccache
+    pkgs.sqlx-cli
+    pkgs.bacon
   ];
 
   RUST_BACKTRACE = "1";
-  RUSTFLAGS = "-C linker=${pkgs.clang}/bin/clang -C link-arg=--ld-path=${pkgs.wild}/bin/wild";
-  RUSTC_WRAPPER = "${pkgs.sccache}/bin/sccache";
+  RUSTFLAGS = "-C linker=${pkgs.lib.getExe pkgs.clang} -C link-arg=--ld-path=${pkgs.lib.getExe pkgs.wild}";
+  RUSTC_WRAPPER = pkgs.lib.getExe pkgs.sccache;
 
-  LLVM_COV = "${pkgs.llvmPackages_22.llvm}/bin/llvm-cov";
-  LLVM_PROFDATA = "${pkgs.llvmPackages_22.llvm}/bin/llvm-profdata";
+  LLVM_COV = pkgs.lib.getExe' pkgs.llvmPackages.llvm "llvm-cov";
+  LLVM_PROFDATA = pkgs.lib.getExe' pkgs.llvmPackages.llvm "llvm-profdata";
 }
