@@ -16,11 +16,6 @@
   networking = {
     nftables.enable = true;
 
-    firewall = {
-      enable = true;
-
-      allowedTCPPorts = [ 53317 ];
-      allowedUDPPorts = [ 53317 ];
-    };
+    firewall.enable = true;
   };
 }
