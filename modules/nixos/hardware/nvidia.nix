@@ -16,7 +16,7 @@ in
       powerManagement.enable = true;
     };
 
-    boot.initrd.kernelModules = [
+    boot.kernelModules = [
       "nvidia"
     ];
 
