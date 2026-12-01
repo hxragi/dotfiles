@@ -13,6 +13,7 @@
   ];
 
   my = {
+    desktop.enable = true;
     hardware = {
       audio.enable = true;
       bluetooth.enable = true;
@@ -21,6 +22,7 @@
     programs = {
       battlenet.enable = true;
       gamemode.enable = true;
+      localsend.enable = true;
       steam.enable = true;
     };
     services.tailscale.enable = true;

@@ -1,10 +1,19 @@
-{ lib, ... }: {
-  services = {
-    graphical-desktop.enable = lib.mkForce false;
-    orca.enable = lib.mkForce false;
-    speechd.enable = lib.mkForce false;
-  };
+{
+  config,
+  lib,
+  ...
+}:
+{
+  options.my.desktop.enable = lib.mkEnableOption "desktop environment";
 
-  fonts.enableDefaultPackages = lib.mkForce false;
-  i18n.inputMethod.enable = false;
+  config = lib.mkIf config.my.desktop.enable {
+    services = {
+      graphical-desktop.enable = lib.mkForce false;
+      orca.enable = lib.mkForce false;
+      speechd.enable = lib.mkForce false;
+    };
+
+    fonts.enableDefaultPackages = lib.mkForce false;
+    i18n.inputMethod.enable = false;
+  };
 }
