@@ -4,7 +4,7 @@
   pkgs,
   ...
 }:
-{
+lib.mkIf config.my.desktop.enable {
   xdg.portal = {
     enable = true;
     wlr.enable = false;

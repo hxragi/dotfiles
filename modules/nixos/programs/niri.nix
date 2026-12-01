@@ -1,5 +1,7 @@
 {
+  config,
   inputs,
+  lib,
   ...
 }:
 {
@@ -7,5 +9,7 @@
     inputs.niri.nixosModules.niri
   ];
 
-  programs.niri.enable = true;
+  config = lib.mkIf config.my.desktop.enable {
+    programs.niri.enable = true;
+  };
 }
