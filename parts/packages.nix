@@ -7,7 +7,7 @@
     in
     {
       packages = {
-        inherit (localPkgs) dota2-mod-manager superseedr;
+        inherit (localPkgs) battlenet dota2-mod-manager superseedr;
 
         neovim = inputs.nix-wrapper-modules.wrappers.neovim.wrap [
           { inherit pkgs; }
