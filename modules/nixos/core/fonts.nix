@@ -1,8 +1,8 @@
 { pkgs, ... }: {
-  fonts.packages = with pkgs; [
-    noto-fonts
-    noto-fonts-color-emoji
-    jetbrains-mono
-    nerd-fonts.jetbrains-mono
+  fonts.packages = [
+    pkgs.noto-fonts
+    pkgs.noto-fonts-color-emoji
+    pkgs.jetbrains-mono
+    pkgs.nerd-fonts.jetbrains-mono
   ];
 }
