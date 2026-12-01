@@ -17,38 +17,36 @@
       ];
     };
 
-    specs.general = with pkgs.vimPlugins; [
-      catppuccin-nvim
-      direnv-nvim
-      nvim-autopairs
-      blink-cmp
-      cord-nvim
-      nvim-lspconfig
-      mini-statusline
-      fidget-nvim
-      mini-tabline
-      fzf-lua
-      nvim-tree-lua
-      conform-nvim
-      neorg
-      img-clip-nvim
-      (nvim-treesitter.withPlugins (
-        parsers: with parsers; [
-          bash
-          java
-          lua
-          markdown
-          markdown_inline
-          nix
-          python
-          rust
-          solidity
-          toml
-          vim
-          vimdoc
-          yaml
-        ]
-      ))
+    specs.general = [
+      pkgs.vimPlugins.catppuccin-nvim
+      pkgs.vimPlugins.direnv-nvim
+      pkgs.vimPlugins.nvim-autopairs
+      pkgs.vimPlugins.blink-cmp
+      pkgs.vimPlugins.cord-nvim
+      pkgs.vimPlugins.nvim-lspconfig
+      pkgs.vimPlugins.mini-statusline
+      pkgs.vimPlugins.fidget-nvim
+      pkgs.vimPlugins.mini-tabline
+      pkgs.vimPlugins.fzf-lua
+      pkgs.vimPlugins.nvim-tree-lua
+      pkgs.vimPlugins.conform-nvim
+      pkgs.vimPlugins.neorg
+      pkgs.vimPlugins.img-clip-nvim
+      (pkgs.vimPlugins.nvim-treesitter.withPlugins (parsers: [
+        parsers.bash
+        parsers.java
+        parsers.lua
+        parsers.markdown
+        parsers.markdown_inline
+        parsers.nix
+        parsers.python
+        parsers.rust
+        parsers.solidity
+        parsers.toml
+        parsers.vim
+        parsers.vimdoc
+        parsers.yaml
+      ]))
     ];
 
     suffixVar = [
@@ -57,22 +55,18 @@
         data = [
           "PATH"
           ":"
-          (lib.makeBinPath (
-            with pkgs;
-            [
-              lua-language-server
-              yaml-language-server
-              nixd
-              fzf
-              shfmt
-              selene
-              stylua
-              nixfmt
-              yamlfmt
-              taplo
-              wl-clipboard
-            ]
-          ))
+          (lib.makeBinPath [
+            pkgs.lua-language-server
+            pkgs.yaml-language-server
+            pkgs.nixd
+            pkgs.fzf
+            pkgs.shfmt
+            pkgs.stylua
+            pkgs.nixfmt
+            pkgs.yamlfmt
+            pkgs.taplo
+            pkgs.wl-clipboard
+          ])
         ];
       }
     ];
