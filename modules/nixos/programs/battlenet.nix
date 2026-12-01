@@ -6,7 +6,6 @@
 }:
 let
   cfg = config.my.programs.battlenet;
-  protonCachyos = pkgs.callPackage ../../../packages/proton-cachyos.nix { };
 
   battlenet = pkgs.writeShellScriptBin "battlenet" ''
     set -euo pipefail
@@ -14,7 +13,7 @@ let
     export WINEPREFIX="''${XDG_DATA_HOME:-$HOME/.local/share}/battlenet"
     export GAMEID="umu-battlenet"
     export STORE="battlenet"
-    export PROTONPATH="${protonCachyos.steamcompattool}"
+    export PROTONPATH="${pkgs.proton-cachyos.steamcompattool}"
     export WINE_SIMULATE_WRITECOPY="1"
 
     bnet_exe="$WINEPREFIX/drive_c/Program Files (x86)/Battle.net/Battle.net.exe"
@@ -50,7 +49,7 @@ let
   };
 in
 {
-  options.my.programs.battlenet.enable = lib.mkEnableOption "Battle.net (umu-launcher + Proton-CachyOS wrapper)";
+  options.my.programs.battlenet.enable = lib.mkEnableOption "Battle.net";
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [
