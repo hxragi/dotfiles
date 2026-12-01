@@ -1,22 +1,16 @@
-{ lib, ... }:
+{ lib, config, ... }:
 let
   units = [
     "dbus-org.bluez.obex.service"
     "obex.service"
     "xdg-document-portal.service"
   ];
+
+  maskedUnit = unit: "systemd/user/${unit}";
+  maskUnit = _: {
+    source = config.lib.file.mkOutOfStoreSymlink "/dev/null";
+  };
 in
 {
-  home.activation.maskUnits =
-    lib.hm.dag.entryAfter [ "writeBoundary" ] (
-      lib.concatMapStrings (unit: ''
-        mkdir -p "$HOME/.config/systemd/user"
-        if [[ -e "$HOME/.config/systemd/user/${unit}" && ! -L "$HOME/.config/systemd/user/${unit}" ]]; then
-          run rm -f "$HOME/.config/systemd/user/${unit}"
-        fi
-        if [[ ! -e "$HOME/.config/systemd/user/${unit}" ]]; then
-          run ln -s /dev/null "$HOME/.config/systemd/user/${unit}"
-        fi
-      '') units
-    );
+  xdg.configFile = lib.genAttrs (map maskedUnit units) maskUnit;
 }
