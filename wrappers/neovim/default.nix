@@ -56,15 +56,7 @@
           "PATH"
           ":"
           (lib.makeBinPath [
-            pkgs.lua-language-server
-            pkgs.yaml-language-server
-            pkgs.nixd
             pkgs.fzf
-            pkgs.shfmt
-            pkgs.stylua
-            pkgs.nixfmt
-            pkgs.yamlfmt
-            pkgs.taplo
             pkgs.wl-clipboard
           ])
         ];
