@@ -7,7 +7,6 @@
     ./bottom.nix
     ./comma.nix
     ./delta.nix
-    ./difftastic.nix
     ./direnv.nix
     ./dota2-mod-manager.nix
     ./dysk.nix
@@ -21,7 +20,6 @@
     ./helium
     ./hyprlock.nix
     ./ironbar
-    ./just.nix
     ./localsend.nix
     ./neovim
     ./niri
@@ -29,7 +27,6 @@
     ./prismlauncher.nix
     ./procs.nix
     ./ripgrep.nix
-    ./scc.nix
     ./superseedr.nix
     ./telegram.nix
     ./vesktop
