@@ -1,5 +1,9 @@
 { pkgs }:
 let
+  dotfiles = import ./dotfiles.nix {
+    inherit pkgs;
+  };
+
   rust = import ./rust.nix {
     inherit pkgs;
   };
@@ -22,6 +26,7 @@ let
 in
 {
   inherit
+    dotfiles
     rust
     java
     python
@@ -29,5 +34,5 @@ in
     pentest
     ;
 
-  default = rust;
+  default = dotfiles;
 }
