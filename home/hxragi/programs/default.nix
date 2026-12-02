@@ -12,7 +12,6 @@
     ./dota2-mod-manager.nix
     ./dysk.nix
     ./dua.nix
-    ./equibop
     ./lla.nix
     ./fd.nix
     ./fish
@@ -33,6 +32,7 @@
     ./scc.nix
     ./superseedr.nix
     ./telegram.nix
+    ./vesktop
     ./wl-clipboard.nix
     ./xwayland-satellite.nix
     ./zellij

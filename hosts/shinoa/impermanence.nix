@@ -67,7 +67,7 @@
         ".gnupg"
         ".gemini"
         ".config/antigravity"
-        ".config/equibop"
+        ".config/vesktop"
         ".config/net.imput.helium"
         ".config/sops"
         ".local/share/PrismLauncher"

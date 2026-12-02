@@ -1,6 +1,6 @@
 {
   imports = [
-    ./equibop.nix
+    ./vesktop.nix
     ./settings.nix
   ];
 }
