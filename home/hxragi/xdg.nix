@@ -4,7 +4,6 @@ let
   hiddenApps = [
     "auto-cpufreq-gtk"
     "bottom"
-    "dev.zellij.Zellij"
     "fnott"
     "foot-server"
     "footclient"

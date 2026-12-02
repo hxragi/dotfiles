@@ -1,6 +1,15 @@
+{ pkgs, ... }:
 {
   programs.zellij = {
     enable = true;
+    package = pkgs.symlinkJoin {
+      inherit (pkgs.zellij) pname version meta;
+      name = "zellij-${pkgs.zellij.version}";
+      paths = [ pkgs.zellij ];
+      postBuild = ''
+        rm -rf $out/bin/zellij-terminal $out/share/applications $out/share/metainfo $out/share/icons
+      '';
+    };
     enableFishIntegration = false;
 
     settings = {
