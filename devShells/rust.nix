@@ -10,9 +10,7 @@ let
 in
 pkgs.mkShell {
   packages = [
-    (pkgs.cargo-llvm-cov.overrideAttrs {
-      doCheck = false;
-    })
+    pkgs.cargo-llvm-cov
     pkgs.cargo-nextest
     pkgs.clang
     pkgs.wild
