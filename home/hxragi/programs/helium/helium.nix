@@ -21,13 +21,17 @@ in
     mkdir -p "$(dirname "$prefs")"
     if [ -f "$prefs" ]; then
       tmp="$(mktemp)"
-      ${pkgs.jq}/bin/jq -c '
-        .ntp.shortcust_visible = false
+      if ${pkgs.jq}/bin/jq -c '
+        .ntp.shortcuts_visible = false
         | .ntp.personal_shortcuts_visible = false
         | .ntp.custom_links_visible = false
-      ' "$prefs" > "$tmp" && mv "$tmp" "$prefs"
+      ' "$prefs" > "$tmp"; then
+        mv "$tmp" "$prefs"
+      else
+        rm -f "$tmp"
+      fi
     else
-      printf '{"ntp":{"shortcust_visible":false,"personal_shortcuts_visible":false,"custom_links_visible":false}}\n' > "$prefs"
+      printf '{"ntp":{"shortcuts_visible":false,"personal_shortcuts_visible":false,"custom_links_visible":false}}\n' > "$prefs"
     fi
   '';
 }

@@ -11,7 +11,11 @@ in
   options.my.virtualisation.podman.enable = lib.mkEnableOption "Podman container runtime";
 
   config = lib.mkIf cfg.enable {
-    boot.kernelModules = [ "overlay" ];
+    boot.kernelModules = [
+      "bridge"
+      "overlay"
+      "veth"
+    ];
 
     virtualisation.podman = {
       enable = true;
