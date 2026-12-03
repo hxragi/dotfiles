@@ -5,6 +5,7 @@ opt.relativenumber = true
 opt.showcmd = true
 opt.signcolumn = "yes"
 opt.laststatus = 3
+opt.cmdheight = 0
 opt.scrolloff = 8
 opt.termguicolors = true
 opt.fillchars = { eob = " " }
@@ -43,4 +44,8 @@ vim.g.loaded_ruby_provider = 0
 
 vim.diagnostic.config({ virtual_text = true })
 vim.lsp.log.set_level("warn")
-require("vim._core.ui2").enable({})
+require("vim._core.ui2").enable({
+  msg = {
+    targets = "msg",
+  },
+})
