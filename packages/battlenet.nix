@@ -7,6 +7,7 @@
   curl,
   umu-launcher,
   proton-cachyos,
+  gamemode,
 }:
 let
   script = writeShellScriptBin "battlenet" ''
@@ -18,6 +19,8 @@ let
     export PROTONPATH="${proton-cachyos.steamcompattool}"
     export WINE_SIMULATE_WRITECOPY="1"
     export PROTON_USE_XALIA="0"
+    export PROTON_ENABLE_WAYLAND="1"
+    export PROTON_LOG="0"
 
     bnet_exe="$WINEPREFIX/drive_c/Program Files (x86)/Battle.net/Battle.net.exe"
     bnet_launcher="$WINEPREFIX/drive_c/Program Files (x86)/Battle.net/Battle.net Launcher.exe"
@@ -35,10 +38,10 @@ let
     fi
 
     if [ -e "$bnet_launcher" ]; then
-      exec ${lib.getExe' umu-launcher "umu-run"} "$bnet_launcher" "$@"
+      exec ${lib.getExe' gamemode "gamemoderun"} ${lib.getExe' umu-launcher "umu-run"} "$bnet_launcher" --in-process-gpu "$@"
     fi
 
-    exec ${lib.getExe' umu-launcher "umu-run"} "$bnet_exe" "$@"
+    exec ${lib.getExe' gamemode "gamemoderun"} ${lib.getExe' umu-launcher "umu-run"} "$bnet_exe" --in-process-gpu "$@"
   '';
 
   desktopItem = makeDesktopItem {
