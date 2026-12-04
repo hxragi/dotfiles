@@ -17,6 +17,7 @@ let
     export STORE="battlenet"
     export PROTONPATH="${proton-cachyos.steamcompattool}"
     export WINE_SIMULATE_WRITECOPY="1"
+    export PROTON_USE_XALIA="0"
 
     bnet_exe="$WINEPREFIX/drive_c/Program Files (x86)/Battle.net/Battle.net.exe"
     bnet_launcher="$WINEPREFIX/drive_c/Program Files (x86)/Battle.net/Battle.net Launcher.exe"
