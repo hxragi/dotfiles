@@ -16,15 +16,5 @@
 
       clip-to-geometry = true;
     }
-    {
-      matches = [
-        {
-          app-id = "^steam_app_battlenet$";
-          title = "^World of Warcraft$";
-        }
-      ];
-      open-maximized = false;
-      open-fullscreen = true;
-    }
   ];
 }
