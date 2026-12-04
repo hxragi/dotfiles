@@ -1,7 +1,4 @@
-{ config, ... }:
 {
-  home.file."${config.xdg.configHome}/vesktop/settings.json".force = true;
-
   programs.vesktop = {
     settings = {
       minimizeToTray = true;
@@ -14,7 +11,6 @@
         VolumeBooster.enabled = true;
         FakeNitro.enabled = true;
         ShowHiddenChannels.enabled = true;
-        FillerWordsWarning.enabled = true;
       };
     };
   };
