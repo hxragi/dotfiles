@@ -42,7 +42,7 @@ nixpkgs.lib.nixosSystem {
         niri.overlays.niri
         helium.overlays.default
         nix-cachyos-kernel.overlays.pinned
-        (import ../overlays)
+        inputs.self.overlays.default
       ];
 
       home-manager = {
