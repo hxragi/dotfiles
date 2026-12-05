@@ -22,8 +22,8 @@
 
         perSystem =
           { pkgs, system, ... }:
-          let
-            devShellsPkgs = import inputs.nixpkgs {
+          {
+            _module.args.pkgs = import inputs.nixpkgs {
               inherit system;
               overlays = [ inputs.rust-overlay.overlays.default ];
 
@@ -32,12 +32,11 @@
                 android_sdk.accept_license = true;
               };
             };
-          in
-          {
+
             treefmt = import ../treefmt.nix;
 
             devShells = import ../devShells {
-              pkgs = devShellsPkgs;
+              inherit pkgs;
             };
 
             checks.shinoa-eval = pkgs.writeText "shinoa-eval" (

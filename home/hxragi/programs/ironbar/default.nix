@@ -1,12 +1,12 @@
 {
-  ironbar,
+  inputs,
   lib,
   config,
   ...
 }:
 {
   imports = [
-    ironbar.homeManagerModules.default
+    inputs.ironbar.homeManagerModules.default
     ./config.nix
     ./style.nix
   ];

@@ -1,10 +1,10 @@
 {
-  catppuccin,
+  inputs,
   ...
 }:
 {
   imports = [
-    catppuccin.homeModules.catppuccin
+    inputs.catppuccin.homeModules.catppuccin
   ];
   home.pointerCursor.enable = true;
   catppuccin = {
