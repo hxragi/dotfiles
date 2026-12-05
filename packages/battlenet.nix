@@ -7,7 +7,6 @@
   curl,
   umu-launcher,
   proton-cachyos,
-  gamemode,
 }:
 let
   script = writeShellScriptBin "battlenet" ''
@@ -38,10 +37,10 @@ let
     fi
 
     if [ -e "$bnet_launcher" ]; then
-      exec ${lib.getExe' gamemode "gamemoderun"} ${lib.getExe' umu-launcher "umu-run"} "$bnet_launcher" --in-process-gpu "$@"
+      exec ${lib.getExe' umu-launcher "umu-run"} "$bnet_launcher" --in-process-gpu "$@"
     fi
 
-    exec ${lib.getExe' gamemode "gamemoderun"} ${lib.getExe' umu-launcher "umu-run"} "$bnet_exe" --in-process-gpu "$@"
+    exec ${lib.getExe' umu-launcher "umu-run"} "$bnet_exe" --in-process-gpu "$@"
   '';
 
   desktopItem = makeDesktopItem {
