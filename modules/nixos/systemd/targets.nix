@@ -1,3 +1,0 @@
-{
-  systemd.targets.getty.wants = [ ];
-}
