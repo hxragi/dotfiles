@@ -28,7 +28,7 @@
       ];
     };
     configPackages = [
-      (pkgs.writeTextDir "share/pipewire/filter-chain.conf.d/10-fifine-rnnoise.conf" (
+      (pkgs.writeTextDir "share/pipewire/filter-chain.conf.d/10-fifine-deepfilternet.conf" (
         builtins.toJSON {
           "context.modules" = [
             {
@@ -40,14 +40,9 @@
                   nodes = [
                     {
                       type = "ladspa";
-                      name = "rnnoise";
-                      plugin = "${pkgs.rnnoise-plugin}/lib/ladspa/librnnoise_ladspa.so";
-                      label = "noise_suppressor_mono";
-                      control = {
-                        "VAD Threshold (%)" = 25.0;
-                        "VAD Grace Period (ms)" = 250;
-                        "Retroactive VAD Grace (ms)" = 20;
-                      };
+                      name = "deepfilter";
+                      plugin = "${pkgs.deepfilternet}/lib/ladspa/libdeep_filter_ladspa.so";
+                      label = "deep_filter_mono";
                     }
                     {
                       type = "builtin";
@@ -60,15 +55,15 @@
                   ];
                   links = [
                     {
-                      output = "rnnoise:Output";
+                      output = "deepfilter:Audio Out";
                       input = "gain:In 1";
                     }
                   ];
-                  inputs = [ "rnnoise:Input" ];
+                  inputs = [ "deepfilter:Audio In" ];
                   outputs = [ "gain:Out" ];
                 };
                 "capture.props" = {
-                  "node.name" = "capture.rnnoise_source";
+                  "node.name" = "capture.deepfilternet_source";
                   "node.passive" = true;
                   "audio.channels" = 1;
                   "audio.position" = [ "MONO" ];
@@ -77,7 +72,7 @@
                   "target.object" = "alsa_input.usb-3142_Fifine_Microphone-00.mono-fallback";
                 };
                 "playback.props" = {
-                  "node.name" = "rnnoise_source";
+                  "node.name" = "deepfilternet_source";
                   "media.class" = "Audio/Source";
                   "audio.channels" = 1;
                   "audio.position" = [ "MONO" ];
@@ -93,8 +88,8 @@
     ];
   };
 
-  systemd.user.services.fifine-rnnoise = {
-    description = "Fifine RNNoise PipeWire Filter Chain";
+  systemd.user.services.fifine-deepfilternet = {
+    description = "Fifine DeepFilterNet PipeWire Filter Chain";
     after = [ "pipewire.service" ];
     requires = [ "pipewire.service" ];
     partOf = [ "pipewire.service" ];
