@@ -21,7 +21,6 @@
     laptop.enable = true;
     programs = {
       battlenet.enable = true;
-      gamemode.enable = true;
       localsend.enable = true;
       steam.enable = true;
     };
