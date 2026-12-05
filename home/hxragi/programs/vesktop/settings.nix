@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   programs.vesktop = {
     settings = {
@@ -14,4 +15,8 @@
       };
     };
   };
+
+  # Vesktop rewrites these files at runtime, which otherwise collides with hm-bak on switch.
+  home.file."${config.xdg.configHome}/vesktop/settings.json".force = true;
+  home.file."${config.xdg.configHome}/vesktop/settings/settings.json".force = true;
 }
