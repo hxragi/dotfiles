@@ -25,7 +25,6 @@
     ./niri
     ./ov.nix
     ./prismlauncher.nix
-    ./procs.nix
     ./ripgrep.nix
     ./superseedr.nix
     ./telegram.nix

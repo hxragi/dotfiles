@@ -11,6 +11,5 @@
     find = "fd";
     du = "dua";
     df = "dysk";
-    ps = "procs";
   };
 }
