@@ -1,6 +1,8 @@
 {
   imports = [
+    ./btrfs.nix
     ./fifine.nix
+    ./graphics.nix
     ./hardware.nix
     ./impermanence.nix
     ./kernel.nix

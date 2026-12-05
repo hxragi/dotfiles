@@ -6,8 +6,6 @@
   boot.kernelModules = [ "af_packet" ];
 
   networking = {
-    hostName = "shinoa";
-
     networkmanager.enable = lib.mkForce false;
     dhcpcd.enable = lib.mkForce false;
 
