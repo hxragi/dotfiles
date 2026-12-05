@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    dota2-mod-manager
+  home.packages = [
+    pkgs.dota2-mod-manager
   ];
 }

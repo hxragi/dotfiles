@@ -9,15 +9,15 @@
     ./delta.nix
     ./direnv.nix
     ./dota2-mod-manager.nix
-    ./dysk.nix
     ./dua.nix
+    ./dysk.nix
     ./eza.nix
     ./fd.nix
     ./fish
-    ./foot
-    ./fuzzel
-    ./git
-    ./helium
+    ./foot.nix
+    ./fuzzel.nix
+    ./git.nix
+    ./helium.nix
     ./hyprlock.nix
     ./ironbar
     ./localsend.nix
@@ -28,10 +28,10 @@
     ./ripgrep.nix
     ./superseedr.nix
     ./telegram.nix
-    ./vesktop
+    ./vesktop.nix
     ./wl-clipboard.nix
     ./xwayland-satellite.nix
-    ./zellij
+    ./zellij.nix
     ./zoxide.nix
   ];
 }

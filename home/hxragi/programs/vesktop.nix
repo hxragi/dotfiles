@@ -1,18 +1,18 @@
 { config, ... }:
 {
   programs.vesktop = {
+    enable = true;
+
     settings = {
       minimizeToTray = true;
       discordBranch = "stable";
       arRPC = true;
     };
 
-    vencord.settings = {
-      plugins = {
-        VolumeBooster.enabled = true;
-        FakeNitro.enabled = true;
-        ShowHiddenChannels.enabled = true;
-      };
+    vencord.settings.plugins = {
+      VolumeBooster.enabled = true;
+      FakeNitro.enabled = true;
+      ShowHiddenChannels.enabled = true;
     };
   };
 

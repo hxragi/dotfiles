@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   programs.zellij = {
     enable = true;
@@ -23,6 +23,25 @@
       scrollback_lines_to_serialize = 10000;
       show_startup_tips = false;
     };
+
+    extraConfig = ''
+      keybinds {
+        normal {
+          bind "Ctrl a" { SwitchToMode "Tmux"; }
+        }
+
+        tmux {
+          bind "Ctrl a" { Write 1; SwitchToMode "Normal"; }
+          bind "Esc" { SwitchToMode "Normal"; }
+        }
+
+        shared_except "locked" {
+          ${lib.concatMapStringsSep "\n" (n: ''
+            bind "Alt ${toString n}" { GoToTab ${toString n}; SwitchToMode "Normal"; }
+          '') (lib.range 1 9)}
+        }
+      }
+    '';
   };
 
   xdg.dataFile."zellij/desktop_integration.json".text = builtins.toJSON {
