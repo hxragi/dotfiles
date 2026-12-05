@@ -13,11 +13,8 @@ let
     disko
     impermanence
     sops-nix
-    catppuccin
     niri
-    nur
     helium
-    ironbar
     nix-cachyos-kernel
     ;
 in
@@ -46,7 +43,6 @@ nixpkgs.lib.nixosSystem {
 
       nixpkgs.overlays = [
         niri.overlays.niri
-        nur.overlays.default
         helium.overlays.default
         nix-cachyos-kernel.overlays.pinned
         (import ../overlays)
@@ -60,8 +56,6 @@ nixpkgs.lib.nixosSystem {
         extraSpecialArgs = {
           inherit
             inputs
-            catppuccin
-            ironbar
             host
             user
             ;
