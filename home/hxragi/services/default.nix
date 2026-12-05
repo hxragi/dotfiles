@@ -2,7 +2,7 @@
   imports = [
     ./swaybg.nix
     ./fnott.nix
-    ./hypridle.nix
+    ./stasis.nix
     ./systemd
   ];
 }
