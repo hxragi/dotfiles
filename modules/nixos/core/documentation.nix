@@ -7,14 +7,34 @@ let
   prev-module = pkgs.path + /nixos/modules/config/system-path.nix;
   prev-system-path = (import prev-module args).config.system.path;
 
+  excluded = [
+    "bind"
+    "cpio"
+    "less"
+    "libressl"
+    "lvm2"
+    "mtools"
+    "nix-bash-completions"
+    "nix-info"
+    "sound-theme-freedesktop"
+    "time"
+  ];
+
+  uutils = lib.setPrio (
+    (pkgs.uutils-coreutils-noprefix.meta.priority or lib.meta.defaultPriority) + 3
+  ) pkgs.uutils-coreutils-noprefix;
+
   man-eater =
     pkg:
-    if !(lib.elem "man" (pkg.meta.outputsToInstall or [ ])) then
-      pkg
+    let
+      p = if (lib.getName pkg) == "coreutils-full" then uutils else pkg;
+    in
+    if !(lib.elem "man" (p.meta.outputsToInstall or [ ])) then
+      p
     else
-      pkg.overrideAttrs {
-        meta = pkg.meta // {
-          outputsToInstall = lib.remove "man" pkg.meta.outputsToInstall;
+      p.overrideAttrs {
+        meta = p.meta // {
+          outputsToInstall = lib.remove "man" p.meta.outputsToInstall;
         };
       };
 in
@@ -33,7 +53,7 @@ in
   system.path = lib.mkForce (
     prev-system-path.override (prev: {
       name = "system-path-no-man";
-      paths = map man-eater prev.paths;
+      paths = map man-eater (lib.filter (p: !(lib.elem (lib.getName p) excluded)) prev.paths);
     })
   );
 }
