@@ -1,5 +1,7 @@
 { config, lib, ... }:
 let
+  actions = config.lib.niri.actions;
+
   workspaceBinds = lib.mergeAttrsList (
     lib.concatMap (n: [
       {
@@ -12,63 +14,61 @@ let
   );
 in
 {
-  programs.niri.settings.binds =
-    with config.lib.niri.actions;
-    {
-      "Mod+Return".action.spawn = "footclient";
-      "Mod+C".action.spawn = "fuzzel";
+  programs.niri.settings.binds = {
+    "Mod+Return".action.spawn = "footclient";
+    "Mod+C".action.spawn = "fuzzel";
 
-      "Mod+Q" = {
-        action = close-window;
-        repeat = false;
-      };
+    "Mod+Q" = {
+      action = actions.close-window;
+      repeat = false;
+    };
 
-      "Mod+L" = {
-        action.spawn = [
-          "loginctl"
-          "lock-session"
-        ];
+    "Mod+L" = {
+      action.spawn = [
+        "loginctl"
+        "lock-session"
+      ];
 
-        repeat = false;
-      };
+      repeat = false;
+    };
 
-      "Mod+Left".action = focus-column-left;
-      "Mod+Down".action = focus-window-down;
-      "Mod+Up".action = focus-window-up;
-      "Mod+Right".action = focus-column-right;
+    "Mod+Left".action = actions.focus-column-left;
+    "Mod+Down".action = actions.focus-window-down;
+    "Mod+Up".action = actions.focus-window-up;
+    "Mod+Right".action = actions.focus-column-right;
 
-      "Mod+Ctrl+Left".action = move-column-left;
-      "Mod+Ctrl+Down".action = move-window-down;
-      "Mod+Ctrl+Up".action = move-window-up;
-      "Mod+Ctrl+Right".action = move-column-right;
+    "Mod+Ctrl+Left".action = actions.move-column-left;
+    "Mod+Ctrl+Down".action = actions.move-window-down;
+    "Mod+Ctrl+Up".action = actions.move-window-up;
+    "Mod+Ctrl+Right".action = actions.move-column-right;
 
-      "Mod+Shift+Left".action = focus-monitor-left;
-      "Mod+Shift+Down".action = focus-monitor-down;
-      "Mod+Shift+Up".action = focus-monitor-up;
-      "Mod+Shift+Right".action = focus-monitor-right;
+    "Mod+Shift+Left".action = actions.focus-monitor-left;
+    "Mod+Shift+Down".action = actions.focus-monitor-down;
+    "Mod+Shift+Up".action = actions.focus-monitor-up;
+    "Mod+Shift+Right".action = actions.focus-monitor-right;
 
-      "Mod+Shift+Ctrl+Left".action = move-column-to-monitor-left;
-      "Mod+Shift+Ctrl+Down".action = move-column-to-monitor-down;
-      "Mod+Shift+Ctrl+Up".action = move-column-to-monitor-up;
-      "Mod+Shift+Ctrl+Right".action = move-column-to-monitor-right;
+    "Mod+Shift+Ctrl+Left".action = actions.move-column-to-monitor-left;
+    "Mod+Shift+Ctrl+Down".action = actions.move-column-to-monitor-down;
+    "Mod+Shift+Ctrl+Up".action = actions.move-column-to-monitor-up;
+    "Mod+Shift+Ctrl+Right".action = actions.move-column-to-monitor-right;
 
-      "Mod+F".action = maximize-column;
-      "Mod+Shift+F".action = fullscreen-window;
+    "Mod+F".action = actions.maximize-column;
+    "Mod+Shift+F".action = actions.fullscreen-window;
 
-      "Mod+Ctrl+F".action = expand-column-to-available-width;
-      "Mod+Ctrl+C".action = center-visible-columns;
+    "Mod+Ctrl+F".action = actions.expand-column-to-available-width;
+    "Mod+Ctrl+C".action = actions.center-visible-columns;
 
-      "Mod+Minus".action = set-column-width "-10%";
-      "Mod+Equal".action = set-column-width "+10%";
+    "Mod+Minus".action = actions.set-column-width "-10%";
+    "Mod+Equal".action = actions.set-column-width "+10%";
 
-      "Mod+Shift+Minus".action = set-window-height "-10%";
-      "Mod+Shift+Equal".action = set-window-height "+10%";
+    "Mod+Shift+Minus".action = actions.set-window-height "-10%";
+    "Mod+Shift+Equal".action = actions.set-window-height "+10%";
 
-      "Print".action.screenshot = { };
-      "Ctrl+Print".action.screenshot-screen = { };
-      "Alt+Print".action.screenshot-window = { };
+    "Print".action.screenshot = { };
+    "Ctrl+Print".action.screenshot-screen = { };
+    "Alt+Print".action.screenshot-window = { };
 
-      "Mod+Shift+E".action = quit;
-    }
-    // workspaceBinds;
+    "Mod+Shift+E".action = actions.quit;
+  }
+  // workspaceBinds;
 }

@@ -1,8 +1,4 @@
 {
-  programs.fish.interactiveShellInit = ''
-    set fish_greeting ""
-  '';
-
   # Set tide_* in shellInit so non-interactive `fish -c` prompt workers see them.
   programs.fish.shellInit = ''
     set -g tide_left_prompt_items pwd git character
