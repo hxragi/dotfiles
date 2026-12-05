@@ -24,7 +24,7 @@
       localsend.enable = true;
       steam.enable = true;
     };
-    services.tailscale.enable = true;
+    services.tailscale.enable = false;
     virtualisation.podman.enable = true;
   };
 }
