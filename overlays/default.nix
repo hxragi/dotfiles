@@ -4,7 +4,7 @@ let
     pkg:
     pkg.overrideAttrs (old: {
       meta = old.meta // {
-        outputsToInstall = prev.lib.remove "man" (old.meta.outputsToInstall or [ ]);
+        outputsToInstall = prev.lib.remove "man" (pkg.meta.outputsToInstall or [ "out" ]);
       };
     });
 in
