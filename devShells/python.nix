@@ -10,7 +10,7 @@ pkgs.mkShell {
     pkgs.ty
   ];
 
-  UV_PYTHON = "${python}/bin/python";
+  UV_PYTHON = pkgs.lib.getExe python;
   UV_PYTHON_DOWNLOADS = "never";
 
   PYTHONDONTWRITEBYTECODE = "1";

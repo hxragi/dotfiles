@@ -43,7 +43,7 @@ in
     mkdir -p "$(dirname "$prefs")"
     if [ -f "$prefs" ]; then
       tmp="$(mktemp)"
-      if ${pkgs.jq}/bin/jq -c '
+      if ${lib.getExe pkgs.jq} -c '
         .ntp.shortcuts_visible = false
         | .ntp.personal_shortcuts_visible = false
         | .ntp.custom_links_visible = false

@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ lib, pkgs, ... }: {
   services.pipewire = {
     wireplumber.extraConfig."10-fifine-mic" = {
       "monitor.alsa.rules" = [
@@ -95,7 +95,7 @@
     partOf = [ "pipewire.service" ];
     wantedBy = [ "pipewire.service" ];
     serviceConfig = {
-      ExecStart = "${pkgs.pipewire}/bin/pipewire -c filter-chain.conf";
+      ExecStart = "${lib.getExe' pkgs.pipewire "pipewire"} -c filter-chain.conf";
       Restart = "on-failure";
       RestartSec = 2;
     };

@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   patched-antigravity-cli =
@@ -8,7 +13,7 @@ let
                 BIN="$out/bin/agy"
 
                 if [ -f "$BIN" ]; then
-                  ${pkgs.python3}/bin/python3 -c "
+                  ${lib.getExe pkgs.python3} -c "
           import re, sys
           with open('$BIN', 'rb') as f:
               data = f.read()
