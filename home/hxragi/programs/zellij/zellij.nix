@@ -24,4 +24,25 @@
       show_startup_tips = false;
     };
   };
+
+  xdg.dataFile."zellij/desktop_integration.json".text = builtins.toJSON {
+    launcher = null;
+    icons = [ ];
+    binary_copy = null;
+    windows = {
+      start_menu = null;
+      explorer_item = false;
+      jump_list = false;
+      added_to_path = null;
+    };
+    repair = {
+      declined = [ ];
+      never = false;
+    };
+    flags = [
+      "WizardDismissed"
+      "SetupNeverShow"
+    ];
+    missing_services = [ ];
+  };
 }
