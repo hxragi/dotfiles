@@ -12,6 +12,6 @@ in
   config = lib.mkIf cfg.enable {
     services.thermald.enable = true;
 
-    services.auto-cpufreq.enable = true;
+    services.power-profiles-daemon.enable = true;
   };
 }
