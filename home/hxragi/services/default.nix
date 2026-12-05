@@ -1,6 +1,6 @@
 {
   imports = [
-    ./awww.nix
+    ./swaybg.nix
     ./fnott.nix
     ./hypridle.nix
     ./systemd
