@@ -1,8 +1,4 @@
 {
-  programs.fish.interactiveShellInit = ''
-    set fish_greeting ""
-  '';
-
   programs.fish.shellInit = ''
     set -g tide_left_prompt_items pwd git character
     set -g tide_right_prompt_items cmd_duration
