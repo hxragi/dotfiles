@@ -2,14 +2,14 @@
 let
   home = config.home.homeDirectory;
   hiddenApps = [
-    "auto-cpufreq-gtk"
     "bottom"
     "fnott"
+    "foot"
     "foot-server"
     "footclient"
     "kvantummanager"
-    "nvidia-settings"
     "nvim"
+    "winetricks"
   ];
 in
 {
