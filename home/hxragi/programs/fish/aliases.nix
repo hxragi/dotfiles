@@ -1,10 +1,10 @@
 {
   programs.fish.shellAliases = {
-    ls = "command lla -g --icons --sort-dirs-first --no-dotfiles";
-    ll = "command lla -l --icons --sort-dirs-first --hide-group --no-dotfiles";
-    la = "command lla -g -a --icons --sort-dirs-first";
-    lla = "command lla -l -a --icons --sort-dirs-first --hide-group";
-    tree = "command lla -t --icons --no-dotfiles";
+    ls = "eza --icons --group-directories-first";
+    ll = "eza -l --icons --group-directories-first";
+    la = "eza -a --icons --group-directories-first";
+    lla = "eza -la --icons --group-directories-first";
+    tree = "eza --tree --icons";
     cat = "bat --style=plain";
     less = "ov";
     grep = "rg";

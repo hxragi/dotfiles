@@ -11,7 +11,7 @@
     ./dota2-mod-manager.nix
     ./dysk.nix
     ./dua.nix
-    ./lla.nix
+    ./eza.nix
     ./fd.nix
     ./fish
     ./foot
