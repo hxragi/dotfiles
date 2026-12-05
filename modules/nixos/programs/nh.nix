@@ -1,6 +1,7 @@
+{ user, ... }:
 {
   programs.nh = {
     enable = true;
-    flake = "/home/hxragi/.dotfiles";
+    flake = "/home/${user}/.dotfiles";
   };
 }
