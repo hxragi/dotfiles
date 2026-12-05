@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -8,12 +9,33 @@ let
   heliumPrefs = "${config.xdg.configHome}/net.imput.helium/Default/Preferences";
 in
 {
+  imports = [
+    inputs.helium.homeModules.default
+  ];
+
   programs.helium = {
     enable = true;
     package = pkgs.helium;
     flags = [
       "--disable-features=NtpSimplification,BookmarkBar,Translate,MediaRouter"
     ];
+
+    policies = {
+      "BrowserSignin" = 0;
+      "PasswordManagerEnabled" = false;
+      "SyncDisabled" = true;
+      "SpellcheckEnabled" = false;
+      "BookmarkBarEnabled" = false;
+      "DefaultDownloadDirectory" = "\${user_home}/downloads";
+      "PromptForDownload" = false;
+      "ExtensionInstallForcelist" = [
+        "acmacodkjbdgmoleebolmdjonilkdbch"
+        "bcgdcfpmengdnbjjoedmcljanocagdeb"
+        "ghmbeldphafepmbegfdlkpapadhbakde"
+        "icmcnpnipgnhndnbegoloogheblokbem"
+        "iledlaeogohbilgbfhmbgkgmpplbfboh"
+      ];
+    };
   };
 
   home.activation.heliumDisableNtpShortcuts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

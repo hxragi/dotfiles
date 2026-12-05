@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    superseedr
+  home.packages = [
+    pkgs.superseedr
   ];
 }
