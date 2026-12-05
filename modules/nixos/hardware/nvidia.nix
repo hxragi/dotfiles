@@ -14,6 +14,7 @@ in
       open = true;
       modesetting.enable = true;
       powerManagement.enable = true;
+      nvidiaSettings = false;
     };
 
     boot.kernelModules = [
