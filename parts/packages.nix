@@ -1,14 +1,20 @@
 { inputs, ... }:
 {
+  flake.overlays.default = import ../overlays;
+
   perSystem =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     let
-      localPkgs = pkgs.extend (import ../overlays);
+      customPackages = lib.fix (
+        self:
+        lib.filesystem.packagesFromDirectoryRecursive {
+          callPackage = pkgs.newScope self;
+          directory = ../packages;
+        }
+      );
     in
     {
-      packages = {
-        inherit (localPkgs) battlenet dota2-mod-manager superseedr;
-
+      packages = customPackages // {
         neovim = inputs.nix-wrapper-modules.wrappers.neovim.wrap [
           { inherit pkgs; }
           ../wrappers/neovim

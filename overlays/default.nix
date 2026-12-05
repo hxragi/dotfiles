@@ -7,13 +7,14 @@ let
         outputsToInstall = prev.lib.remove "man" (pkg.meta.outputsToInstall or [ "out" ]);
       };
     });
+  customPackages = prev.lib.filesystem.packagesFromDirectoryRecursive {
+    # final.callPackage lets custom packages depend on each other (e.g. battlenet -> proton-cachyos).
+    inherit (final) callPackage;
+    directory = ../packages;
+  };
 in
-{
-  battlenet = final.callPackage ../packages/battlenet.nix { };
-  dota2-mod-manager = final.callPackage ../packages/dota2-mod-manager.nix { };
-  superseedr = final.callPackage ../packages/superseedr.nix { };
-  proton-cachyos = final.callPackage ../packages/proton-cachyos.nix { };
-
+customPackages
+// {
   eza = stripMan prev.eza;
   xdg-user-dirs = stripMan prev.xdg-user-dirs;
   xwayland-satellite = stripMan prev.xwayland-satellite;
