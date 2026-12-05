@@ -29,9 +29,6 @@ nixpkgs.lib.nixosSystem {
   modules = [
     (inputs.import-tree ../modules/nixos)
     ../hosts/${host}
-    (nixpkgs.lib.optionalAttrs (builtins.pathExists "${inputs.private}/hosts/${host}.nix") {
-      imports = [ "${inputs.private}/hosts/${host}.nix" ];
-    })
 
     disko.nixosModules.disko
     impermanence.nixosModules.impermanence
@@ -67,5 +64,6 @@ nixpkgs.lib.nixosSystem {
       };
     }
   ]
+  ++ nixpkgs.lib.optional (builtins.pathExists "${inputs.private}/hosts/${host}.nix") "${inputs.private}/hosts/${host}.nix"
   ++ extraModules;
 }

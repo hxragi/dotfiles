@@ -18,6 +18,7 @@ in
   xdg-user-dirs = stripMan prev.xdg-user-dirs;
   xwayland-satellite = stripMan prev.xwayland-satellite;
 
+  # Only Qt6 Kvantum is used; stub Qt5 plugin to avoid pulling in Qt5 dependencies.
   libsForQt5 = prev.libsForQt5.overrideScope (
     _qtFinal: _qtPrev: {
       qtstyleplugin-kvantum = final.emptyDirectory;
