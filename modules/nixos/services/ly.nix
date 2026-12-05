@@ -21,5 +21,11 @@ lib.mkIf config.my.desktop.enable {
     };
   };
 
-  systemd.services.display-manager.serviceConfig.CacheDirectory = "ly";
+  systemd = {
+    defaultUnit = "graphical.target";
+    services.display-manager = {
+      wantedBy = [ "graphical.target" ];
+      serviceConfig.CacheDirectory = "ly";
+    };
+  };
 }
