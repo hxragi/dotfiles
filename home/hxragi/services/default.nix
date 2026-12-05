@@ -1,8 +1,8 @@
 {
   imports = [
-    ./swaybg.nix
     ./fnott.nix
+    ./masked-units.nix
     ./stasis.nix
-    ./systemd
+    ./swaybg.nix
   ];
 }
