@@ -23,6 +23,8 @@
           actions.update-props = {
             "priority.session" = 1;
             "priority.driver" = 1;
+            "node.latency" = "512/48000";
+            "node.lock-quantum" = true;
           };
         }
       ];
@@ -96,6 +98,10 @@
     wantedBy = [ "pipewire.service" ];
     serviceConfig = {
       ExecStart = "${lib.getExe' pkgs.pipewire "pipewire"} -c filter-chain.conf";
+      Nice = -11;
+      LimitRTPRIO = 95;
+      LimitMEMLOCK = "infinity";
+      MemorySwapMax = 0;
       Restart = "on-failure";
       RestartSec = 2;
     };
