@@ -58,6 +58,11 @@ in
         spark
         ixeris
         effecttimerplus
+        continuity
+        sound-physics-remastered
+        creativecore
+        ambientsounds
+        presence-footsteps
 
         (low-fire-pack.override { version = "pkg-1.3.0"; })
 
