@@ -26,6 +26,8 @@
 
     extraConfig = ''
       keybinds {
+        unbind "Ctrl o"
+
         normal {
           bind "Ctrl a" { SwitchToMode "Tmux"; }
         }
