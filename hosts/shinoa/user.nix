@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  user,
   ...
 }:
 {
@@ -8,7 +9,7 @@
     mutableUsers = false;
     manageLingering = false;
 
-    users.hxragi = {
+    users.${user} = {
       isNormalUser = true;
 
       extraGroups = [
@@ -18,7 +19,7 @@
       ];
 
       shell = pkgs.fish;
-      hashedPasswordFile = config.sops.secrets.hxragi-password.path;
+      hashedPasswordFile = config.sops.secrets."${user}-password".path;
     };
   };
 }
