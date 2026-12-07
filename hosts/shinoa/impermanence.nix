@@ -69,7 +69,9 @@
         ".config/net.imput.helium"
         ".config/sops"
         ".config/vesktop/sessionData"
-        ".local/share/PrismLauncher"
+        ".local/share/PrismLauncher/assets"
+        ".local/share/PrismLauncher/instances"
+        ".local/share/PrismLauncher/libraries"
         ".local/share/Steam"
         ".local/share/battlenet"
         ".local/share/cargo"
@@ -87,6 +89,10 @@
         "documents"
         "downloads"
         "projects"
+      ];
+
+      files = [
+        ".local/share/PrismLauncher/accounts.json"
       ];
     };
   };
