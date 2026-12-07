@@ -68,6 +68,11 @@
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
     };
+
+    prismnix = {
+      url = "github:qacow37/prismnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
