@@ -30,4 +30,9 @@
       Language = "en_US";
     };
   };
+
+  programs.prismnix = {
+    enable = true;
+    package = null;
+  };
 }

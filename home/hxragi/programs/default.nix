@@ -24,7 +24,7 @@
     ./neovim
     ./niri
     ./ov.nix
-    ./prismlauncher.nix
+    ./prismlauncher
     ./ripgrep.nix
     ./superseedr.nix
     ./telegram.nix
