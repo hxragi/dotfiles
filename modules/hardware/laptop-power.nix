@@ -15,8 +15,6 @@
             ppdSupport = true;
           };
         };
-
-        programs.coolercontrol.enable = true;
       };
     };
 }

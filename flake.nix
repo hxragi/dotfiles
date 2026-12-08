@@ -45,7 +45,10 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-mineral.url = "github:nix-community/nix-mineral";
+    nix-mineral = {
+      url = "github:nix-community/nix-mineral";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-topology = {
       url = "github:oddlama/nix-topology";
       inputs.nixpkgs.follows = "nixpkgs";

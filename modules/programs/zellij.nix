@@ -22,6 +22,7 @@
         serialize_pane_viewport = true;
         scrollback_lines_to_serialize = 10000;
         show_startup_tips = false;
+        show_release_notes = false;
       };
 
       extraConfig = ''
