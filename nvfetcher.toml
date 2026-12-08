@@ -1,0 +1,14 @@
+[superseedr]
+src.github = "Jagalite/superseedr"
+src.prefix = "v"
+fetch.url = "https://github.com/Jagalite/superseedr/releases/download/v$ver/superseedr_v$ver_linux-amd64.tar.gz"
+
+[dota2-mod-manager]
+src.github = "dota2modmanager/dota2-mod-manager"
+src.prefix = "v"
+fetch.url = "https://github.com/dota2modmanager/dota2-mod-manager/releases/download/v$ver/Dota-2-Mod-Manager.AppImage"
+
+[proton-cachyos]
+src.github = "CachyOS/proton-cachyos"
+src.prefix = "cachyos-"
+fetch.url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-$ver/proton-cachyos-$ver-x86_64_v3.tar.xz"

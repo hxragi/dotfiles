@@ -1,3 +1,0 @@
-{
-  services.logrotate.enable = false;
-}
