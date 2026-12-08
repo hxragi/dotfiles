@@ -70,7 +70,6 @@
           ".config/antigravity"
           ".config/net.imput.helium"
           ".config/sops"
-          ".config/vesktop/sessionData"
           ".local/share/PrismLauncher/assets"
           ".local/share/PrismLauncher/instances"
           ".local/share/PrismLauncher/libraries"
