@@ -5,10 +5,10 @@ let
   fontSize = config.stylix.fonts.sizes.terminal;
   palette = {
     base = c.base00;
-    mantle = c.base01;
-    crust = c.base01;
-    surface0 = c.base02;
-    surface1 = c.base03;
+    mantle = "#181825";
+    crust = "#11111b";
+    surface0 = c.base01;
+    surface1 = c.base02;
     overlay0 = c.base03;
     subtext0 = c.base04;
     text = c.base05;
