@@ -84,6 +84,7 @@
           ".local/share/materialgram/tdata"
           ".local/share/nvim"
           ".local/share/rustup"
+          ".local/share/serein-development"
           ".local/share/umu"
           ".local/share/zoxide"
           ".local/state/nvim/shada"
