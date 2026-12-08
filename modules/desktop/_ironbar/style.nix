@@ -164,7 +164,7 @@ in
       background-color: @mantle;
       color: @text;
       padding: 6px;
-      border: 1px solid @surface1;
+      border: 1px solid @surface0;
       border-radius: 8px;
       box-shadow: none;
     }
@@ -185,18 +185,23 @@ in
     popover.menu contents {
       background-color: @mantle;
       color: @text;
-      padding: 5px;
-      border: 1px solid @surface1;
+      padding: 4px;
+      border: 1px solid @surface0;
       border-radius: 8px;
       box-shadow: none;
     }
 
+    popover.menu stack,
+    popover.menu scrolledwindow,
+    popover.menu viewport,
     popover.menu box {
       background-color: transparent;
+      padding: 0;
+      margin: 0;
     }
 
     popover.menu button,
-    popover.menu button.model {
+    popover.menu modelbutton {
       min-height: 24px;
       padding: 4px 9px;
       margin: 1px 0;
@@ -209,25 +214,25 @@ in
     }
 
     popover.menu button:hover,
-    popover.menu button.model:hover {
+    popover.menu modelbutton:hover {
       background-color: @surface0;
       color: @lavender;
     }
 
     popover.menu button:active,
-    popover.menu button.model:active {
+    popover.menu modelbutton:active {
       background-color: @surface1;
       color: @lavender;
     }
 
     popover.menu button:checked,
-    popover.menu button.model:checked {
+    popover.menu modelbutton:checked {
       background-color: @surface0;
       color: @lavender;
     }
 
     popover.menu button label,
-    popover.menu button.model label {
+    popover.menu modelbutton label {
       background-color: transparent;
       color: inherit;
     }
@@ -235,11 +240,12 @@ in
     popover.menu separator {
       min-height: 1px;
       margin: 4px 5px;
-      background-color: @surface1;
+      background-color: @surface0;
     }
 
     popover arrow {
       background-color: @mantle;
+      border: 1px solid @surface0;
       color: @text;
     }
 
