@@ -53,6 +53,7 @@
         fnott.enable = false;
         hyprlock.enable = false;
         neovim.enable = false;
+        gtk.colors.override.base0D = "b4befe";
       };
     };
   };
