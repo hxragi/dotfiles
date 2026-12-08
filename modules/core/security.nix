@@ -1,5 +1,8 @@
 { inputs, ... }: {
-  flake-file.inputs.nix-mineral.url = "github:nix-community/nix-mineral";
+  flake-file.inputs.nix-mineral = {
+    url = "github:nix-community/nix-mineral";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   flake.modules.nixos.security = { lib, ... }: {
     imports = [ inputs.nix-mineral.nixosModules.nix-mineral ];

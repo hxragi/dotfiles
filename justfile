@@ -12,6 +12,9 @@ check:
 switch:
     nh os switch
 
+home:
+    nh home switch
+
 update:
     nix flake update
     nix flake check --print-build-logs

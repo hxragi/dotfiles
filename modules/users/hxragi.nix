@@ -15,6 +15,9 @@ in
         "footclient"
         "kvantummanager"
         "nvim"
+        "qt5ct"
+        "qt6ct"
+        "tuned-gui"
         "winetricks"
       ];
     in

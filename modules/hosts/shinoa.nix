@@ -180,4 +180,25 @@ in
         inputs.self.nixosConfigurations.${host}.config.system.build.toplevel.drvPath
     );
   };
+
+  flake.homeConfigurations.${user} = inputs.home-manager.lib.homeManagerConfiguration {
+    pkgs = import inputs.nixpkgs {
+      system = "x86_64-linux";
+      config.allowUnfree = true;
+      overlays = [
+        inputs.helium.overlays.default
+        inputs.niri.overlays.niri
+        inputs.rust-overlay.overlays.default
+      ];
+    };
+
+    modules =
+      hmModules
+      ++ [
+        inputs.stylix.homeModules.stylix
+        inputs.niri.homeModules.config
+        ../theme/_stylix-common.nix
+      ]
+      ++ lib.optional (builtins.pathExists "${inputs.private}/home/${user}.nix") "${inputs.private}/home/${user}.nix";
+  };
 }
