@@ -7,6 +7,7 @@
 
           actions.update-props = {
             "api.alsa.soft-mixer" = true;
+            "device.routes.default-source-volume" = 1.0;
           };
         }
         {
@@ -59,6 +60,7 @@
                 "capture.props" = {
                   "node.name" = "capture.deepfilternet_source";
                   "node.passive" = true;
+                  "state.restore-props" = false;
                   "audio.channels" = 1;
                   "audio.position" = [ "MONO" ];
                   "audio.rate" = 48000;
@@ -68,6 +70,7 @@
                 "playback.props" = {
                   "node.name" = "deepfilternet_source";
                   "media.class" = "Audio/Source";
+                  "state.restore-props" = false;
                   "audio.channels" = 1;
                   "audio.position" = [ "MONO" ];
                   "audio.rate" = 48000;
