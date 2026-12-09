@@ -40,8 +40,6 @@
               pkgs.vimPlugins.fzf-lua
               pkgs.vimPlugins.nvim-tree-lua
               pkgs.vimPlugins.conform-nvim
-              pkgs.vimPlugins.neorg
-              pkgs.vimPlugins.img-clip-nvim
               (pkgs.vimPlugins.nvim-treesitter.withPlugins (parsers: [
                 parsers.bash
                 parsers.java

@@ -17,6 +17,7 @@
             error_fg = color "01" c.base08;
             clock = "%c";
             save_file_dir = "/var/cache/ly";
+            session_log = null;
           };
         };
 
