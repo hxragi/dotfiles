@@ -28,7 +28,7 @@
             };
 
             specs.general = [
-              pkgs.vimPlugins.catppuccin-nvim
+              pkgs.vimPlugins.oxocarbon-nvim
               pkgs.vimPlugins.direnv-nvim
               pkgs.vimPlugins.nvim-autopairs
               pkgs.vimPlugins.blink-cmp
