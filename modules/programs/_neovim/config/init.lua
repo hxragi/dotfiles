@@ -3,12 +3,9 @@ require("keymaps")
 require("plugins")
 require("lsp")
 
-require("catppuccin").setup({
-  flavour = "mocha",
-  transparent_background = true,
-  float = {
-    transparent = true,
-  },
-})
+vim.opt.background = "dark"
+vim.cmd.colorscheme("oxocarbon")
 
-vim.cmd.colorscheme("catppuccin-mocha")
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })

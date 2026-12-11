@@ -1,10 +1,10 @@
 {
   flake.modules.nixos.fonts = { pkgs, ... }: {
     fonts.packages = [
-      pkgs.noto-fonts
+      pkgs.geist-font
+      pkgs.nerd-fonts.iosevka-term
+      pkgs.ibm-plex
       pkgs.noto-fonts-color-emoji
-      pkgs.jetbrains-mono
-      pkgs.nerd-fonts.jetbrains-mono
     ];
   };
 }
