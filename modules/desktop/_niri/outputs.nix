@@ -15,6 +15,7 @@
       scale = 1.0;
       transform.rotation = 0;
       focus-at-startup = true;
+      variable-refresh-rate = true;
     };
 
     "eDP-1" = {
@@ -31,6 +32,7 @@
 
       scale = 1.0;
       transform.rotation = 0;
+      variable-refresh-rate = true;
     };
   };
 }

@@ -39,6 +39,7 @@
               pkgs.vimPlugins.mini-tabline
               pkgs.vimPlugins.fzf-lua
               pkgs.vimPlugins.nvim-tree-lua
+              pkgs.vimPlugins.nvim-web-devicons
               pkgs.vimPlugins.conform-nvim
               (pkgs.vimPlugins.nvim-treesitter.withPlugins (parsers: [
                 parsers.bash
