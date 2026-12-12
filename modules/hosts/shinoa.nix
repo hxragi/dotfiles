@@ -188,7 +188,6 @@ in
       overlays = [
         inputs.helium.overlays.default
         inputs.niri.overlays.niri
-        inputs.rust-overlay.overlays.default
       ];
     };
 

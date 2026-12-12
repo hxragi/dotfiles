@@ -5,5 +5,15 @@
   "patcher": {
     "rev": "839a0ad57e7e70b14f6f64bd3693b9b46e478e03",
     "hash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M="
+  },
+  "sunbird": {
+    "version": "0.8.1",
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.1/libphoenix-linux-x86_64.so",
+    "hash": "sha256-vwpo/y7fbVGxsEVItaSmar1DZQ8n5QAqVdc65SY+OmU="
+  },
+  "fakenitro": {
+    "version": "0.4.0",
+    "url": "https://github.com/sunbird-tools/plugins/releases/download/v0.4.0/fakenitro.wasm",
+    "hash": "sha256-MX//h1juyHsDyqW4dIkhWMn78f1U+Lh9rWRwJHk5B+w="
   }
 }

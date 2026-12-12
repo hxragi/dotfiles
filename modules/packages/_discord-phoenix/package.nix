@@ -22,6 +22,7 @@
   freetype,
   gdk-pixbuf,
   glib,
+  gst_all_1,
   gtk3,
   libdrm,
   libgbm,
@@ -65,6 +66,42 @@ let
     inherit (sources.patcher) rev hash;
   };
 
+  # Sunbird's injected loader. It is classified as a development build (the
+  # launcher's version stamp is not next to it), so it never tries to update
+  # itself and stays pinned by Nix.
+  sunbird = stdenv.mkDerivation {
+    pname = "sunbird-loader";
+    inherit (sources.sunbird) version;
+
+    src = fetchurl {
+      inherit (sources.sunbird) url hash;
+      name = "libphoenix-linux-x86_64.so";
+    };
+
+    dontUnpack = true;
+    dontStrip = true;
+    dontPatchELF = true;
+
+    installPhase = ''
+      install -Dm755 $src $out/lib/libphoenix.so
+    '';
+
+    meta = {
+      description = "Sunbird loader for Discord Phoenix";
+      homepage = "https://github.com/sunbird-tools/sunbird";
+      license = lib.licenses.eupl12;
+      platforms = [ "x86_64-linux" ];
+      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    };
+  };
+
+  # Only the Nitro plugin is installed; the rest of Sunbird's catalog stays
+  # available through its own settings, but nothing else is preinstalled.
+  fakenitro = fetchurl {
+    inherit (sources.fakenitro) url hash;
+    name = "fakenitro.wasm";
+  };
+
   desktopItem = makeDesktopItem {
     name = "discord-phoenix";
     desktopName = "Discord Phoenix";
@@ -104,11 +141,14 @@ let
     buildPhase = ''
       runHook preBuild
 
+      # Sunbird hooks the settings render by signature, so only open the access
+      # gate here and leave the Experiments panel patch out of the binary.
       HOME=$TMPDIR node ${patcher}/scripts/patchDesktop.ts \
         --input $src \
         --sha256 ${sources.hash} \
         --platform linux \
         --architecture x64 \
+        --no-experiments \
         --output app
 
       runHook postBuild
@@ -127,6 +167,7 @@ let
       done
 
       makeWrapper $out/opt/discord-phoenix/DiscordDevelopment $out/bin/discord-phoenix \
+        --set LD_PRELOAD "${sunbird}/lib/libphoenix.so" \
         --prefix LD_LIBRARY_PATH : "$out/opt/discord-phoenix/lib/discord-phoenix:${addDriverRunpath.driverLink}/lib" \
         --suffix VK_ADD_DRIVER_FILES : "${addDriverRunpath.driverLink}/share/vulkan/icd.d" \
         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/"
@@ -166,6 +207,12 @@ buildFHSEnv {
     gdk-pixbuf
     glib
     gtk3
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-ugly
+    gst_all_1.gst-libav
     libdrm
     libgbm
     libglvnd
@@ -206,5 +253,5 @@ buildFHSEnv {
 
   inherit (unwrapped) meta;
 
-  passthru = { inherit unwrapped; };
+  passthru = { inherit unwrapped sunbird fakenitro; };
 }
