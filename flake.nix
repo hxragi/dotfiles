@@ -27,6 +27,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hushmic = {
+      url = "github:Fovty/hushmic-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     import-tree.url = "github:vic/import-tree";
     ironbar = {
       url = "github:JakeStanger/ironbar";
@@ -72,10 +76,6 @@
       flake = false;
     };
     process-compose-flake.url = "github:Platonic-Systems/process-compose-flake";
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -464,6 +464,26 @@
         "type": "github"
       }
     },
+    "hushmic": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797031904,
+        "narHash": "sha256-a5AMzxHRLwmegXDb3cBpjIpaHZ+anHGmut6gcVWFWJY=",
+        "owner": "Fovty",
+        "repo": "hushmic-nix",
+        "rev": "3f005b3b981bf8fcfa38a05218c804655d1e95c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Fovty",
+        "repo": "hushmic-nix",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -880,6 +900,7 @@
         "flake-parts": "flake-parts",
         "helium": "helium",
         "home-manager": "home-manager",
+        "hushmic": "hushmic",
         "import-tree": "import-tree",
         "ironbar": "ironbar",
         "musnix": "musnix",
@@ -895,31 +916,10 @@
         "prismnix": "prismnix",
         "private": "private",
         "process-compose-flake": "process-compose-flake",
-        "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
         "srvos": "srvos",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796642130,
-        "narHash": "sha256-xqmqQpn59SI0rEhMilFce3E66eqO1F4sJ2bLVlA5X0I=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "d1fd66043cfadc7c1ab50a42772ca4db7a4aa2c0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
       }
     },
     "sops-nix": {
