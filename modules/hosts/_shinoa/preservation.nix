@@ -70,6 +70,7 @@
           ".config/antigravity"
           ".config/hushmic"
           ".config/net.imput.helium"
+          ".config/obsidian"
           ".config/sops"
           ".config/vesktop/sessionData"
           ".local/share/discord-phoenix"

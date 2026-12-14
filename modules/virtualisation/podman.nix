@@ -1,6 +1,11 @@
 {
   flake.modules.nixos.podman =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.my.virtualisation.podman;
     in
@@ -20,6 +25,8 @@
           dockerSocket.enable = true;
           defaultNetwork.settings.dns_enabled = true;
         };
+
+        environment.systemPackages = [ pkgs.docker-compose ];
       };
     };
 }
