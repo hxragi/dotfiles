@@ -1,6 +1,8 @@
 local capabilities = require("lsp.capabilities")
 
 local servers = {
+  "gopls",
+  "golangci_lint_ls",
   "rust_analyzer",
   "jdtls",
   "lua_ls",
@@ -35,6 +37,33 @@ vim.api.nvim_create_user_command("JdtlsClean", function()
   vim.notify("JDTLS workspace cache cleared", vim.log.levels.INFO)
   vim.cmd("LspRestart jdtls")
 end, { desc = "Clear JDTLS workspace cache and restart" })
+
+vim.lsp.config("gopls", {
+  settings = {
+    gopls = {
+      gofumpt = true,
+      staticcheck = true,
+      completeUnimported = true,
+      usePlaceholders = true,
+      analyses = {
+        unusedparams = true,
+        shadow = true,
+      },
+    },
+  },
+})
+
+vim.lsp.config("golangci_lint_ls", {
+  filetypes = { "go", "gomod" },
+  init_options = {
+    command = {
+      "golangci-lint",
+      "run",
+      "--output.json.path=stdout",
+      "--show-stats=false",
+    },
+  },
+})
 
 vim.lsp.config("rust_analyzer", {
   settings = {

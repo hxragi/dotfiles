@@ -5,6 +5,7 @@ end
 
 conform.setup({
   formatters_by_ft = {
+    go = { "goimports", "gofumpt" },
     lua = { "stylua" },
     python = { "ruff_format", "ruff_organize_imports" },
     rust = { "rustfmt" },

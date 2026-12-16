@@ -11,7 +11,8 @@
         inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli.overrideAttrs
           (oldAttrs: {
             postFixup = (oldAttrs.postFixup or "") + ''
-                    BIN="$out/bin/agy"
+                    BIN="$out/libexec/agy"
+                    [ -f "$BIN" ] || BIN="$out/bin/agy"
 
                     if [ -f "$BIN" ]; then
                       ${lib.getExe pkgs.python3} -c "
@@ -19,7 +20,7 @@
               with open('$BIN', 'rb') as f:
                   data = f.read()
 
-              search = rb'\x48\x85\xc9\x0f\x84.{4}\x80\x79\x08\x00\x0f\x85.{4}\x48\x89\xc8\x90\xe8.{4}\x48\x89\x84\x24\xe0\x00\x00\x00\x48\x89\x9c\x24\xe8\x00\x00\x00\x48\x89\x8c\x24\xf0\x00\x00\x00'
+              search = rb'\x48\x85\xc9\x0f\x84.{4}\x80\x79\x08\x00\x0f\x85.{4}\x48\x89\xc8\x90?\xe8'
               m = re.search(search, data, re.DOTALL)
               if not m:
                   print('❌ Signature NOT found in binary')

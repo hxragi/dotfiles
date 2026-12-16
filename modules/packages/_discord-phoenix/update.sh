@@ -5,8 +5,8 @@ cd "$(dirname "$0")"
 
 sri() {
   local hex="${1#sha256:}"
-  nix hash convert --hash-algo sha256 --to sri "$hex" 2>/dev/null \
-    || nix hash to-sri --type sha256 "$hex"
+  nix hash convert --hash-algo sha256 --to sri "$hex" 2>/dev/null ||
+    nix hash to-sri --type sha256 "$hex"
 }
 
 manifest=$(curl -fsSL 'https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=development')

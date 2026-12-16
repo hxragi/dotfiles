@@ -1,19 +1,19 @@
 {
-  "version": "2.0.101081",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101081/full.distro",
-  "hash": "sha256-K+P726PTtGfe2AYHEwbVYcjPT+GEY6wFbSVZkd6wTLY=",
+  "version": "2.0.101686",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101686/full.distro",
+  "hash": "sha256-JT32yQnWfcwAhqDdwrlG3R+PvUVQEAk7ibVa9nI6Tiw=",
   "patcher": {
-    "rev": "839a0ad57e7e70b14f6f64bd3693b9b46e478e03",
-    "hash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M="
+    "rev": "7c23b6f9089541c945c53e6f17e3625af518eba9",
+    "hash": "sha256-IlxO/v4RGfov7Cc2/zUsQ+Yb9w9avz3hDEWGo4sZDtA="
   },
   "sunbird": {
-    "version": "0.8.1",
-    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.1/libphoenix-linux-x86_64.so",
-    "hash": "sha256-vwpo/y7fbVGxsEVItaSmar1DZQ8n5QAqVdc65SY+OmU="
+    "version": "0.8.4",
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.4/libphoenix-linux-x86_64.so",
+    "hash": "sha256-bAcPPH0hHtsfo73ingSnN9QiH1eviJtCaqpDWYm1OU8="
   },
   "fakenitro": {
-    "version": "0.4.0",
-    "url": "https://github.com/sunbird-tools/plugins/releases/download/v0.4.0/fakenitro.wasm",
+    "version": "0.5.1",
+    "url": "https://github.com/sunbird-tools/plugins/releases/download/v0.5.1/fakenitro.wasm",
     "hash": "sha256-MX//h1juyHsDyqW4dIkhWMn78f1U+Lh9rWRwJHk5B+w="
   }
 }

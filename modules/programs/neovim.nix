@@ -43,6 +43,11 @@
               pkgs.vimPlugins.conform-nvim
               (pkgs.vimPlugins.nvim-treesitter.withPlugins (parsers: [
                 parsers.bash
+                parsers.go
+                parsers.gomod
+                parsers.gosum
+                parsers.gotmpl
+                parsers.gowork
                 parsers.java
                 parsers.lua
                 parsers.markdown
