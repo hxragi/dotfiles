@@ -23,6 +23,27 @@
           }
         } $out/styles.css
       '';
+      chessboard = pkgs.runCommand "obsidian-chessboard-0.28.0" { } ''
+        mkdir -p $out
+        cp ${
+          pkgs.fetchurl {
+            url = "https://github.com/THeK3nger/obsidian-chessboard/releases/download/0.28.0/main.js";
+            hash = "sha256-GtuTm5ruhoqoRbpecpcDLGd1TJjlKI/YIJwS9GmPed4=";
+          }
+        } $out/main.js
+        cp ${
+          pkgs.fetchurl {
+            url = "https://github.com/THeK3nger/obsidian-chessboard/releases/download/0.28.0/manifest.json";
+            hash = "sha256-sw2XqTlTXzpCiCiNA+pwj8sUyzL4gZey6RipUy3AtoY=";
+          }
+        } $out/manifest.json
+        cp ${
+          pkgs.fetchurl {
+            url = "https://github.com/THeK3nger/obsidian-chessboard/releases/download/0.28.0/styles.css";
+            hash = "sha256-6guzmMk+gRBpttMHbFtd8hAfVEGZqfzp8UOlaI1I0bo=";
+          }
+        } $out/styles.css
+      '';
     in
     {
       programs.obsidian = {
@@ -89,7 +110,10 @@
             monospaceFontFamily = config.stylix.fonts.monospace.name;
           };
 
-          communityPlugins = [ omnisearch ];
+          communityPlugins = [
+            omnisearch
+            chessboard
+          ];
 
           hotkeys = {
             "app:toggle-left-sidebar" = [
