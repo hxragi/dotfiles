@@ -92,6 +92,7 @@
           ".local/state/hushmic"
           ".local/state/nvim/shada"
           ".local/state/wireplumber"
+          ".pirn/"
           "documents"
           "downloads"
           "projects"
