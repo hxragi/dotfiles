@@ -3,7 +3,7 @@
     enable = true;
     autoEnable = true;
     polarity = "dark";
-    image = ./_assets/wallpaper.png;
+    image = ./_assets/2.png;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/oxocarbon-dark.yaml";
 
     cursor = {
