@@ -39,7 +39,10 @@ in
         programs.helium = {
           enable = true;
           package = pkgs.helium;
-          flags = [ "--disable-features=NtpSimplification,BookmarkBar,Translate,MediaRouter" ];
+          flags = [
+            "--ozone-platform=wayland"
+            "--disable-features=NtpSimplification,BookmarkBar,Translate,MediaRouter"
+          ];
 
           policies = {
             "BrowserSignin" = 0;
@@ -60,22 +63,35 @@ in
           };
         };
 
-        home.activation.heliumDisableNtpShortcuts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        home.activation.heliumConfigurePreferences = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           prefs="${heliumPrefs}"
           mkdir -p "$(dirname "$prefs")"
+
+          desired='{
+            "ntp": {
+              "shortcuts_visible": false,
+              "personal_shortcuts_visible": false,
+              "custom_links_visible": false
+            },
+            "helium": {
+              "browser": {
+                "dynamic_toolbar": true,
+                "compact_mode": true,
+                "frameless_mode": true,
+                "zen_mode": true
+              }
+            }
+          }'
+
           if [ -f "$prefs" ]; then
             tmp="$(mktemp)"
-            if ${lib.getExe pkgs.jq} -c '
-              .ntp.shortcuts_visible = false
-              | .ntp.personal_shortcuts_visible = false
-              | .ntp.custom_links_visible = false
-            ' "$prefs" > "$tmp"; then
+            if ${lib.getExe pkgs.jq} -c --argjson desired "$desired" '. * $desired' "$prefs" > "$tmp"; then
               mv "$tmp" "$prefs"
             else
               rm -f "$tmp"
             fi
           else
-            printf '{"ntp":{"shortcuts_visible":false,"personal_shortcuts_visible":false,"custom_links_visible":false}}\n' > "$prefs"
+            printf '%s\n' "$desired" > "$prefs"
           fi
         '';
       };
