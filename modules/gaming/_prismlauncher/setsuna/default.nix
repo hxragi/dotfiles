@@ -10,6 +10,10 @@ in
   ];
 
   programs.prismnix.instances."Setsuna" = {
+    file."allowed_symlinks.txt".text = ''
+      [prefix]/nix/store/
+    '';
+
     instance.config = {
       instanceType = {
         target = "InstanceType";
@@ -70,8 +74,17 @@ in
         }
         ++ [
           (prismPkgs.ferrite-core.override { version = "fabric-26.2"; })
+          # vocie
+          (pkgs.runCommand "vocie-mod" { } ''
+            mkdir -p "$out/minecraft/mods"
+            cp ${./vocie-mod-0.1.0-SNAPSHOT.jar} "$out/minecraft/mods/vocie-mod-0.1.0-SNAPSHOT.jar"
+          '')
           # resourcepacks
           (prismPkgs.low-fire-pack.override { version = "pkg-1.3.0"; })
+          (pkgs.runCommand "noctarine-resourcepack" { } ''
+            mkdir -p "$out/minecraft/resourcepacks"
+            cp ${./noctarine-resourcepack.zip} "$out/minecraft/resourcepacks/noctarine-resourcepack.zip"
+          '')
         ];
     };
   };
