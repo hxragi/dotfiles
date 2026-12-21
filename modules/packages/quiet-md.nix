@@ -2,12 +2,9 @@ _: {
   perSystem =
     { pkgs, ... }:
     let
-      pname = "quiet-md";
-      version = "0.2.15";
-      src = pkgs.fetchurl {
-        url = "https://github.com/s1dashu/quiet-md/releases/download/v${version}/quiet-md-${version}-x86_64.AppImage";
-        hash = "sha256-Lhem6oCnpTUcp5oDU8DlPFeOqrtQ/NL/eMBguyW7dGY=";
-      };
+      sources = pkgs.callPackage ./_sources/generated.nix { };
+      source = sources.quiet-md;
+      inherit (source) pname version src;
       appimageContents = pkgs.appimageTools.extractType2 { inherit pname version src; };
       quietCli = pkgs.buildFHSEnv {
         name = "quiet";
