@@ -4,7 +4,7 @@ let
 in
 {
   programs.fish.shellInit = ''
-    set -g tide_left_prompt_items pwd git character
+    set -g tide_left_prompt_items pwd character
     set -g tide_right_prompt_items cmd_duration
 
     set -g tide_prompt_add_newline_before false
