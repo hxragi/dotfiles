@@ -6,6 +6,14 @@
   dockerTools,
 }:
 {
+  degenview = {
+    pname = "degenview";
+    version = "0.6.0-rc.57";
+    src = fetchurl {
+      url = "https://github.com/degenview/degenview/releases/download/v0.6.0-rc.57/DegenView-v0.6.0-rc.57-linux-x64.tar.gz";
+      sha256 = "sha256-SwBFZ2Cj4TbAcaOURfQc5YCE8erNSPI51PB6wkDiN4w=";
+    };
+  };
   dota2-mod-manager = {
     pname = "dota2-mod-manager";
     version = "5.1.0";

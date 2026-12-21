@@ -7,17 +7,17 @@ fmt:
     nix fmt
 
 check:
-    nix shell nixpkgs#gitMinimal -c nix flake check --print-build-logs
+    nix flake check --print-build-logs
 
 switch:
-    nix shell nixpkgs#gitMinimal -c nh os switch
+    nh os switch
 
 home:
-    nix shell nixpkgs#gitMinimal -c nh home switch
+    nh home switch
 
 update:
-    nix shell nixpkgs#gitMinimal -c nix flake update
-    nix shell nixpkgs#gitMinimal -c nix flake check --print-build-logs
+    nix flake update
+    nix flake check --print-build-logs
 
 gc:
     nh clean all --keep 5 --keep-since 14d

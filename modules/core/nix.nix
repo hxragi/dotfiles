@@ -1,7 +1,16 @@
 { inputs, ... }: {
   flake.modules.nixos.nix = { lib, pkgs, ... }: {
     nix = {
-      package = pkgs.lix;
+      package = pkgs.symlinkJoin {
+        name = "lix-with-git";
+        inherit (pkgs.lix) pname version meta;
+        paths = [ pkgs.lix ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/nix \
+            --prefix PATH : ${lib.makeBinPath [ pkgs.gitMinimal ]}
+        '';
+      };
 
       channel.enable = false;
       registry = lib.mapAttrs (_: flake: { inherit flake; }) (
@@ -65,7 +74,10 @@
         ManagedOOMMemoryPressure = "kill";
       };
 
-      services.nix-daemon.serviceConfig.Slice = "nix-daemon.slice";
+      services.nix-daemon = {
+        path = [ pkgs.gitMinimal ];
+        serviceConfig.Slice = "nix-daemon.slice";
+      };
     };
   };
 }

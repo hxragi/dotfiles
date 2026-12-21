@@ -9,10 +9,16 @@ _: {
             name = "hxragi";
             email = "mixintrace@gmail.com";
           };
+          git.executable-path = lib.getExe pkgs.gitMinimal;
           ui = {
             default-command = "log";
             editor = "nvim";
-            pager = lib.getExe pkgs.delta;
+            pager = [
+              (lib.getExe pkgs.delta)
+              "--navigate"
+              "--side-by-side"
+            ];
+            diff-formatter = ":git";
           };
           aliases = {
             st = [ "status" ];

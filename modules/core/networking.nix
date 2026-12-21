@@ -11,8 +11,9 @@
         settings.Resolve = {
           LLMNR = false;
           MulticastDNS = false;
-          DNSSEC = "allow-downgrade";
-          DNSOverTLS = "opportunistic";
+          # nix-mineral enables DNSSEC by default, but podkop's sing-box
+          # fakeip DNS only answers A/AAAA and breaks DNSSEC validation.
+          DNSSEC = false;
           FallbackDNS = [
             "1.1.1.1#cloudflare-dns.com"
             "9.9.9.9#dns.quad9.net"

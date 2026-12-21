@@ -28,34 +28,34 @@
             };
 
             specs.general = [
-              pkgs.vimPlugins.oxocarbon-nvim
-              pkgs.vimPlugins.direnv-nvim
-              pkgs.vimPlugins.nvim-autopairs
-              pkgs.vimPlugins.blink-cmp
+              pkgs.vimPlugins.vague-nvim
+              (pkgs.vimUtils.buildVimPlugin {
+                name = "vesper-nvim";
+                src = pkgs.fetchFromGitHub {
+                  owner = "datsfilipe";
+                  repo = "vesper.nvim";
+                  rev = "1717b1ad657c94bec3fc2bdebb0c55452d9fe46d";
+                  hash = "sha256-Tx621yTfTu3dLctXKPaJy6rZn2YvWP8eFAJoVvEeR/c=";
+                };
+                nvimRequireCheck = "vesper";
+              })
+              pkgs.vimPlugins.lackluster-nvim
+              pkgs.vimPlugins.snacks-nvim
+              pkgs.vimPlugins.oil-nvim
+              pkgs.vimPlugins.gitsigns-nvim
+              pkgs.vimPlugins.mini-nvim
               pkgs.vimPlugins.cord-nvim
-              pkgs.vimPlugins.nvim-lspconfig
-              pkgs.vimPlugins.mini-statusline
-              pkgs.vimPlugins.fidget-nvim
-              pkgs.vimPlugins.mini-tabline
-              pkgs.vimPlugins.fzf-lua
-              pkgs.vimPlugins.nvim-tree-lua
-              pkgs.vimPlugins.nvim-web-devicons
+              pkgs.vimPlugins.blink-cmp
               pkgs.vimPlugins.conform-nvim
               (pkgs.vimPlugins.nvim-treesitter.withPlugins (parsers: [
-                parsers.bash
-                parsers.go
-                parsers.gomod
-                parsers.gosum
-                parsers.gotmpl
-                parsers.gowork
-                parsers.java
+                parsers.rust
+                parsers.python
+                parsers.nix
                 parsers.lua
+                parsers.java
+                parsers.bash
                 parsers.markdown
                 parsers.markdown_inline
-                parsers.nix
-                parsers.python
-                parsers.rust
-                parsers.solidity
                 parsers.toml
                 parsers.vim
                 parsers.vimdoc
@@ -70,7 +70,9 @@
                   "PATH"
                   ":"
                   (lib.makeBinPath [
-                    pkgs.fzf
+                    pkgs.gitMinimal
+                    pkgs.ripgrep
+                    pkgs.fd
                     pkgs.wl-clipboard
                   ])
                 ];

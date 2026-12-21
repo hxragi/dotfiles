@@ -8,7 +8,7 @@
     };
 
     homeManager.fish = { pkgs, ... }: {
-      imports = [ ./_fish/tide.nix ];
+      imports = [ ./_fish/hydro.nix ];
 
       programs.fish = {
         enable = true;
@@ -61,8 +61,13 @@
 
         plugins = [
           {
-            name = "tide";
-            inherit (pkgs.fishPlugins.tide) src;
+            name = "hydro";
+            src = pkgs.runCommand "hydro-no-git-error" { } ''
+              cp -r ${pkgs.fishPlugins.hydro.src} $out
+              chmod -R u+w $out
+              substituteInPlace $out/conf.d/hydro.fish \
+                --replace-quiet "command git" "command -sq git; and command git"
+            '';
           }
         ];
       };

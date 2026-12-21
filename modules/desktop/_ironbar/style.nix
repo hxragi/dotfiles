@@ -68,16 +68,6 @@ in
       outline-offset: 0;
     }
 
-      background-color: @base;
-      color: @text;
-    }
-
-      margin-left: 4px;
-    }
-
-      margin-right: 6px;
-    }
-
     .workspaces {
       background-color: transparent;
     }

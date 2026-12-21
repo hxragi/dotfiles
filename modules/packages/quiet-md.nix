@@ -5,7 +5,7 @@ _: {
       sources = pkgs.callPackage ./_sources/generated.nix { };
       source = sources.quiet-md;
       inherit (source) pname version src;
-      appimageContents = pkgs.appimageTools.extractType2 { inherit pname version src; };
+      appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
       quietCli = pkgs.buildFHSEnv {
         name = "quiet";
         targetPkgs = pkgs.appimageTools.defaultFhsEnvArgs.targetPkgs;

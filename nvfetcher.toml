@@ -22,3 +22,8 @@ fetch.url = "https://github.com/GavinScience01/scant/releases/download/v$ver/sca
 src.github = "s1dashu/quiet-md"
 src.prefix = "v"
 fetch.url = "https://github.com/s1dashu/quiet-md/releases/download/v$ver/quiet-md-$ver-x86_64.AppImage"
+
+[degenview]
+src.github_tag = "degenview/degenview"
+src.prefix = "v"
+fetch.url = "https://github.com/degenview/degenview/releases/download/v$ver/DegenView-v$ver-linux-x64.tar.gz"

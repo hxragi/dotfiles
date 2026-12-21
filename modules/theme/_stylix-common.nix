@@ -4,7 +4,7 @@
     autoEnable = true;
     polarity = "dark";
     image = ./_assets/2.png;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/oxocarbon-dark.yaml";
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/vesper.yaml";
 
     cursor = {
       package = pkgs.bibata-cursors;
