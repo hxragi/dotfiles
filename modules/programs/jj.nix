@@ -5,6 +5,10 @@ _: {
       programs.jujutsu = {
         enable = true;
         settings = {
+          user = {
+            name = "hxragi";
+            email = "mixintrace@gmail.com";
+          };
           ui = {
             default-command = "log";
             editor = "nvim";
