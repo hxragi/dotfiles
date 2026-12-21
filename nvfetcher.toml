@@ -12,3 +12,13 @@ fetch.url = "https://github.com/dota2modmanager/dota2-mod-manager/releases/downl
 src.github = "CachyOS/proton-cachyos"
 src.prefix = "cachyos-"
 fetch.url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-$ver/proton-cachyos-$ver-x86_64_v3.tar.xz"
+
+[scant]
+src.github = "GavinScience01/scant"
+src.prefix = "v"
+fetch.url = "https://github.com/GavinScience01/scant/releases/download/v$ver/scant-x86_64-unknown-linux-gnu.tar.gz"
+
+[quiet-md]
+src.github = "s1dashu/quiet-md"
+src.prefix = "v"
+fetch.url = "https://github.com/s1dashu/quiet-md/releases/download/v$ver/quiet-md-$ver-x86_64.AppImage"

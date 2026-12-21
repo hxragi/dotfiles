@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     let
-      sources = import ./_sources/generated.nix { inherit (pkgs) fetchurl fetchzip; };
+      sources = pkgs.callPackage ./_sources/generated.nix { };
       source = sources.superseedr;
     in
     {

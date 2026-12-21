@@ -1,0 +1,77 @@
+{
+    "dota2-mod-manager": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "dota2-mod-manager",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-k2bkDBkfGKWqZP5Ea7sJ1NDJDvdWTZMjW1dwqsyJkiI=",
+            "type": "url",
+            "url": "https://github.com/dota2modmanager/dota2-mod-manager/releases/download/v5.1.0/Dota-2-Mod-Manager.AppImage"
+        },
+        "version": "5.1.0"
+    },
+    "proton-cachyos": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "proton-cachyos",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-h11fT9gq/J8KEnAHMJL9hIVeMry3tIl59uTrLK+4cuk=",
+            "type": "url",
+            "url": "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-11.0-20261204-slr/proton-cachyos-11.0-20261204-slr-x86_64_v3.tar.xz"
+        },
+        "version": "11.0-20261204-slr"
+    },
+    "quiet-md": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "quiet-md",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Lhem6oCnpTUcp5oDU8DlPFeOqrtQ/NL/eMBguyW7dGY=",
+            "type": "url",
+            "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.15/quiet-md-0.2.15-x86_64.AppImage"
+        },
+        "version": "0.2.15"
+    },
+    "scant": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "scant",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-9lkIRthF3sxoq36g5A8V6NziV24MzQAfET3He+chquA=",
+            "type": "url",
+            "url": "https://github.com/GavinScience01/scant/releases/download/v0.1.0/scant-x86_64-unknown-linux-gnu.tar.gz"
+        },
+        "version": "0.1.0"
+    },
+    "superseedr": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "superseedr",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-LC5uHTZZ1t9WswZxDCrMpUOT3X27apsUOY2GfoH/JnU=",
+            "type": "url",
+            "url": "https://github.com/Jagalite/superseedr/releases/download/v1.0.18/superseedr_v1.0.18_linux-amd64.tar.gz"
+        },
+        "version": "1.0.18"
+    }
+}

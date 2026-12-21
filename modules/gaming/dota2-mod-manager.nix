@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     let
-      sources = import ../packages/_sources/generated.nix { inherit (pkgs) fetchurl fetchzip; };
+      sources = pkgs.callPackage ../packages/_sources/generated.nix { };
       source = sources.dota2-mod-manager;
       appimageContents = pkgs.appimageTools.extract { inherit (source) pname version src; };
     in
@@ -14,8 +14,7 @@
           desktop_file="$(find ${appimageContents} -maxdepth 2 -name '*.desktop' | head -n 1)"
           if [ -n "$desktop_file" ]; then
             install -m 444 -D "$desktop_file" "$out/share/applications/${source.pname}.desktop"
-            substituteInPlace "$out/share/applications/${source.pname}.desktop" \
-              --replace-fail 'Exec=dota-2-mod-manager' 'Exec=${source.pname}'
+            sed -i "s|^Exec=.*|Exec=${source.pname}|" "$out/share/applications/${source.pname}.desktop"
           fi
           if [ -d "${appimageContents}/usr/share/icons" ]; then
             cp -r "${appimageContents}/usr/share/icons" "$out/share/"

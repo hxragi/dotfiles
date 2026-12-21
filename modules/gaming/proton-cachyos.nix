@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     let
-      sources = import ../packages/_sources/generated.nix { inherit (pkgs) fetchurl fetchzip; };
+      sources = pkgs.callPackage ../packages/_sources/generated.nix { };
       source = sources.proton-cachyos;
     in
     {
