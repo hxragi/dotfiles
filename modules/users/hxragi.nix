@@ -10,9 +10,6 @@ in
       hiddenApps = [
         "bottom"
         "fnott"
-        "foot"
-        "foot-server"
-        "footclient"
         "kvantummanager"
         "nvim"
         "qt5ct"

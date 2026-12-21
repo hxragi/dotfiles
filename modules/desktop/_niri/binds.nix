@@ -11,7 +11,7 @@ let
 in
 {
   programs.niri.settings.binds = {
-    "Mod+Return".action.spawn = "footclient";
+    "Mod+Return".action.spawn = "handterm";
     "Mod+C".action.spawn = "fuzzel";
 
     "Mod+Q" = {
