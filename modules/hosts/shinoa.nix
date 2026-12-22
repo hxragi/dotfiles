@@ -20,11 +20,10 @@ in
   };
 
   flake.nixosConfigurations.${host} = inputs.nixpkgs.lib.nixosSystem {
-    system = "x86_64-linux";
-
     modules =
       (lib.attrValues config.flake.modules.nixos)
       ++ [
+        { nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux"; }
         inputs.disko.nixosModules.disko
         inputs.preservation.nixosModules.preservation
         inputs.sops-nix.nixosModules.sops
@@ -38,14 +37,13 @@ in
         ({ config, pkgs, ... }: {
           networking = {
             hostName = lib.mkDefault host;
-            networkmanager.enable = lib.mkForce false;
-            dhcpcd.enable = lib.mkForce false;
-            useNetworkd = lib.mkForce true;
+            useNetworkd = true;
             useDHCP = lib.mkForce false;
           };
 
           systemd.network = {
             enable = true;
+            wait-online.enable = false;
 
             networks."10-wired" = {
               matchConfig.Name = "en*";
@@ -81,18 +79,48 @@ in
             };
           };
 
-          systemd.tmpfiles.rules = [
-            "d /persist/swap 0700 root root -"
-            "h /persist/swap - - - - +C"
-            "d /persist/torrents 0755 ${user} users -"
-            "h /persist/torrents - - - - +C"
-            "d /persist/steam/shadercache 0755 ${user} users -"
-            "h /persist/steam/shadercache - - - - +C"
-            "d /persist/steam/compatdata 0755 ${user} users -"
-            "h /persist/steam/compatdata - - - - +C"
-            "d /persist/vms 0755 ${user} users -"
-            "h /persist/vms - - - - +C"
-          ];
+          systemd.tmpfiles.settings."10-persist" = {
+            "/persist/swap" = {
+              d = {
+                user = "root";
+                group = "root";
+                mode = "0700";
+              };
+              h.argument = "+C";
+            };
+            "/persist/torrents" = {
+              d = {
+                inherit user;
+                group = "users";
+                mode = "0755";
+              };
+              h.argument = "+C";
+            };
+            "/persist/steam/shadercache" = {
+              d = {
+                inherit user;
+                group = "users";
+                mode = "0755";
+              };
+              h.argument = "+C";
+            };
+            "/persist/steam/compatdata" = {
+              d = {
+                inherit user;
+                group = "users";
+                mode = "0755";
+              };
+              h.argument = "+C";
+            };
+            "/persist/vms" = {
+              d = {
+                inherit user;
+                group = "users";
+                mode = "0755";
+              };
+              h.argument = "+C";
+            };
+          };
 
           hardware.graphics.extraPackages = [
             pkgs.intel-media-driver
