@@ -1,5 +1,6 @@
 #!/usr/bin/env nix-shell
 #!nix-shell -i bash -p curl jq nix
+# shellcheck shell=bash
 set -euo pipefail
 cd "$(dirname "$0")"
 
