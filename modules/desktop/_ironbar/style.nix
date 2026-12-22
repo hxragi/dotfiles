@@ -1,27 +1,19 @@
-{ config, lib, ... }:
+{ config, ... }:
 let
   c = config.lib.stylix.colors.withHashtag;
   font = config.stylix.fonts.monospace.name;
-  fontSize = config.stylix.fonts.sizes.terminal;
-  palette = {
-    base = c.base00;
-    mantle = "#181825";
-    crust = "#11111b";
-    surface0 = c.base01;
-    surface1 = c.base02;
-    overlay0 = c.base03;
-    subtext0 = c.base04;
-    text = c.base05;
-    lavender = c.base07;
-    red = c.base08;
-  };
-  colors = lib.concatStringsSep "\n" (
-    lib.mapAttrsToList (name: hex: "@define-color ${name} ${hex};") palette
-  );
+  fontSize = config.stylix.fonts.sizes.terminal - 1;
 in
 {
   programs.ironbar.style = ''
-    ${colors}
+    @define-color bg ${c.base00};
+    @define-color bg-alt ${c.base01};
+    @define-color surface ${c.base02};
+    @define-color muted ${c.base03};
+    @define-color subtext ${c.base04};
+    @define-color fg ${c.base05};
+    @define-color accent ${c.base07};
+    @define-color urgent ${c.base08};
 
     * {
       border: none;
@@ -37,213 +29,137 @@ in
     label,
     image {
       background-color: transparent;
-      color: @text;
+      color: @fg;
     }
 
     button {
       padding: 0 6px;
       margin: 0;
-      background-color: transparent;
-      background-image: none;
-      border: none;
-      box-shadow: none;
       outline: none;
     }
 
     button:hover {
-      background-color: @surface0;
+      background-color: @bg-alt;
     }
 
     button:active {
-      background-color: @surface1;
+      background-color: @surface;
     }
 
     button:focus,
     button:focus-visible,
     button:focus-within {
-      border: none;
-      box-shadow: none;
       outline: none;
-      outline-width: 0;
-      outline-offset: 0;
-    }
-
-    .workspaces {
-      background-color: transparent;
     }
 
     .workspaces .item {
       min-width: 18px;
       padding: 0 5px;
-      background-color: transparent;
-      color: @overlay0;
+      color: @muted;
       box-shadow: inset 0 -2px transparent;
     }
 
     .workspaces .item:hover {
       background-color: transparent;
-      color: @text;
-      box-shadow: inset 0 -2px @surface1;
+      color: @fg;
+      box-shadow: inset 0 -2px @surface;
     }
 
     .workspaces .item.visible {
-      background-color: transparent;
-      color: @subtext0;
+      color: @subtext;
     }
 
     .workspaces .item.focused {
-      background-color: transparent;
-      color: @lavender;
-      box-shadow: inset 0 -2px @lavender;
+      color: @accent;
+      box-shadow: inset 0 -2px @accent;
     }
 
     .workspaces .item.urgent {
-      background-color: transparent;
-      color: @red;
-      box-shadow: inset 0 -2px @red;
+      color: @urgent;
+      box-shadow: inset 0 -2px @urgent;
     }
 
     .tray {
-      padding: 0;
       margin-right: 8px;
-      background-color: transparent;
     }
 
     .tray button {
       min-width: 18px;
       padding: 0 3px;
-      background-color: transparent;
-      background-image: none;
-      border: none;
-      box-shadow: none;
-    }
-
-    .tray button:hover {
-      background-color: @surface0;
-      border-radius: 4px;
-    }
-
-    .tray button:active {
-      background-color: @surface1;
       border-radius: 4px;
     }
 
     .clock {
       padding: 0 2px;
-      background-color: transparent;
-      color: @text;
       font-weight: bold;
     }
 
     .clock:hover {
-      color: @lavender;
+      color: @accent;
     }
 
-    popover {
+    popover,
+    popover.menu {
       background-color: transparent;
-      color: @text;
-      border: none;
-      box-shadow: none;
+      color: @fg;
     }
 
     popover > contents,
-    popover contents {
-      background-color: @mantle;
-      color: @text;
-      padding: 6px;
-      border: 1px solid @surface0;
-      border-radius: 8px;
-      box-shadow: none;
-    }
-
-    popover box,
-    popover label,
-    popover image {
-      background-color: transparent;
-    }
-
-    popover.menu {
-      background-color: transparent;
-      border: none;
-      box-shadow: none;
-    }
-
+    popover contents,
     popover.menu > contents,
     popover.menu contents {
-      background-color: @mantle;
-      color: @text;
-      padding: 4px;
-      border: 1px solid @surface0;
-      border-radius: 8px;
-      box-shadow: none;
-    }
-
-    popover.menu stack,
-    popover.menu scrolledwindow,
-    popover.menu viewport,
-    popover.menu box {
-      background-color: transparent;
-      padding: 0;
-      margin: 0;
+      background-color: @bg;
+      color: @fg;
+      padding: 2px;
+      border: none;
+      border-radius: 6px;
     }
 
     popover.menu button,
     popover.menu modelbutton {
-      min-height: 24px;
-      padding: 4px 9px;
-      margin: 1px 0;
-      background-color: transparent;
-      background-image: none;
-      color: @text;
+      min-height: 0;
+      padding: 2px 6px;
+      margin: 0;
       border: none;
-      border-radius: 5px;
-      box-shadow: none;
+      border-radius: 4px;
     }
 
     popover.menu button:hover,
-    popover.menu modelbutton:hover {
-      background-color: @surface0;
-      color: @lavender;
+    popover.menu modelbutton:hover,
+    popover.menu button:checked,
+    popover.menu modelbutton:checked {
+      background-color: @bg-alt;
+      color: @accent;
     }
 
     popover.menu button:active,
     popover.menu modelbutton:active {
-      background-color: @surface1;
-      color: @lavender;
-    }
-
-    popover.menu button:checked,
-    popover.menu modelbutton:checked {
-      background-color: @surface0;
-      color: @lavender;
+      background-color: @surface;
+      color: @accent;
     }
 
     popover.menu button label,
     popover.menu modelbutton label {
-      background-color: transparent;
       color: inherit;
     }
 
     popover.menu separator {
       min-height: 1px;
       margin: 4px 5px;
-      background-color: @surface0;
+      background-color: @bg-alt;
     }
 
     popover arrow {
-      background-color: @mantle;
-      border: 1px solid @surface0;
-      color: @text;
+      background-color: @bg;
+      border: none;
     }
 
     .popup-clock {
-      background-color: @mantle;
-      color: @text;
+      background-color: @bg;
     }
 
     .popup-clock .calendar-clock {
-      background-color: transparent;
-      color: @lavender;
+      color: @accent;
       font-size: 1.4em;
       font-weight: bold;
     }
@@ -251,128 +167,66 @@ in
     calendar,
     calendar.view {
       padding: 8px;
-      background-color: @mantle;
-      color: @text;
-      border: none;
+      background-color: @bg;
       border-radius: 8px;
-      box-shadow: none;
     }
 
     calendar header {
       padding: 2px;
-      background-color: transparent;
-      color: @text;
     }
 
     calendar header button {
       min-width: 24px;
       min-height: 24px;
       padding: 0;
-      background-color: transparent;
-      background-image: none;
-      color: @subtext0;
-      border: none;
+      color: @subtext;
       border-radius: 5px;
-      box-shadow: none;
     }
 
     calendar header button:hover {
-      background-color: @surface0;
-      color: @lavender;
+      background-color: @bg-alt;
+      color: @accent;
     }
 
     calendar header button:active {
-      background-color: @surface1;
-      color: @lavender;
+      background-color: @surface;
+      color: @accent;
     }
 
-    calendar header stack,
-    calendar header stack.month,
-    calendar header label,
-    calendar header label.year {
-      background-color: transparent;
-      color: @text;
+    calendar header label {
       font-weight: bold;
-    }
-
-    calendar grid {
-      background-color: transparent;
     }
 
     calendar grid label {
       padding: 3px 5px;
-      background-color: transparent;
-      color: @text;
       border-radius: 4px;
     }
 
     calendar grid label.day-name {
-      color: @lavender;
+      color: @accent;
       font-weight: bold;
     }
 
-    calendar grid label.week-number {
-      color: @overlay0;
-    }
-
+    calendar grid label.week-number,
     calendar grid label.other-month {
-      color: @overlay0;
+      color: @muted;
     }
 
-    calendar grid label.today {
-      background-color: @lavender;
-      color: @crust;
-      font-weight: bold;
-    }
-
+    calendar grid label.today,
     calendar grid label:selected {
-      background-color: @lavender;
-      color: @crust;
+      background-color: @accent;
+      color: @bg;
+      font-weight: bold;
     }
 
     tooltip {
-      background-color: @mantle;
-      border: 1px solid @surface1;
+      background-color: @bg;
+      border: 1px solid @surface;
       border-radius: 6px;
-      box-shadow: none;
     }
 
     tooltip label {
       padding: 4px 6px;
-      background-color: transparent;
-      color: @text;
-    }
-
-    scale > trough {
-      min-height: 4px;
-      background-color: @surface0;
-      border-radius: 4px;
-    }
-
-    scale > trough > highlight {
-      background-color: @lavender;
-      border-radius: 4px;
-    }
-
-    scale > trough > slider {
-      min-width: 12px;
-      min-height: 12px;
-      background-color: @text;
-      border-radius: 999px;
-    }
-
-    switch {
-      background-color: @surface0;
-      border-radius: 999px;
-    }
-
-    switch > slider {
-      background-color: @text;
-      border-radius: 999px;
-    }
-
-    switch:checked {
-      background-color: @lavender;
     }
   '';
 }
