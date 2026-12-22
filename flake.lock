@@ -877,21 +877,6 @@
         "url": "ssh://git@github.com/hxragi/dotfiles-private.git"
       }
     },
-    "process-compose-flake": {
-      "locked": {
-        "lastModified": 1791992503,
-        "narHash": "sha256-ak6baHPCy6SUTskWRfxdlgF5mtEfFx9kIMskKVPpaMY=",
-        "owner": "Platonic-Systems",
-        "repo": "process-compose-flake",
-        "rev": "8e27bc993c0156b5e033ad5889094d65fd27f623",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Platonic-Systems",
-        "repo": "process-compose-flake",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
@@ -915,9 +900,7 @@
         "preservation": "preservation",
         "prismnix": "prismnix",
         "private": "private",
-        "process-compose-flake": "process-compose-flake",
         "sops-nix": "sops-nix",
-        "srvos": "srvos",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix"
       }
@@ -939,26 +922,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "srvos": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797820607,
-        "narHash": "sha256-sDyYFPVn1+oMbMQyTBemFY7yQUg9gdIXWDh8FCm2Bro=",
-        "owner": "nix-community",
-        "repo": "srvos",
-        "rev": "bcaa6266427d0390704e6c72058037130a656864",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "srvos",
         "type": "github"
       }
     },

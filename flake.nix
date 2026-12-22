@@ -75,13 +75,8 @@
       url = "git+ssh://git@github.com/hxragi/dotfiles-private.git";
       flake = false;
     };
-    process-compose-flake.url = "github:Platonic-Systems/process-compose-flake";
     sops-nix = {
       url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    srvos = {
-      url = "github:nix-community/srvos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
