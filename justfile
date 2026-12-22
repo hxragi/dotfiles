@@ -22,8 +22,6 @@ update:
 gc:
     nh clean all --keep 5 --keep-since 14d
     sudo nix-store --optimise
-    sudo journalctl --vacuum-time=1month
-    sudo journalctl --vacuum-size=50M
     sudo systemd-tmpfiles --create --clean --exclude-prefix=/dev
     df -h / /nix/store
 

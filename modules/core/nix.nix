@@ -14,7 +14,7 @@
 
       channel.enable = false;
       registry = lib.mapAttrs (_: flake: { inherit flake; }) (
-        lib.filterAttrs (name: flake: name != "self" && lib.isType "flake" flake) inputs
+        lib.filterAttrs (name: flake: name != "self" && flake ? outPath && flake ? outputs) inputs
       );
       nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
 
@@ -57,12 +57,6 @@
         ];
 
         narinfo-cache-negative-ttl = 300;
-      };
-
-      gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 14d";
       };
     };
 

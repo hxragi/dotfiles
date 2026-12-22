@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.bootloader = { lib, ... }: {
+  flake.modules.nixos.bootloader = _: {
     boot = {
       loader = {
         systemd-boot = {
@@ -9,7 +9,6 @@
         efi.canTouchEfiVariables = true;
       };
 
-      binfmt.emulatedSystems = lib.mkForce [ ];
       bcache.enable = false;
       kexec.enable = false;
     };
