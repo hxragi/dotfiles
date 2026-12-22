@@ -44,8 +44,6 @@
       };
 
       targets.getty.wants = [ ];
-
-      timers."systemd-tmpfiles-clean".enable = true;
     };
   };
 }
