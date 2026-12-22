@@ -1,7 +1,11 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   flake.modules.homeManager.quiet-md =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       quietPrefs = "${config.xdg.dataHome}/quiet-md/settings/preferences.json";
     in

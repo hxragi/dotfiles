@@ -32,9 +32,7 @@ _: {
           pkgs.makeWrapper
         ];
 
-        buildInputs = [
-          pkgs.stdenv.cc.cc.lib
-        ];
+        buildInputs = [ pkgs.stdenv.cc.cc.lib ];
 
         sourceRoot = ".";
 

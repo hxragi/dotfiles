@@ -3,7 +3,7 @@
     devShells = {
       default = config.devShells.dotfiles;
 
-      dotfiles = pkgs.mkShell {
+      dotfiles = pkgs.mkShellNoCC {
         packages = builtins.attrValues {
           inherit (pkgs)
             just
@@ -18,8 +18,6 @@
             yamlfmt
             ;
         };
-
-        NIX_CONFIG = "experimental-features = nix-command flakes";
       };
     };
   };

@@ -6,7 +6,7 @@ _: {
       source = sources.scant;
     in
     {
-      packages.scant = pkgs.stdenv.mkDerivation (finalAttrs: {
+      packages.scant = pkgs.stdenv.mkDerivation (_finalAttrs: {
         inherit (source) pname version src;
 
         nativeBuildInputs = [ pkgs.autoPatchelfHook ];
