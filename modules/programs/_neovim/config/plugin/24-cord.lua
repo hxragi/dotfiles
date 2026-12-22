@@ -5,7 +5,10 @@ local function vague(name)
 end
 
 require("cord").setup({
-  editor = { tooltip = "Neovim" },
+  editor = {
+    tooltip = "Neovim",
+    icon = icons_base .. "neovim.png",
+  },
   idle = { enabled = false },
   display = {
     theme = "void",
