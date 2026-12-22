@@ -71,7 +71,7 @@ let
     rotateWithMinecart = false;
     operatorItemsTab = false;
     autoSuggestions = true;
-    bobView = true;
+    bobView = false;
     toggleCrouch = false;
     toggleSprint = true;
     toggleAttack = false;
