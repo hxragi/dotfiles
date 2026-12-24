@@ -1,16 +1,7 @@
 { inputs, ... }: {
   flake.modules.nixos.nix = { lib, pkgs, ... }: {
     nix = {
-      package = pkgs.symlinkJoin {
-        name = "lix-with-git";
-        inherit (pkgs.lix) pname version meta;
-        paths = [ pkgs.lix ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          wrapProgram $out/bin/nix \
-            --prefix PATH : ${lib.makeBinPath [ pkgs.gitMinimal ]}
-        '';
-      };
+      package = pkgs.lix;
 
       channel.enable = false;
       registry = lib.mapAttrs (_: flake: { inherit flake; }) (
@@ -49,11 +40,13 @@
           "https://nix-community.cachix.org"
           "https://jakestanger.cachix.org"
           "https://cache.lantian.pub/lantian"
+          "https://cache.nixos-cuda.org"
         ];
         extra-trusted-public-keys = [
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
           "jakestanger.cachix.org-1:VWJE7AWNe5/KOEvCQRxoE8UsI2Xs2nHULJ7TEjYm7mM="
           "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+          "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
         ];
 
         narinfo-cache-negative-ttl = 300;
@@ -68,10 +61,7 @@
         ManagedOOMMemoryPressure = "kill";
       };
 
-      services.nix-daemon = {
-        path = [ pkgs.gitMinimal ];
-        serviceConfig.Slice = "nix-daemon.slice";
-      };
+      services.nix-daemon.serviceConfig.Slice = "nix-daemon.slice";
     };
   };
 }
