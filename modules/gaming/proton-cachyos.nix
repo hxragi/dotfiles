@@ -18,7 +18,8 @@
         buildCommand = ''
           runHook preBuild
           echo "${finalAttrs.pname} нельзя ставить в окружение, используй programs.steam.extraCompatPackages" > $out
-          ln -s $src $steamcompattool
+          mkdir -p $steamcompattool
+          tar -xf $src --strip-components=1 -C $steamcompattool
           runHook postBuild
         '';
 
