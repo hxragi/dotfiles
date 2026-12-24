@@ -480,7 +480,7 @@
           clientPlacementRotation = true;
           clientPlacementValidation = true;
           customInventoryGuiScale = 2;
-          darknessScaleOverrideValue = 0.45;
+          darknessScaleOverrideValue = 0.0;
           debugLogging = false;
           elytraCameraIndicator = "with_key";
           entityDataSync = {
@@ -1245,7 +1245,7 @@
           tweakCommandBlockExtraFields = false;
           tweakCustomFlyDeceleration = false;
           tweakCustomInventoryScreenScale = false;
-          tweakDarknessVisibility = false;
+          tweakDarknessVisibility = true;
           tweakElytraCamera = false;
           tweakEmptyShulkerBoxesStack = false;
           tweakEntityReachOverride = false;
@@ -1261,7 +1261,7 @@
           tweakFlexibleBlockPlacement = false;
           tweakFlySpeed = false;
           tweakFreeCamera = false;
-          tweakGammaOverride = false;
+          tweakGammaOverride = true;
           tweakHandRestock = false;
           tweakHangableEntityBypass = false;
           tweakHoldAttack = false;

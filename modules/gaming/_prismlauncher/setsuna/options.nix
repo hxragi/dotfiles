@@ -89,7 +89,7 @@ let
     quitShortcuts = true;
     ctrlClickEmulatesRightClick = false;
     glDebugVerbosity = 1;
-    skipMultiplayerWarning = false;
+    skipMultiplayerWarning = true;
     hideMatchedNames = true;
     joinedFirstServer = false;
     syncChunkWrites = false;
