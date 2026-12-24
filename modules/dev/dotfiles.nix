@@ -7,7 +7,6 @@
         packages = builtins.attrValues {
           inherit (pkgs)
             just
-            gitMinimal
             sops
             nixd
             nixfmt

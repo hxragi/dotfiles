@@ -70,7 +70,6 @@
                   "PATH"
                   ":"
                   (lib.makeBinPath [
-                    pkgs.gitMinimal
                     pkgs.ripgrep
                     pkgs.fd
                     pkgs.wl-clipboard
