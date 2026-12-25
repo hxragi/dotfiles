@@ -1,5 +1,4 @@
+{ ... }:
 {
-  flake.modules.nixos.logind = {
-    services.acpid.enable = false;
-  };
+  services.logind.settings.Login.HandlePowerKey = "ignore";
 }
