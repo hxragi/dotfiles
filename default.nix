@@ -7,8 +7,7 @@ let
     config.allowUnfree = true;
     overlays = [
       (import sources.nix-cachyos-kernel).overlays.pinned
-      (import sources.helium).overlays.default
-      (import sources.niri).overlays.niri
+      (import (sources.helium + "/overlay.nix"))
     ];
   };
 
@@ -26,7 +25,7 @@ let
       pkgs
       // {
         inherit sources palette;
-        wrapperModules = (import sources.nix-wrapper-modules).wrappers;
+        wrapperModules = (import sources.nix-wrapper-modules { inherit pkgs; }).wrappers;
       }
     );
     directory = ./wrappers;
@@ -47,6 +46,15 @@ let
       user = "hxragi";
     };
     modules = [
+      {
+        nixpkgs = {
+          config.allowUnfree = true;
+          overlays = [
+            (import sources.nix-cachyos-kernel).overlays.pinned
+            (import (sources.helium + "/overlay.nix"))
+          ];
+        };
+      }
       ./host
       ./modules
     ];

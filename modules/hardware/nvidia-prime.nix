@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   hardware.nvidia = {
     modesetting.enable = true;
     open = true;

@@ -1,4 +1,3 @@
-{ ... }:
-{
-  boot.initrd.systemd.enable = true;
+_: {
+  # Scripted initrd has been removed in nixpkgs; systemd initrd is now the default.
 }

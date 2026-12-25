@@ -9,11 +9,11 @@
 }:
 {
   imports = [
-    (import sources.disko).nixosModules.disko
-    (import sources.preservation).nixosModules.preservation
-    (import sources.sops-nix).nixosModules.sops
+    (sources.disko + "/module.nix")
+    (sources.preservation + "/module.nix")
+    (sources.sops-nix + "/modules/sops")
     (import sources.nix-maid).nixosModules.default
-    (import sources.nixos-facter-modules).nixosModules.facter
+    (sources.nixos-facter-modules + "/modules/nixos/facter.nix")
 
     ./hardware.nix
     ./disko.nix
@@ -35,6 +35,8 @@
     age.keyFile = "/persist/var/lib/sops-nix/key.txt";
     secrets."${user}-password".neededForUsers = true;
   };
+
+  programs.fish.enable = true;
 
   users = {
     mutableUsers = false;
