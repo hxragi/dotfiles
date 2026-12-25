@@ -1,1 +1,1 @@
-{ tmux }: tmux
+{ rmux }: rmux
