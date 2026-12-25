@@ -1,3 +1,9 @@
 _: {
-  services.power-profiles-daemon.enable = true;
+  services = {
+    thermald.enable = true;
+    tuned = {
+      enable = true;
+      ppdSupport = true;
+    };
+  };
 }

@@ -1,4 +1,7 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.nautilus ];
+  environment = {
+    systemPackages = [ pkgs.nautilus ];
+    gnome.excludePackages = [ pkgs.nautilus ];
+  };
 }

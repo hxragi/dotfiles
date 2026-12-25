@@ -2,9 +2,9 @@
   config,
   host,
   lib,
-  pkgs,
   sources,
   user,
+  wrappers,
   ...
 }:
 {
@@ -36,6 +36,8 @@
     secrets."${user}-password".neededForUsers = true;
   };
 
+  environment.systemPackages = builtins.attrValues wrappers;
+
   programs.fish.enable = true;
 
   users = {
@@ -49,7 +51,7 @@
         "podman"
         "audio"
       ];
-      shell = pkgs.fish;
+      shell = wrappers.fish;
       hashedPasswordFile = config.sops.secrets."${user}-password".path;
     };
   };
