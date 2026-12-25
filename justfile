@@ -4,29 +4,35 @@ default:
     @just --list
 
 fmt:
-    nix fmt
+    nixfmt default.nix host modules wrappers packages
+    statix check .
+    deadnix --fail .
 
 check:
-    nix flake check --print-build-logs
+    nix-build -A shinoa --no-out-link
+
+run pkg:
+    nix-build -A wrappers.{{pkg}} --no-out-link | xargs -I{} {}/bin/{{pkg}}
 
 switch:
-    nh os switch
+    sudo nixos-rebuild switch --file . --attr nixos.shinoa
 
-home:
-    nh home switch
+test:
+    sudo nixos-rebuild test --file . --attr nixos.shinoa
+
+vm:
+    nixos-rebuild build-vm --file . --attr nixos.shinoa
 
 update:
-    nix flake update
-    nix flake check --print-build-logs
+    npins update
+    nix-build -A shinoa --no-out-link
+
+update-one name:
+    npins update {{name}}
+    nix-build -A shinoa --no-out-link
 
 gc:
     nh clean all --keep 5 --keep-since 14d
     sudo nix-store --optimise
     sudo systemd-tmpfiles --create --clean --exclude-prefix=/dev
     df -h / /nix/store
-
-audit:
-    systemctl list-units --type=service --state=running --no-pager
-    systemctl list-timers --all --no-pager
-    systemctl list-sockets --all --no-pager
-    systemctl --user list-units --type=service --no-pager
