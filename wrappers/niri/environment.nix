@@ -1,5 +1,5 @@
 {
-  programs.niri.settings.environment = {
+  settings.environment = {
     "NIXOS_OZONE_WL" = "1";
   };
 }

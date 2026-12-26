@@ -1,70 +1,67 @@
-{ config, lib, ... }:
+{ lib, ... }:
 let
-  actions = config.lib.niri.actions;
-
   workspaceBinds = lib.mergeAttrsList (
     lib.concatMap (n: [
-      { "Mod+${toString n}".action.focus-workspace = n; }
-      { "Mod+Shift+${toString n}".action.move-column-to-workspace = n; }
+      { "Mod+${toString n}".focus-workspace = n; }
+      { "Mod+Shift+${toString n}".move-column-to-workspace = n; }
     ]) (lib.range 1 9)
   );
 in
 {
-  programs.niri.settings.binds = {
-    "Mod+Return".action.spawn = "footclient";
-    "Mod+C".action.spawn = "fuzzel";
+  settings.binds = {
+    "Mod+Return".spawn = "footclient";
+    "Mod+C".spawn = "fuzzel";
 
-    "Mod+Q" = {
-      action = actions.close-window;
-      repeat = false;
+    "Mod+Q" = _: {
+      props.repeat = false;
+      content.close-window = _: { };
     };
 
-    "Mod+L" = {
-      action.spawn = [
+    "Mod+L" = _: {
+      props.repeat = false;
+      content.spawn = [
         "loginctl"
         "lock-session"
       ];
-
-      repeat = false;
     };
 
-    "Mod+Left".action = actions.focus-column-left;
-    "Mod+Down".action = actions.focus-window-down;
-    "Mod+Up".action = actions.focus-window-up;
-    "Mod+Right".action = actions.focus-column-right;
+    "Mod+Left".focus-column-left = _: { };
+    "Mod+Down".focus-window-down = _: { };
+    "Mod+Up".focus-window-up = _: { };
+    "Mod+Right".focus-column-right = _: { };
 
-    "Mod+Ctrl+Left".action = actions.move-column-left;
-    "Mod+Ctrl+Down".action = actions.move-window-down;
-    "Mod+Ctrl+Up".action = actions.move-window-up;
-    "Mod+Ctrl+Right".action = actions.move-column-right;
+    "Mod+Ctrl+Left".move-column-left = _: { };
+    "Mod+Ctrl+Down".move-window-down = _: { };
+    "Mod+Ctrl+Up".move-window-up = _: { };
+    "Mod+Ctrl+Right".move-column-right = _: { };
 
-    "Mod+Shift+Left".action = actions.focus-monitor-left;
-    "Mod+Shift+Down".action = actions.focus-monitor-down;
-    "Mod+Shift+Up".action = actions.focus-monitor-up;
-    "Mod+Shift+Right".action = actions.focus-monitor-right;
+    "Mod+Shift+Left".focus-monitor-left = _: { };
+    "Mod+Shift+Down".focus-monitor-down = _: { };
+    "Mod+Shift+Up".focus-monitor-up = _: { };
+    "Mod+Shift+Right".focus-monitor-right = _: { };
 
-    "Mod+Shift+Ctrl+Left".action = actions.move-column-to-monitor-left;
-    "Mod+Shift+Ctrl+Down".action = actions.move-column-to-monitor-down;
-    "Mod+Shift+Ctrl+Up".action = actions.move-column-to-monitor-up;
-    "Mod+Shift+Ctrl+Right".action = actions.move-column-to-monitor-right;
+    "Mod+Shift+Ctrl+Left".move-column-to-monitor-left = _: { };
+    "Mod+Shift+Ctrl+Down".move-column-to-monitor-down = _: { };
+    "Mod+Shift+Ctrl+Up".move-column-to-monitor-up = _: { };
+    "Mod+Shift+Ctrl+Right".move-column-to-monitor-right = _: { };
 
-    "Mod+F".action = actions.maximize-column;
-    "Mod+Shift+F".action = actions.fullscreen-window;
+    "Mod+F".maximize-column = _: { };
+    "Mod+Shift+F".fullscreen-window = _: { };
 
-    "Mod+Ctrl+F".action = actions.expand-column-to-available-width;
-    "Mod+Ctrl+C".action = actions.center-visible-columns;
+    "Mod+Ctrl+F".expand-column-to-available-width = _: { };
+    "Mod+Ctrl+C".center-visible-columns = _: { };
 
-    "Mod+Minus".action = actions.set-column-width "-10%";
-    "Mod+Equal".action = actions.set-column-width "+10%";
+    "Mod+Minus".set-column-width = "-10%";
+    "Mod+Equal".set-column-width = "+10%";
 
-    "Mod+Shift+Minus".action = actions.set-window-height "-10%";
-    "Mod+Shift+Equal".action = actions.set-window-height "+10%";
+    "Mod+Shift+Minus".set-window-height = "-10%";
+    "Mod+Shift+Equal".set-window-height = "+10%";
 
-    "Print".action.screenshot = { };
-    "Ctrl+Print".action.screenshot-screen = { };
-    "Alt+Print".action.screenshot-window = { };
+    "Print".screenshot = _: { };
+    "Ctrl+Print".screenshot-screen = _: { };
+    "Alt+Print".screenshot-window = _: { };
 
-    "Mod+Shift+E".action = actions.quit;
+    "Mod+Shift+E".quit = _: { };
   }
   // workspaceBinds;
 }

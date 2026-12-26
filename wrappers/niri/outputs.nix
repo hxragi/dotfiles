@@ -1,36 +1,32 @@
 {
-  programs.niri.settings.outputs = {
+  settings.outputs = {
     "Xiaomi Corporation Mi Monitor 5833410121393" = {
-      mode = {
-        width = 1920;
-        height = 1080;
-        refresh = 144.106;
-      };
+      mode = "1920x1080@144.106";
 
-      position = {
-        x = 0;
-        y = 0;
+      position = _: {
+        props = {
+          x = 0;
+          y = 0;
+        };
       };
 
       scale = 1.0;
-      transform.rotation = 0;
-      focus-at-startup = true;
+      transform = "normal";
+      focus-at-startup = _: { };
     };
 
     "eDP-1" = {
-      mode = {
-        width = 1920;
-        height = 1080;
-        refresh = 144.149;
-      };
+      mode = "1920x1080@144.149";
 
-      position = {
-        x = -1920;
-        y = 0;
+      position = _: {
+        props = {
+          x = -1920;
+          y = 0;
+        };
       };
 
       scale = 1.0;
-      transform.rotation = 0;
+      transform = "normal";
     };
   };
 }

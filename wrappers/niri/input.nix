@@ -1,5 +1,5 @@
 {
-  programs.niri.settings.input = {
+  settings.input = {
     keyboard = {
       xkb = {
         layout = "us,ru";
@@ -8,25 +8,24 @@
 
       repeat-delay = 400;
       repeat-rate = 25;
-      numlock = true;
+      numlock = _: { };
     };
 
     touchpad = {
-      tap = true;
-      natural-scroll = true;
+      tap = _: { };
+      natural-scroll = _: { };
       accel-profile = "flat";
       scroll-method = "two-finger";
-      disabled-on-external-mouse = true;
+      disabled-on-external-mouse = _: { };
     };
 
     mouse = {
       accel-profile = "flat";
-      middle-emulation = true;
+      middle-emulation = _: { };
     };
 
-    focus-follows-mouse = {
-      enable = true;
-      max-scroll-amount = "0%";
+    focus-follows-mouse = _: {
+      props.max-scroll-amount = "0%";
     };
   };
 }

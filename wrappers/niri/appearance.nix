@@ -1,11 +1,16 @@
 {
-  programs.niri.settings = {
-    prefer-no-csd = true;
+  settings = {
+    prefer-no-csd = _: { };
 
-    hotkey-overlay.skip-at-startup = true;
+    hotkey-overlay.skip-at-startup = _: { };
 
     screenshot-path = null;
 
-    animations.enable = false;
+    animations.slowdown = 0.5;
+
+    cursor = {
+      xcursor-theme = "phinger-cursors-dark";
+      xcursor-size = 24;
+    };
   };
 }
