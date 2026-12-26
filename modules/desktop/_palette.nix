@@ -1,22 +1,22 @@
 {
-  # Vesper dark palette (base16, no leading '#')
+  # Vague dark palette (base16, no leading '#')
   colors = {
-    base00 = "101010";
-    base01 = "1c1c1c";
-    base02 = "232323";
-    base03 = "505050";
-    base04 = "7e7e7e";
-    base05 = "ffffff";
-    base06 = "d9d9d9";
-    base07 = "ffc799";
-    base08 = "ff8080";
-    base09 = "ff7300";
-    base0A = "ffc799";
-    base0B = "99ffe4";
-    base0C = "a0a0a0";
-    base0D = "a0a0a0";
-    base0E = "ffc799";
-    base0F = "a0a0a0";
+    base00 = "141415";
+    base01 = "1c1c24";
+    base02 = "252530";
+    base03 = "606079";
+    base04 = "878787";
+    base05 = "cdcdcd";
+    base06 = "c3c3d5";
+    base07 = "d8d8d8";
+    base08 = "d8647e";
+    base09 = "e0a363";
+    base0A = "f3be7c";
+    base0B = "7fa563";
+    base0C = "b4d4cf";
+    base0D = "6e94b2";
+    base0E = "aeaed1";
+    base0F = "c48282";
   };
 
   fonts = {

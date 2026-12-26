@@ -13,7 +13,7 @@
     autoEnable = true;
     polarity = "dark";
     image = palette.wallpaper;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/vesper.yaml";
+    base16Scheme = palette.colors;
 
     cursor = {
       package = pkgs.bibata-cursors;
