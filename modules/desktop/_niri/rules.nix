@@ -5,7 +5,7 @@
 
       geometry-corner-radius =
         let
-          radius = 8.0;
+          radius = 10.0;
         in
         {
           top-left = radius;

@@ -6,6 +6,9 @@
 
     screenshot-path = null;
 
-    animations.enable = false;
+    animations = {
+      enable = true;
+      slowdown = 0.5;
+    };
   };
 }

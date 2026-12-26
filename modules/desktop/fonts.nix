@@ -8,7 +8,15 @@
         ibm-plex
         noto-fonts-color-emoji
         ;
-      iosevka-term = pkgs.nerd-fonts.iosevka-term;
+      geist-mono = pkgs.nerd-fonts.geist-mono;
+    };
+    fontconfig = {
+      antialias = true;
+      hinting = {
+        enable = true;
+        style = "slight";
+      };
+      subpixel.rgba = "rgb";
     };
   };
 }

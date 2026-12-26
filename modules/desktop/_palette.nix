@@ -21,19 +21,19 @@
 
   fonts = {
     sansSerif = "Geist";
-    monospace = "IosevkaTerm Nerd Font";
+    monospace = "GeistMono Nerd Font";
     serif = "IBM Plex Serif";
     emoji = "Noto Color Emoji";
     sizes = {
-      terminal = 16;
-      applications = 12;
-      desktop = 12;
-      popups = 20;
+      applications = 11;
+      desktop = 10;
+      terminal = 12;
+      popups = 11;
     };
   };
 
   cursor = {
-    name = "Bibata-Modern-Ice";
+    name = "phinger-cursors-dark";
     size = 24;
   };
 

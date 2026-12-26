@@ -4,7 +4,7 @@
     systemd = true;
     config = {
       position = "top";
-      height = 24;
+      height = 28;
       start = [ { type = "workspaces"; } ];
       end = [
         { type = "tray"; }

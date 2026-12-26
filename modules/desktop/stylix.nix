@@ -16,7 +16,7 @@
     base16Scheme = palette.colors;
 
     cursor = {
-      package = pkgs.bibata-cursors;
+      package = pkgs.phinger-cursors;
       name = palette.cursor.name;
       size = palette.cursor.size;
     };
@@ -28,7 +28,7 @@
       };
 
       monospace = {
-        package = pkgs.nerd-fonts.iosevka-term;
+        package = pkgs.nerd-fonts.geist-mono;
         name = palette.fonts.monospace;
       };
 

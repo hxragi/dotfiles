@@ -22,6 +22,12 @@ in
       background-image: none;
       font-family: "${font}";
       font-size: ${toString fontSize}px;
+      font-feature-settings: "tnum";
+    }
+
+    window {
+      background-color: @bg;
+      border-bottom: 1px solid @surface;
     }
 
     box,
