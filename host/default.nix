@@ -9,14 +9,13 @@
 }:
 {
   imports = [
-    (sources.disko + "/module.nix")
     (sources.preservation + "/module.nix")
+    (sources.disko + "/module.nix")
     (sources.sops-nix + "/modules/sops")
     (import sources.nix-maid).nixosModules.default
     (sources.nixos-facter-modules + "/modules/nixos/facter.nix")
 
     ./hardware.nix
-    ./disko.nix
     ./fifine.nix
     ./preservation.nix
   ]
