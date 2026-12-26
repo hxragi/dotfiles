@@ -15,13 +15,13 @@ run pkg:
     nix-build -A wrappers.{{pkg}} --no-out-link | xargs -I{} {}/bin/{{pkg}}
 
 switch:
-    sudo nixos-rebuild switch --file . --attr nixos.shinoa
+    nh os switch --file . nixos.shinoa
 
 test:
-    sudo nixos-rebuild test --file . --attr nixos.shinoa
+    nh os test --file . nixos.shinoa
 
 vm:
-    nixos-rebuild build-vm --file . --attr nixos.shinoa
+    nh os build-vm --file . nixos.shinoa
 
 update:
     npins update
