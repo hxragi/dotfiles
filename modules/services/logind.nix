@@ -1,3 +1,6 @@
 _: {
-  services.logind.settings.Login.HandlePowerKey = "ignore";
+  services = {
+    acpid.enable = false;
+    logind.settings.Login.HandlePowerKey = "ignore";
+  };
 }

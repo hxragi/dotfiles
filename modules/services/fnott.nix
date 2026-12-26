@@ -1,9 +1,41 @@
 {
   lib,
+  palette,
   pkgs,
+  user,
   ...
 }:
+let
+  c = palette.colors;
+  font = palette.fonts.sansSerif;
+in
 {
+  users.users.${user}.maid.file.xdg_config."fnott/fnott.ini".text = ''
+    [main]
+    anchor=top-right
+    edge-margin-vertical=8
+    edge-margin-horizontal=8
+    notification-margin=6
+    padding-vertical=10
+    padding-horizontal=12
+    max-width=360
+    max-height=120
+    border-size=2
+    background=${c.base00}ff
+    border-color=${c.base07}ff
+    title-font=${font}:size=11:weight=bold
+    title-color=${c.base05}ff
+    summary-font=${font}:size=10
+    summary-color=${c.base04}ff
+    body-font=${font}:size=10
+    body-color=${c.base04}ff
+    default-timeout=5
+    max-timeout=10
+
+    [critical]
+    border-color=${c.base08}ff
+  '';
+
   systemd.user.services.fnott = {
     description = "Fnott Wayland notification daemon";
     after = [ "graphical-session.target" ];
