@@ -4,21 +4,24 @@ default:
     @just --list
 
 fmt:
-    nixfmt default.nix host modules wrappers packages
+    find default.nix host modules wrappers packages -name "*.nix" ! -path "packages/_sources/*" -print0 | xargs -0 nixfmt
     statix check .
-    deadnix --fail .
+    deadnix --fail --exclude npins/default.nix packages/_sources/generated.nix .
 
 check:
-    nix-build -A shinoa --no-out-link
+    nix-shell -p nixf-diagnose --run 'find default.nix host modules wrappers packages -name "*.nix" ! -path "packages/_sources/*" -print0 | xargs -0 nixf-diagnose'
+    nix-shell -p ast-grep --run '! ast-grep --lang nix --pattern '\''with $A; $B'\'' default.nix host modules wrappers packages | grep -q .'
+    nix-shell -p ast-grep --run '! ast-grep --lang nix --pattern '\''rec { $$$ }'\'' default.nix host modules wrappers packages | grep -q .'
+    nix-build -A shinoa --no-out-link --option abort-on-warn true --option allow-import-from-derivation false
 
 run pkg:
     nix-build -A wrappers.{{pkg}} --no-out-link | xargs -I{} {}/bin/{{pkg}}
 
-switch:
-    nh os switch --file . nixos.shinoa
+switch: fmt check
+    nh os switch --file . nixos.shinoa -- --option abort-on-warn true --option allow-import-from-derivation false
 
-test:
-    nh os test --file . nixos.shinoa
+test: fmt check
+    nh os test --file . nixos.shinoa -- --option abort-on-warn true --option allow-import-from-derivation false
 
 vm:
     nh os build-vm --file . nixos.shinoa

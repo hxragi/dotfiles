@@ -1,0 +1,4 @@
+ignore = [
+  "npins/default.nix",
+  "packages/_sources/generated.nix",
+]
