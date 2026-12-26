@@ -24,7 +24,7 @@ let
           search = rb'\x48\x85\xc9\x0f\x84.{4}\x80\x79\x08\x00\x0f\x85.{4}\x48\x89\xc8\x90?\xe8'
           m = re.search(search, data, re.DOTALL)
           if not m:
-              print('❌ Signature NOT found in binary')
+              print('Signature NOT found in binary')
               sys.exit(1)
 
           offset = m.start()
@@ -33,10 +33,10 @@ let
 
           with open('$BIN', 'wb') as f:
               f.write(data_ba)
-          print('✅ Patch applied successfully at offset', hex(offset))
+          print('Patch applied successfully at offset', hex(offset))
           "
           else
-            echo "⚠️ Binary not found at $BIN"
+            echo "Binary not found at $BIN"
             ls -la "$out/bin/" || true
             exit 1
           fi
