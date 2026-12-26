@@ -16,13 +16,14 @@ in
     edge-margin-vertical=8
     edge-margin-horizontal=8
     notification-margin=6
-    padding-vertical=10
-    padding-horizontal=12
+    padding-vertical=12
+    padding-horizontal=16
     max-width=360
     max-height=120
-    border-size=2
+    border-size=1
+    border-radius=10
     background=${c.base00}ff
-    border-color=${c.base07}ff
+    border-color=${c.base02}ff
     title-font=${font}:size=11:weight=bold
     title-color=${c.base05}ff
     summary-font=${font}:size=10

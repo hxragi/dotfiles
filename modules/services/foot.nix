@@ -13,7 +13,7 @@ in
   users.users.${user}.maid.file.xdg_config."foot/foot.ini".text = ''
     [main]
     font=${font}
-    pad=6x6
+    pad=16x16
     initial-window-size-chars=120x32
     login-shell=yes
 
