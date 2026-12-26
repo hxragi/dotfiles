@@ -58,13 +58,13 @@ in
 
       "mimeapps.list".text = ''
         [Default Applications]
-        text/html=helium.desktop
-        application/xhtml+xml=helium.desktop
-        application/pdf=helium.desktop
-        image/svg+xml=helium.desktop
-        x-scheme-handler/http=helium.desktop
-        x-scheme-handler/https=helium.desktop
-        x-scheme-handler/ftp=helium.desktop
+        text/html=elaris.desktop
+        application/xhtml+xml=elaris.desktop
+        application/pdf=elaris.desktop
+        image/svg+xml=elaris.desktop
+        x-scheme-handler/http=elaris.desktop
+        x-scheme-handler/https=elaris.desktop
+        x-scheme-handler/ftp=elaris.desktop
       '';
     };
 
