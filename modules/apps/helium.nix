@@ -1,5 +1,6 @@
 {
   lib,
+  palette,
   pkgs,
   user,
   ...
@@ -7,6 +8,7 @@
 let
   policies = {
     "BrowserSignin" = 0;
+    "BrowserThemeColor" = "#${palette.colors.base01}";
     "PasswordManagerEnabled" = false;
     "SyncDisabled" = true;
     "SpellcheckEnabled" = false;
