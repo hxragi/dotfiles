@@ -12,7 +12,7 @@ require("cord").setup({
   },
   idle = { enabled = false },
   display = {
-    theme = "void",
+    theme = "default",
     flavor = "dark",
   },
   assets = {
