@@ -7,6 +7,7 @@
 
   hardware.graphics = {
     enable = true;
+    enable32Bit = true;
     extraPackages = builtins.attrValues {
       inherit (pkgs)
         intel-media-driver
