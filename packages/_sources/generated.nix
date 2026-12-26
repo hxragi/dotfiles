@@ -14,6 +14,22 @@
       sha256 = "sha256-k2bkDBkfGKWqZP5Ea7sJ1NDJDvdWTZMjW1dwqsyJkiI=";
     };
   };
+  elaris = {
+    pname = "elaris";
+    version = "0.2.0";
+    src = fetchurl {
+      url = "https://github.com/obliqueco/elaris/releases/download/v0.2.0/Elaris-0.2.0-linux-x86_64.AppImage";
+      sha256 = "sha256-X6sZCQXja1bPYsUCP0MTvv0Mg4V7AgZ+voz10JJ8g0M=";
+    };
+  };
+  motly-scl = {
+    pname = "motly-scl";
+    version = "1.9.0-rc.3";
+    src = fetchurl {
+      url = "https://github.com/motly-suana/MotlySCL/releases/download/v1.9.0-rc.3/MotlySCL-x86_64.AppImage";
+      sha256 = "sha256-8ZYx5dK/FAswOmpycTJHg2fM8V8BfPCN7Zx1r0MnRCU=";
+    };
+  };
   proton-cachyos = {
     pname = "proton-cachyos";
     version = "11.0-20261204-slr";

@@ -17,3 +17,13 @@ fetch.url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos
 src.github = "s1dashu/quiet-md"
 src.prefix = "v"
 fetch.url = "https://github.com/s1dashu/quiet-md/releases/download/v$ver/quiet-md-$ver-x86_64.AppImage"
+
+[motly-scl]
+src.github = "motly-suana/MotlySCL"
+src.prefix = "v"
+fetch.url = "https://github.com/motly-suana/MotlySCL/releases/download/v$ver/MotlySCL-x86_64.AppImage"
+
+[elaris]
+src.github = "obliqueco/elaris"
+src.prefix = "v"
+fetch.url = "https://github.com/obliqueco/elaris/releases/download/v$ver/Elaris-$ver-linux-x86_64.AppImage"
