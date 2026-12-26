@@ -6,14 +6,6 @@
   dockerTools,
 }:
 {
-  degenview = {
-    pname = "degenview";
-    version = "0.6.0-rc.57";
-    src = fetchurl {
-      url = "https://github.com/degenview/degenview/releases/download/v0.6.0-rc.57/DegenView-v0.6.0-rc.57-linux-x64.tar.gz";
-      sha256 = "sha256-SwBFZ2Cj4TbAcaOURfQc5YCE8erNSPI51PB6wkDiN4w=";
-    };
-  };
   dota2-mod-manager = {
     pname = "dota2-mod-manager";
     version = "5.1.0";
@@ -36,14 +28,6 @@
     src = fetchurl {
       url = "https://github.com/s1dashu/quiet-md/releases/download/v0.2.15/quiet-md-0.2.15-x86_64.AppImage";
       sha256 = "sha256-Lhem6oCnpTUcp5oDU8DlPFeOqrtQ/NL/eMBguyW7dGY=";
-    };
-  };
-  scant = {
-    pname = "scant";
-    version = "0.1.0";
-    src = fetchurl {
-      url = "https://github.com/GavinScience01/scant/releases/download/v0.1.0/scant-x86_64-unknown-linux-gnu.tar.gz";
-      sha256 = "sha256-9lkIRthF3sxoq36g5A8V6NziV24MzQAfET3He+chquA=";
     };
   };
   superseedr = {
