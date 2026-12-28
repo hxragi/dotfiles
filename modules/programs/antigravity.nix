@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   flake-file.inputs.antigravity-nix = {
     url = "github:jacopone/antigravity-nix";
     inputs.nixpkgs.follows = "nixpkgs";
