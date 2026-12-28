@@ -160,7 +160,6 @@ let
       done
 
       makeWrapper $out/opt/discord-phoenix/DiscordDevelopment $out/bin/discord-phoenix \
-        --set LD_PRELOAD "${sunbird}/lib/libphoenix.so" \
         --prefix LD_LIBRARY_PATH : "$out/opt/discord-phoenix/lib/discord-phoenix:${addDriverRunpath.driverLink}/lib" \
         --suffix VK_ADD_DRIVER_FILES : "${addDriverRunpath.driverLink}/share/vulkan/icd.d" \
         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/"
