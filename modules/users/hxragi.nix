@@ -95,7 +95,7 @@ in
 
         secrets.ssh-private-key = {
           mode = "0400";
-          path = "${config.home.homeDirectory}/.ssh/id_ed25519";
+          path = "${config.home.homeDirectory}/.ssh/id_ecdsa";
         };
       };
     };
