@@ -63,7 +63,7 @@
 
       users.${user} = {
         directories = [
-          ".dotfiles"
+          ".config/nixos"
           ".ssh"
           ".gnupg"
           ".gemini"

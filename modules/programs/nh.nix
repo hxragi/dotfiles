@@ -6,7 +6,7 @@ in
   flake.modules.nixos.nh = {
     programs.nh = {
       enable = true;
-      flake = "/home/${user}/.dotfiles";
+      flake = "/home/${user}/.config/nixos";
       clean = {
         enable = true;
         dates = "weekly";
