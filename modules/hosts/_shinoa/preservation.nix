@@ -73,7 +73,6 @@
           ".config/net.imput.helium"
           ".config/obsidian"
           ".config/sops"
-          ".config/vesktop/sessionData"
           ".local/share/discord-phoenix"
           ".local/share/PrismLauncher/assets"
           ".local/share/PrismLauncher/instances"
