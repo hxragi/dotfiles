@@ -184,7 +184,7 @@ in
                 "audio"
               ];
 
-              shell = pkgs.fish;
+              shell = config.programs.fish.package;
               hashedPasswordFile = config.sops.secrets."${user}-password".path;
             };
           };
@@ -225,9 +225,8 @@ in
     modules =
       hmModules
       ++ [
-        inputs.stylix.homeModules.stylix
         inputs.niri.homeModules.config
-        ../theme/_stylix-common.nix
+        ../theme/_theme-common.nix
       ]
       ++ lib.optional (builtins.pathExists "${inputs.private}/home/${user}.nix") "${inputs.private}/home/${user}.nix";
   };

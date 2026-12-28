@@ -2,9 +2,9 @@
   flake.modules.homeManager.fuzzel =
     { config, pkgs, ... }:
     let
-      c = config.lib.stylix.colors;
-      font = config.stylix.fonts.monospace.name;
-      fontSize = config.stylix.fonts.sizes.popups;
+      c = config.my.theme.colors;
+      font = config.my.theme.fonts.monospace.name;
+      fontSize = config.my.theme.fonts.sizes.popups;
 
       wrappedFuzzel = inputs.nix-wrapper-modules.wrappers.fuzzel.wrap [
         { inherit pkgs; }
@@ -22,13 +22,13 @@
             };
 
             colors = {
-              background = "${c.base00}ee";
-              text = "${c.base05}ff";
-              match = "${c.base07}ff";
-              selection = "${c.base02}ff";
-              selection-text = "${c.base05}ff";
-              selection-match = "${c.base07}ff";
-              border = "${c.base07}ff";
+              background = "${c.background}ee";
+              text = "${c.on_surface}ff";
+              match = "${c.primary}ff";
+              selection = "${c.surface_container_high}ff";
+              selection-text = "${c.on_surface}ff";
+              selection-match = "${c.primary}ff";
+              border = "${c.primary}ff";
             };
 
             border = {
@@ -40,7 +40,6 @@
       ];
     in
     {
-      stylix.targets.fuzzel.enable = false;
       home.packages = [ wrappedFuzzel ];
     };
 }

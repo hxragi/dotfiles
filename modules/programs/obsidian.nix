@@ -104,10 +104,10 @@
 
           appearance = {
             theme = "obsidian";
-            baseFontSize = config.stylix.fonts.sizes.applications;
-            interfaceFontFamily = config.stylix.fonts.sansSerif.name;
-            textFontFamily = config.stylix.fonts.serif.name;
-            monospaceFontFamily = config.stylix.fonts.monospace.name;
+            baseFontSize = config.my.theme.fonts.sizes.applications;
+            interfaceFontFamily = config.my.theme.fonts.sansSerif.name;
+            textFontFamily = config.my.theme.fonts.serif.name;
+            monospaceFontFamily = config.my.theme.fonts.monospace.name;
           };
 
           communityPlugins = [

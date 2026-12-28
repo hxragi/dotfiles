@@ -2,8 +2,8 @@
   flake.modules.homeManager.fnott =
     { config, ... }:
     let
-      c = config.lib.stylix.colors;
-      font = config.stylix.fonts.monospace.name;
+      c = config.my.theme.colors;
+      font = config.my.theme.fonts.monospace.name;
     in
     {
       services.fnott = {
@@ -24,22 +24,22 @@
 
             border-size = 2;
             border-radius = 8;
-            border-color = "${c.base07}ff";
-            background = "${c.base00}ff";
+            border-color = "${c.primary}ff";
+            background = "${c.background}ff";
 
             title-font = "${font}:size=11:weight=bold";
-            title-color = "${c.base05}ff";
+            title-color = "${c.on_surface}ff";
             summary-font = "${font}:size=10";
-            summary-color = "${c.base04}ff";
+            summary-color = "${c.on_surface_variant}ff";
             body-font = "${font}:size=10";
-            body-color = "${c.base04}ff";
+            body-color = "${c.on_surface_variant}ff";
 
             default-timeout = 5;
             max-timeout = 10;
           };
 
           critical = {
-            border-color = "${c.base08}ff";
+            border-color = "${c.error}ff";
           };
         };
       };

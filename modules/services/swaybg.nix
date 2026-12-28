@@ -7,7 +7,7 @@
       ...
     }:
     let
-      wallpaper = config.stylix.image;
+      wallpaper = config.my.theme.wallpaper;
       swaybgBin = lib.getExe pkgs.swaybg;
     in
     {

@@ -2,13 +2,11 @@
   flake.modules.homeManager.foot =
     { config, ... }:
     let
-      c = config.lib.stylix.colors;
-      font = config.stylix.fonts.monospace.name;
-      fontSize = config.stylix.fonts.sizes.terminal;
+      c = config.my.theme.colors;
+      font = config.my.theme.fonts.monospace.name;
+      fontSize = config.my.theme.fonts.sizes.terminal;
     in
     {
-      stylix.targets.foot.enable = false;
-
       programs.foot = {
         enable = true;
         server.enable = true;
@@ -26,29 +24,29 @@
 
           colors-dark = {
             alpha = 0.91;
-            background = c.base00;
-            foreground = c.base05;
-            cursor = "${c.base00} ${c.base06}";
-            selection-foreground = c.base00;
-            selection-background = c.base05;
+            background = c.background;
+            foreground = c.on_surface;
+            cursor = "${c.background} ${c.on_surface}";
+            selection-foreground = c.on_primary;
+            selection-background = c.primary;
 
-            regular0 = c.base00;
-            regular1 = c.base08;
-            regular2 = c.base0B;
-            regular3 = c.base0A;
-            regular4 = c.base0D;
-            regular5 = c.base0E;
-            regular6 = c.base0C;
-            regular7 = c.base05;
+            regular0 = c.surface_container;
+            regular1 = c.error;
+            regular2 = c.secondary;
+            regular3 = c.tertiary;
+            regular4 = c.primary;
+            regular5 = c.secondary;
+            regular6 = c.tertiary;
+            regular7 = c.on_surface;
 
-            bright0 = c.base03;
-            bright1 = c.base08;
-            bright2 = c.base0B;
-            bright3 = c.base0A;
-            bright4 = c.base0D;
-            bright5 = c.base0E;
-            bright6 = c.base0C;
-            bright7 = c.base07;
+            bright0 = c.outline;
+            bright1 = c.error;
+            bright2 = c.secondary;
+            bright3 = c.tertiary;
+            bright4 = c.primary;
+            bright5 = c.secondary;
+            bright6 = c.tertiary;
+            bright7 = c.on_surface;
           };
         };
       };

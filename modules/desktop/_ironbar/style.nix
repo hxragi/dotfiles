@@ -1,19 +1,19 @@
 { config, ... }:
 let
-  c = config.lib.stylix.colors.withHashtag;
-  font = config.stylix.fonts.monospace.name;
-  fontSize = config.stylix.fonts.sizes.terminal - 1;
+  c = config.my.theme.colors.withHashtag;
+  font = config.my.theme.fonts.monospace.name;
+  fontSize = config.my.theme.fonts.sizes.terminal - 1;
 in
 {
   programs.ironbar.style = ''
-    @define-color bg ${c.base00};
-    @define-color bg-alt ${c.base01};
-    @define-color surface ${c.base02};
-    @define-color muted ${c.base03};
-    @define-color subtext ${c.base04};
-    @define-color fg ${c.base05};
-    @define-color accent ${c.base07};
-    @define-color urgent ${c.base08};
+    @define-color bg ${c.background};
+    @define-color bg-alt ${c.surface_container};
+    @define-color surface ${c.surface_container_high};
+    @define-color muted ${c.outline};
+    @define-color subtext ${c.on_surface_variant};
+    @define-color fg ${c.on_surface};
+    @define-color accent ${c.primary};
+    @define-color urgent ${c.error};
 
     * {
       border: none;

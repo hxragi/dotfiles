@@ -7,7 +7,7 @@
       ...
     }:
     let
-      c = config.lib.stylix.colors.withHashtag;
+      c = config.my.theme.colors.withHashtag;
     in
     {
       home.packages = [ pkgs.rmux ];
@@ -28,26 +28,26 @@
           lib.range 1 9
         )}
 
-        # Theme (Stylix)
+        # Theme (Material Design 3 / matugen)
         set -g status-position bottom
         set -g status-justify left
-        set -g status-style "bg=${c.base00},fg=${c.base04}"
+        set -g status-style "bg=${c.background},fg=${c.on_surface_variant}"
         set -g status-left-length 32
         set -g status-right-length 32
 
         set -g status-left ""
-        set -g status-right "#[fg=${c.base03}]#{b:pane_current_path} #[fg=${c.base02}]│ #[fg=${c.base05}]%H:%M "
+        set -g status-right "#[fg=${c.outline}]#{b:pane_current_path} #[fg=${c.surface_container_high}]│ #[fg=${c.on_surface}]%H:%M "
 
         set -g window-status-separator " "
-        set -g window-status-format "#[bg=${c.base01},fg=${c.base04}] #I #W "
-        set -g window-status-current-format "#[bg=${c.base02},fg=${c.base0D},bold] #I #W "
+        set -g window-status-format "#[bg=${c.surface_container},fg=${c.on_surface_variant}] #I #W "
+        set -g window-status-current-format "#[bg=${c.surface_container_high},fg=${c.primary},bold] #I #W "
 
-        set -g pane-border-style "fg=${c.base02}"
-        set -g pane-active-border-style "fg=${c.base0D}"
+        set -g pane-border-style "fg=${c.surface_container_high}"
+        set -g pane-active-border-style "fg=${c.primary}"
 
-        set -g message-style "bg=${c.base02},fg=${c.base05}"
-        set -g message-command-style "bg=${c.base02},fg=${c.base0D}"
-        set -g mode-style "bg=${c.base02},fg=${c.base05}"
+        set -g message-style "bg=${c.surface_container_high},fg=${c.on_surface}"
+        set -g message-command-style "bg=${c.surface_container_high},fg=${c.primary}"
+        set -g mode-style "bg=${c.surface_container_high},fg=${c.on_surface}"
       '';
     };
 }

@@ -2,9 +2,9 @@
   flake.modules.homeManager.hyprlock =
     { config, lib, ... }:
     let
-      c = config.lib.stylix.colors;
-      wallpaper = config.stylix.image;
-      font = config.stylix.fonts.monospace.name;
+      c = config.my.theme.colors;
+      wallpaper = config.my.theme.wallpaper;
+      font = config.my.theme.fonts.monospace.name;
     in
     {
       programs.hyprlock = {
@@ -17,7 +17,7 @@
             (
               {
                 monitor = "";
-                color = "rgb(${c.base00})";
+                color = "rgb(${c.background})";
               }
               // lib.optionalAttrs (wallpaper != null) {
                 path = "${wallpaper}";
@@ -31,7 +31,7 @@
             {
               monitor = "";
               text = "$TIME";
-              color = "rgb(${c.base05})";
+              color = "rgb(${c.on_surface})";
               font_size = 42;
               font_family = font;
               position = "0, 76";
@@ -48,16 +48,16 @@
               dots_size = 0.25;
               dots_spacing = 0.2;
               dots_center = true;
-              outer_color = "rgb(${c.base07})";
-              inner_color = "rgb(${c.base02})";
-              font_color = "rgb(${c.base05})";
+              outer_color = "rgb(${c.primary})";
+              inner_color = "rgb(${c.surface_container_high})";
+              font_color = "rgb(${c.on_surface})";
               fade_on_empty = false;
               placeholder_text = "";
               hide_input = false;
-              check_color = "rgb(${c.base07})";
-              fail_color = "rgb(${c.base08})";
+              check_color = "rgb(${c.primary})";
+              fail_color = "rgb(${c.error})";
               fail_text = "<i>$FAIL ($ATTEMPTS)</i>";
-              capslock_color = "rgb(${c.base0A})";
+              capslock_color = "rgb(${c.tertiary})";
               position = "0, 0";
               halign = "center";
               valign = "center";
