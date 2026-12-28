@@ -47,6 +47,8 @@ in
           "${home}/.local/bin"
           "${config.xdg.dataHome}/cargo/bin"
         ];
+
+        file.".dotfiles".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/nixos";
       };
 
       xdg = {
