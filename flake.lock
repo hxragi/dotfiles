@@ -699,11 +699,11 @@
     "private": {
       "flake": false,
       "locked": {
-        "lastModified": 1798123067,
-        "narHash": "sha256-tMy/qvZX3qrbKgcZL2tMj5Vd4TiJCcZLqachILwc9+c=",
+        "lastModified": 1798497884,
+        "narHash": "sha256-SRhNGKhEmV/BSTx7kWLiNsA3QcPTdmtNo0araHefKZw=",
         "ref": "refs/heads/main",
-        "rev": "29cb8149c0c70dc0b109d6c3f41da7e462282048",
-        "revCount": 6,
+        "rev": "536bf6bc68570fffb6c4da946ff23df785c81027",
+        "revCount": 7,
         "type": "git",
         "url": "ssh://git@github.com/hxragi/dotfiles-private.git"
       },
