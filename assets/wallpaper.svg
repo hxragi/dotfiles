@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14161B"/>
+      <stop offset="55%" stop-color="#1C1F27"/>
+      <stop offset="100%" stop-color="#14161B"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="72%" cy="28%" r="45%">
+      <stop offset="0%" stop-color="#7FBBB3" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7FBBB3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="24%" cy="76%" r="48%">
+      <stop offset="0%" stop-color="#D699B6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#D699B6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+  <g fill="none" stroke="#2A2F3A" stroke-width="1.5" opacity="0.65">
+    <circle cx="1380" cy="300" r="220"/>
+    <circle cx="1380" cy="300" r="340" opacity="0.5"/>
+    <circle cx="460" cy="820" r="260" opacity="0.55"/>
+  </g>
+</svg>

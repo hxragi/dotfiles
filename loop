@@ -1,0 +1,188 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+HOST="${HOST:-shinoa}"
+STATE_DIR="state"
+MAX_TOTAL_ITERS="${MAX_TOTAL_ITERS:-150}"
+
+MAX_CRAWL=40
+MAX_VERIFY=60
+MAX_BUILD=60
+MAX_AUDIT=15
+
+CRAWL_STALL_LIMIT=5
+BUILD_FAIL_LIMIT=5
+AUDIT_STALL_LIMIT=3
+
+source "./harness/sensors.sh"
+
+mkdir -p "$STATE_DIR"
+for f in STATE LEADS CANDIDATES VERIFIED REJECTED PLAN; do
+  touch "$STATE_DIR/${f}.md"
+done
+[[ -f "$STATE_DIR/PHASE" ]] || echo "CRAWL" > "$STATE_DIR/PHASE"
+sensor_hardware_probe
+
+LOCK_FILE="$STATE_DIR/.lock"
+if [[ -f "$LOCK_FILE" ]] && kill -0 "$(cat "$LOCK_FILE")" 2>/dev/null; then
+  echo "[loop] Already running (PID $(cat "$LOCK_FILE"))" >&2
+  exit 1
+fi
+echo $$ > "$LOCK_FILE"
+trap 'rm -f "$LOCK_FILE"' EXIT INT TERM
+
+log() {
+  local msg="[$(date '+%H:%M:%S')] $*"
+  echo "$msg" | tee -a "$STATE_DIR/run.log"
+}
+
+USE_AGY=0
+
+# Запуск через opencode с авто-ротацией бесплатных моделей (основная: opencode/iceman-free),
+# затем fallback на agy при исчерпании лимитов
+run_agent() {
+  local prompt_file="$1"
+  local extra_ctx="${2:-}"
+  local prompt
+  prompt="$(cat "$prompt_file")"
+  [[ -n "$extra_ctx" ]] && prompt="${prompt}"$'\n\n'"${extra_ctx}"
+
+  if (( USE_AGY == 0 )); then
+    if ./harness/opencode_runner.sh --run "$prompt" 2>&1 | tee -a "$STATE_DIR/run.log"; then
+      return 0
+    fi
+    log "[agent] opencode exhausted/failed — switching to agy"
+    USE_AGY=1
+  fi
+
+  agy -p "$prompt" --dangerously-skip-permissions 2>&1 | tee -a "$STATE_DIR/run.log"
+}
+
+maybe_compact() {
+  if sensor_needs_compaction; then
+    log "[sensor] compacting STATE.md"
+    run_agent "harness/prompts/compact.md"
+  fi
+}
+
+set_phase() {
+  echo "$1" > "$STATE_DIR/PHASE"
+  log ">>> TRANSITION -> $1"
+}
+
+total_iters=0
+phase_iters=0
+stall_count=0
+prev_candidates=$(sensor_candidates_count)
+
+while (( total_iters < MAX_TOTAL_ITERS )); do
+  phase="$(cat "$STATE_DIR/PHASE")"
+  ((++total_iters))
+  ((++phase_iters))
+
+  log "=== [$phase] global=${total_iters}/${MAX_TOTAL_ITERS} phase_iter=${phase_iters} ==="
+
+  case "$phase" in
+    CRAWL)
+      run_agent "harness/prompts/crawler.md"
+      sensor_dedup
+
+      curr_candidates=$(sensor_candidates_count)
+      if (( curr_candidates <= prev_candidates )); then
+        ((++stall_count))
+        log "[crawl] no new candidates ($stall_count/$CRAWL_STALL_LIMIT)"
+      else
+        stall_count=0
+        prev_candidates=$curr_candidates
+      fi
+
+      if (( stall_count >= CRAWL_STALL_LIMIT || phase_iters >= MAX_CRAWL )); then
+        phase_iters=0; stall_count=0
+        set_phase "VERIFY"
+      fi
+      ;;
+
+    VERIFY)
+      if (( $(sensor_candidates_count) == 0 || phase_iters > MAX_VERIFY )); then
+        phase_iters=0; stall_count=0
+        set_phase "ARCHITECT"
+        continue
+      fi
+      run_agent "harness/prompts/verifier.md"
+      sensor_dedup
+      ;;
+
+    ARCHITECT)
+      run_agent "harness/prompts/architect.md"
+      if [[ -s "ARCHITECTURE.md" ]] && (( $(sensor_plan_open) > 0 )); then
+        phase_iters=0; stall_count=0
+        set_phase "BUILD"
+      else
+        ((++stall_count))
+        log "[architect] missing ARCHITECTURE.md or empty PLAN.md ($stall_count/3)"
+        if (( stall_count >= 3 )); then
+          log "[fatal] architect failed 3 times. Check state/STATE.md"
+          exit 1
+        fi
+      fi
+      ;;
+
+    BUILD)
+      if (( $(sensor_plan_open) == 0 )); then
+        phase_iters=0; stall_count=0
+        set_phase "AUDIT"
+        continue
+      fi
+      if (( phase_iters > MAX_BUILD )); then
+        log "[fatal] MAX_BUILD ($MAX_BUILD) reached with unchecked tasks remaining."
+        exit 1
+      fi
+
+      jj new -m "harness(build): iter ${phase_iters}" >/dev/null 2>&1 || true
+      run_agent "harness/prompts/builder.md"
+
+      stall_count=0
+      ;;
+
+    AUDIT)
+      if (( phase_iters > MAX_AUDIT )); then
+        set_phase "DONE"
+        continue
+      fi
+
+      before_bytes=$(sensor_closure_bytes || echo 0)
+      report=$(sensor_closure_report || true)
+
+      jj new -m "harness(audit): iter ${phase_iters}" >/dev/null 2>&1 || true
+      run_agent "harness/prompts/auditor.md" "Current closure snapshot:"$'\n'"${report}"
+
+      after_bytes=$(sensor_closure_bytes || echo "$before_bytes")
+      log "[audit] PASSED | closure: ${before_bytes}B -> ${after_bytes}B"
+      if (( after_bytes >= before_bytes && before_bytes > 0 )); then
+        ((++stall_count))
+        log "[audit] closure did not shrink ($stall_count/$AUDIT_STALL_LIMIT)"
+      else
+        stall_count=0
+      fi
+
+      if (( stall_count >= AUDIT_STALL_LIMIT )); then
+        set_phase "DONE"
+      fi
+      ;;
+
+    DONE)
+      log "=== PIPELINE COMPLETE ==="
+      sensor_closure_report || true
+      exit 0
+      ;;
+
+    *)
+      log "[fatal] Unknown phase in $STATE_DIR/PHASE: $phase"
+      exit 1
+      ;;
+  esac
+
+  maybe_compact
+done
+
+log "[stop] MAX_TOTAL_ITERS ($MAX_TOTAL_ITERS) reached in phase $(cat "$STATE_DIR/PHASE"). Re-run ./loop to continue."

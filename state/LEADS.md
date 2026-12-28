@@ -1,0 +1,274 @@
+# Leads Frontier
+
+- [x] https://github.com/not-matthias/dotfiles-nix | Iteration 1: Modern NixOS 26.11 flake with Niri, Quickshell, Stylix (`nix-community/stylix`), Catppuccin GTK override, Paper Mono + Atkinson Hyperlegible, vicinae, ghostty, Helix Steel plugins, determinate
+- [x] https://github.com/nix-community/stylix | Iteration 2: Upstream Stylix org (moved from `danth/stylix`); inspected `flake.nix`, `stylix/` core (`mk-target.nix`, `autoload.nix`, `palette.nix`, `fonts.nix`, `cursor.nix`, `icons.nix`), and targets (`gtk`, `qt`, `fontconfig`, `noctalia`, `noctalia-shell`, `dank-material-shell`, `wayle`, `kmscon`, `limine`, `regreet`)
+- [x] https://github.com/vicinaehq/vicinae | Iteration 21: Shallow cloned (commit `fb4934c`, 2026-12-26) and inspected `flake.nix`, `README.md`, `nix/{home-manager-module,nixos-module,vicinae,mkVicinaeExtension,mkRayCastExtension}.nix`, `extra/{config.jsonc,theme-template.toml,matugen.toml,modules-load.d/vicinae.conf}`, and `src/wayland-protocols/`
+- [x] https://github.com/sodiboo/niri-flake | Iteration 24: Shallow cloned (commit `9ee3e13b`, 2026-08-04) and inspected `README.md`, `flake.nix`, `stylix.nix`, `kdl.nix`, `parse-binds.nix`, `fetch-refs.nix`, `justfile`, `.github/workflows/update.yml`, and `settings.nix` (`outputs`, `cursor`, `layout`, `xwayland-satellite`, `finalConfig`)
+- [x] https://github.com/0xc000022070/zen-browser-flake | Iteration 31: Shallow cloned (commit `72a8b12`, 2026-12-26) and inspected `flake.nix`, `.github/README.md`, `package.nix`, `wrap-zen.nix`, `sources.json`, `hm-module/{default,package,boosts,mods,sine}.nix`, `hm-module/lib/state-writer.nix`, and `hm-module/presets/{catppuccin,cleanup}.nix`
+- [x] https://github.com/cjavad/nixpille-helium | Iteration 34: Shallow cloned (commit `2c8f3ec`, 2026-12-18, v0.23.4.1) and inspected `README.md`, `flake.nix`, `package.nix`, `hm-module.nix`, `sources.json`, `update.sh`, and `.github/workflows/update.yml`
+- [ ] https://github.com/TLATER/nix-webapps?ref=tlater/idiomatic-flake | Declarative desktop webapps flake
+- [ ] https://github.com/max-sixty/worktrunk | Git worktree CLI tool flake
+- [ ] https://github.com/sched-ext/scx | sched-ext userspace schedulers (scx_rustland/bpfland/lavd/etc.); verify scheduler choice for i5-13420H hybrid laptop before enabling `services.scx-loader`
+- [ ] https://github.com/CachyOS/linux-cachyos | CachyOS kernel patches/PKGBUILD reference; check if nixpkgs carries cachyos kernel or only stock kernels before considering
+- [x] https://github.com/celesrenata/nix-flakes | Iteration 12: Cloned and inspected `flake.nix`, `configuration.nix`, `overlays/default.nix`, `home/desktop/{theming,quickshell,thunar}.nix`, `home/desktop/quickshell-scripts/{applycolor,fix-foot-cursor,switchwall}.sh`, `home/programs/{terminal,browsers}.nix`, `home/shell/{fish,starship}.nix`, `home/system/rgb-gradient.nix`, and `esnixi/{clipboard-sync,lan-mouse}.nix`
+- [x] https://github.com/LeeKrane/nixos-dotfiles | Iteration 10: Cloned and inspected `flake.nix`, `README.md`, `modules/nixos/desktop/{fonts,bluetooth,boot,desktop,networking,audio,peripherals}.nix`, `modules/nixos/common/{nix-settings,shells}.nix`, `modules/home/desktop/{cursor,illogical-impulse,ii-settings,apps}.nix`, `modules/home/common/{cli,git}.nix`, and `modules/nixvim/lua/dynamic-theme.lua`
+- [x] https://github.com/musabase/end4-hyprland-nixos | Iteration 20: Shallow cloned (commit `e4f0c1e`, 2026-11-18) and inspected `flake.nix`, `end4.nix`, `end4-home.nix`, `README.md`, `.github/workflows/bump-end4.yml`, and `scripts/bump_end4.py`
+- [x] https://github.com/tompassarelli/firnos | Iteration 3: Redirects to `https://github.com/tompassarelli/firn` (active, pushed 2026-12-26); inspected `flake.nix`, `README.md`, `docs/architecture.md`, `hosts/whiterabbit/configuration.nix`, and modules (`styling`, `stylix`, `theme-switcher`, `quickshell`, `walker`, `boot`, `swap`, `pipewire`, `nexus-hardening`, `glide`, `wl-gammarelay`, `starship`, `atuin`, `yazi`)
+- [ ] https://github.com/not-matthias/dotfiles-nix/tree/main/modules/home/programs/quickshell | Inspect custom QML components (Grayscale shader, IdleInhibit, DND, Bar.qml)
+- [x] https://discourse.nixos.org/t/vogix16 | Iteration 4: Evolved into `https://github.com/i-am-logger/vogix` (pushed 2026-12-03, Rust 2024, 54★, CC BY-NC-SA 4.0); inspected `flake.nix`, `README.md`, `docs/architecture.md`, `docs/reload.md`, `nix/modules/nixos.nix`, `nix/modules/applications/{gtk-4.0,qt6ct}.nix`
+- [x] Noctalia Shell (`inputs.noctalia.homeModules.default`) | Iteration 5: `https://github.com/noctalia-dev/noctalia` (MIT, native C/C++ Meson Wayland + OpenGL ES shell, zero Qt/GTK deps); inspected `flake.nix`, `README.md`, `nix/{package,home-module,hjem-module,nixos-module}.nix`, `assets/templates/builtin.toml`, and `example.toml`
+- [ ] Dank Material Shell (DMS) | Quickshell-based Material desktop shell frequently referenced alongside Niri/Hyprland
+- [x] Matugen (Material You wallpaper palette generator) | Iteration 18: `https://github.com/InioX/matugen` (shallow cloned commit `6c697b8`, 2026-11-19, v4.2.0); inspected `Cargo.toml`, `flake.nix`, `module.nix`, `default.nix`, `README.md`, `CHANGELOG.md`, `example/config.toml`, `src/smart_scheme.rs`, `src/cache.rs`, `src/color/base16.rs`, and `matugen-parser/`
+- [x] https://github.com/SenchoPens/base16.nix | Iteration 33: Shallow cloned (commit `6f25db3`, 2026-10-17) and inspected `flake.nix`, `module.nix`, `README.md`, and `lib/{default,colors,mk-scheme-attrs,mk-theme,util}.nix`
+- [x] https://github.com/tinted-theming/schemes | Iteration 37: Shallow cloned (commit `6f92e2d`, 2026-11-30) and inspected `README.md`, `package.json`, `scripts/{lint,generate-github-schemes.mjs}`, `.github/workflows/{test,studio-preview}.yml`, `BASE16.md`, and `tinted8/{catppuccin-mocha,github-dark,nord}.yaml` (373 base16, 254 base24, 11 tinted8 schemes)
+- [ ] https://github.com/hercules-ci/flake-parts | Modular flake framework used by Stylix
+- [ ] https://github.com/nix-systems/default | Standard systems list flake input used by Stylix
+- [x] https://github.com/rafaelmardojai/firefox-gnome-theme | Iteration 38: Shallow cloned (commit `3df2f8e`, 2026-12-13, v157.1) and inspected `README.md`, `configuration/user.js`, `userChrome.css`, `userContent.css`, `theme/{gnome-theme,variables}.css`, `theme/colors/{light,dark,black}.css`, `theme/extensions/adaptive-tab-bar-colour.css`, `theme/icons/gen_icons_css.py`, and `scripts/autothemer.sh`
+- [ ] https://github.com/tinted-theming/base16-helix | Base16 templates for Helix referenced in Stylix
+- [ ] https://github.com/tinted-theming/base16-zed | Base16 templates for Zed referenced in Stylix
+- [ ] https://github.com/tinted-theming/tinted-kitty | Base16 templates for Kitty referenced in Stylix
+- [ ] https://github.com/tinted-theming/tinted-tmux | Base16 templates for Tmux referenced in Stylix
+- [x] https://github.com/lassekongo83/adw-gtk3 | Iteration 35: Shallow cloned (commit `47922ed`, 2026-05-07, v6.5) and inspected `README.md`, `meson.build`, `version`, `.github/workflows/update-gtk4-theme.yml`, `src/meson.build`, `src/theme-{light,dark}/meson.build`, `src/theme-light/gtk4/{gtk,gtk-dark}.css`, `src/sass/{_colors,_colors-public}.scss`, `src/sass/gtk4/libadwaita-tweaks.scss`, and `src/README.md`
+- [ ] Wayle (`services.wayle`) | Modern Wayland shell/bar service supported by Stylix
+- [ ] ashell | Wayland status bar target present in Stylix `modules/`
+- [ ] kmscon (`services.kmscon`) | Userspace KMS/DRM Linux console with TrueType fonts and custom palette support
+- [ ] limine (`boot.loader.limine`) | Modern graphical UEFI bootloader with wallpaper and palette styling
+- [ ] regreet (`services.displayManager.regreet`) | Wayland greetd greeter with full GTK/font/icon/cursor/wallpaper parity
+- [ ] jjui | TUI for Jujutsu VCS (`jj`) target present in Stylix `modules/`
+- [ ] opencode | Terminal AI coding agent target present in Stylix `modules/`
+- [ ] https://github.com/JRMurr/tix | Static type checker for Nix used in `tompassarelli/firn` `flake.nix` devShell
+- [ ] https://github.com/nix-community/disko | Declarative disk partitioning flake input used in `tompassarelli/firn`
+- [ ] https://github.com/Mic92/sops-nix | Declarative secrets management flake input used in `tompassarelli/firn`
+- [ ] https://github.com/abenz1267/walker | Modern Wayland application launcher flake input used in `tompassarelli/firn`
+- [ ] https://github.com/abenz1267/elephant | Data provider backend for Walker launcher (`flake.nix` input in `firn`)
+- [ ] https://github.com/jtroo/kanata | Cross-platform software keyboard remapper used with TCP virtual keys in `firn`
+- [ ] https://github.com/tompassarelli/glide | Custom evdev touchpad motion detection daemon paired with Kanata in `firn`
+- [ ] https://github.com/tompassarelli/north | Agent tooling, hooks, and skills repo consumed by `firn`'s `north-profile` module
+- [ ] https://github.com/betterleaks/betterleaks | Fast static secret scanner binary used in `firn` devShell/CI
+- [ ] https://github.com/quickshell-mirror/quickshell | Quickshell Nix flake input mirror used in `firn`
+- [ ] https://github.com/nix-community/NUR | Nix User Repository flake input in `firn`
+- [ ] https://github.com/LnL7/nix-darwin | Declarative macOS Nix module system input in `firn`
+- [ ] https://github.com/tompassarelli/firn/tree/main/dotfiles/quickshell | Inspect custom QML components (`Bar.qml`, `NiriListener.qml`, `WorkspacePopup.qml`, `NotificationPopup.qml`)
+- [ ] https://github.com/tompassarelli/firn/blob/main/modules/nh/default.nix | Inspect `nh` Nix CLI helper module in `firn`
+- [ ] https://github.com/tompassarelli/firn/blob/main/modules/bubblewrap/default.nix | Inspect `bubblewrap` sandboxing module in `firn`
+- [ ] https://github.com/tompassarelli/firn/blob/main/modules/kanata/default.nix | Inspect declarative Kanata keyboard remapping module in `firn`
+- [x] https://github.com/i-am-logger/vogix-design-system | Iteration 15: Shallow cloned (commit `618ae85`, 2026-11-29, v1.0.0-unstable.6) and inspected `README.md`, `flake.nix`, `THEMES.md`, `devenv.nix`, `yoga/night.toml`, `docs/design-system.md`, `docs/research/notes/{v-decisions,d-scheme-shapes}.md`, and `docs/research/sources/MANIFEST.toml`
+- [ ] https://github.com/i-am-logger/pr4xis | Ontology/statechart library used by `vogix`'s input engine and semantic color mapping
+- [x] https://github.com/i-am-logger/mynixos | Iteration 8: Full multi-host NixOS+Darwin DSL (`flake.nix`, `lib/mk-app.nix`, `my/fonts`, `my/hardware/display/resolve.nix` + `dell/aw3225qf`, `my/security`, `my/theming/hypr-vogix`, `my/network/headscale`, `my/users/apps/{terminals/baud,multiplexers/herdr,jujutsu,system-info/btop,file-utils/lsd}`)
+- [ ] https://github.com/i-am-logger/flake | Author's system flake integrating `vogix`
+- [ ] https://github.com/i-am-logger/iTerm2-Color-Schemes | Forked directory-structured ANSI16 color schemes used by `vogix`
+- [ ] https://github.com/i-am-logger/tinted-schemes | Forked directory-structured base16/base24 schemes used by `vogix`
+- [ ] https://github.com/i-am-logger/liquidctl/tree/feat/kraken-2024-elite-rgb | `liquidctl` fork for Kraken 2024 Elite RGB ring control
+- [ ] https://github.com/cachix/devenv | Rust/Nix dev environment tool used in `vogix` `flake.nix`
+- [ ] https://github.com/oxalica/rust-overlay | Rust toolchain overlay used in `vogix` `flake.nix`
+- [x] https://github.com/feel-co/hjem | Iteration 6: Lightweight multi-tenant `$HOME` manager using Rust `smfh` JSON-manifest linker, native `xdg.*` + `dbus.packages`, opt-in `clobberFiles`, `hjem.linker = null` `systemd-tmpfiles` fallback, and `nixosModules`/`nix-darwin`/`finix` targets
+- [ ] https://github.com/feel-co/hjem-rum | Companion per-program module collection for Hjem
+- [x] https://github.com/noctalia-dev/umbriel | Iteration 25: Shallow cloned (commit `2c892bb`, v1.1.0, 2026) and inspected `README.md`, `flake.nix`, `meson_options.txt`, `nix/{package,nixos-module,home-module,hjem-module,devshell}.nix`, `umbrielfx/README.md`, `protocols/umbriel-shell-material-v1.xml`, `data/umbriel.service.in`, `examples/config.toml`, and `examples/effects/`
+- [x] https://github.com/noctalia-dev/luciole | Iteration 27: Shallow cloned (commit `c719bd8`, 2026-12-26, v1.3.0) and inspected `VERSION`, `README.md`, `SCOPE.md`, `flake.nix`, `meson_options.txt`, `meson.build`, `nix/{package,config_file,home-module,hjem-module,nixos-module}.nix`, `docs/user/{theming,file-picker,configuration}.md`, and `PACKAGING.md`
+- [x] https://github.com/noctalia-dev/noctalia/tree/main/assets/templates/gtk | Iteration 7: Inspected `builtin.toml`, `gtk/{gtk3.css,gtk4.css,apply.sh,undo-gtk3.sh,undo-gtk4.sh}`, `qt/{qtct.conf,undo.sh}`, and `kde/{kcolorscheme.colors,undo.sh}` — MD3 token mapping, `noctalia-extensions.css`, `hook_async = false`, read-only NixOS symlink handling, `adw-gtk3` `gsettings`/`dconf` sync, dual `qt5ct`/`qt6ct` 22-role `QPalette`, and `KColorScheme` `post_action`
+- [x] https://github.com/noctalia-dev/noctalia/tree/main/assets/firefox_theme | Iteration 30: Sparse-cloned `noctalia-dev/noctalia` (`7556780`, 2026-12-26) and inspected `assets/firefox_theme/css/{userChrome,userContent}.css`, `src/theme/firefox_theme/{firefox_theme,native_messaging,manifest,css,settings}.cpp`, `src/theme/firefox_theme/manifest.h`, `src/cli/schema_firefox_theme.h`, and `tests/firefox_theme_manifest_test.cpp`
+- [ ] https://github.com/noctalia-dev/noctalia/blob/main/ARCHITECTURE.md | Inspect Noctalia's native Wayland/OpenGL ES architecture and invariants
+- [ ] Mango Wayland compositor | Referenced in Noctalia compositor integrations and builtin templates
+- [ ] Scroll Wayland compositor | Referenced in Noctalia compositor integrations and builtin templates
+- [ ] https://github.com/feel-co/smfh | Rust Sleek Manifest File Handler powering Hjem's atomic JSON-manifest file deployment
+- [ ] https://github.com/snugnug/hjem-rum | Verified GitHub URL for Hjem Rum per-program module collection (plugs into `hjem.extraModules`)
+- [ ] https://github.com/Rexcrazy804/hjem-impure | Impure/live-editing dotfile workflow extension for Hjem
+- [ ] https://github.com/feel-co/ndg | Fast Rust Markdown + Nix module options documentation generator used by Hjem
+- [ ] finix | Alternative/experimental target platform and module system supported alongside NixOS and nix-darwin in `feel-co/hjem`
+- [ ] npins | Nix dependency pinning tool referenced in `feel-co/hjem` internal dev structure
+- [x] https://github.com/noctalia-dev/community-templates | Iteration 9: Inspected repo layout, `README.md` (`gtk_extension`, `requires_path`, `output_path_dynamic`, `undo_hook`, `post_action`), and templates (`dux-icons-color`, `papirus-icons`, `gruvbox-plus-icons`, `whitesur-icons`, `thunar`, `zen-browser`, `chromium-based`, `pywalfox`, `eza`, `zed`, `driftwm`, `jay`, `snappy-switcher`, `rio`, `tuios`, `hyprtoolkit`, `sioyek`)
+- [ ] https://github.com/noctalia-dev/community-palettes | Community-contributed color palettes for Noctalia
+- [ ] https://github.com/noctalia-dev/community-plugins | Community-built widgets, integrations, and utilities for Noctalia
+- [x] https://github.com/noctalia-dev/noctalia-docs | Iteration 11: Shallow cloned and inspected `greeter/{index,installation,sync}.mdx`, `luciole/{index,theming}.mdx`, `umbriel/{index,outputs,display-features}.mdx`, and `noctalia/{configuration/appearance,configuration/secret-service,templates/official/gtk-qt,theming/app-theming,getting-started/nixos}.mdx`
+- [ ] https://github.com/nwg-piotr/nwg-look | GTK3/4 settings editor referenced in Noctalia's official GTK theming guide alongside `adw-gtk3`
+- [ ] https://github.com/baud-terminal/baud | Rust terminal with native portal light/dark switching and theme-file watch reload (`touch -h`)
+- [ ] https://github.com/i-am-logger/hypr-vogix | Monochromatic/color-grading screen overlay for Hyprland
+- [ ] https://github.com/nix-community/lanzaboote | Declarative Secure Boot UKI signing for NixOS
+- [ ] https://github.com/nix-community/impermanence | Tmpfs root declarative persistence module for NixOS
+- [ ] https://github.com/i-am-logger/vogix16-themes | Theme set repo tracked directly as a flake input by `mynixos`
+- [ ] https://github.com/numtide/treefmt-nix | Unified formatter module integrated into `flake.nix` checks and `git-hooks.nix`
+- [ ] https://github.com/cachix/git-hooks.nix | Pre-commit hooks Nix flake (`treefmt`, `statix`, `deadnix`) used in `mynixos`
+- [ ] https://github.com/zhaofengli/nix-homebrew | Declarative Homebrew installation input for `nix-darwin` in `mynixos`
+- [ ] https://github.com/i-am-logger/mynixos/tree/HEAD/my/infra/radicle | Self-hosted Radicle CI/seed/explorer/container-confinement NixOS modules
+- [x] https://github.com/i-am-logger/mynixos/blob/HEAD/docs/network-defense.md | Iteration 16: Inspected `docs/network-defense.md`, `my/network/monitoring/default.nix`, and `packages/addrwatch/default.nix` (`services.blocky` DoH sinkhole, `addrwatch`, `suricata` EVE JSON, `zeek`, `p0f`, `aide`, `softflowd`/`ntopng`, hardened systemd units, `impermanence` integration)
+- [ ] dux-icons (dynamic palette-rebuilt icon theme) | Referenced in `noctalia-dev/community-templates/dux-icons-color` (needs upstream repo URL verification)
+- [ ] https://github.com/Crmne/tuios | Modern terminal UI OS / multiplexer referenced in `noctalia-dev/community-templates/tuios`
+- [ ] https://github.com/eza-community/eza | Modern `ls` replacement with native `theme.yml` (v0.20+) referenced in `noctalia-dev/community-templates/eza`
+- [ ] DriftWM (`driftwm`) | Wayland compositor referenced in `noctalia-dev/community-templates/driftwm`
+- [ ] Jay Wayland compositor (`jay`) | Wayland compositor with TOML `[theme]` config referenced in `noctalia-dev/community-templates/jay`
+- [ ] snappy-switcher | Wayland window switcher daemon referenced in `noctalia-dev/community-templates/snappy-switcher`
+- [ ] Hyprtoolkit (`hyprtoolkit.conf`) | Shared Hyprland ecosystem toolkit styling target referenced in `noctalia-dev/community-templates/hyprtoolkit`
+- [ ] rio terminal (`rio`) | Hardware-accelerated terminal referenced in `noctalia-dev/community-templates/rio` (needs upstream repo URL verification)
+- [ ] https://addons.mozilla.org/en-US/firefox/addon/pywalfox/ | Pywalfox browser extension paired with Noctalia's built-in `firefox-theme` native host
+- [ ] sioyek PDF viewer (`sioyek`) | Keyboard-centric technical PDF viewer referenced in `noctalia-dev/community-templates/sioyek` (needs upstream repo URL verification)
+- [ ] https://github.com/end-4/dots-hyprland | Upstream illogical-impulse Quickshell + Hyprland dotfiles (submodule flake input in `LeeKrane/nixos-dotfiles`)
+- [ ] https://github.com/soymou/illogical-flake | NixOS/HM flake wrapper around `end-4/dots-hyprland` used in `LeeKrane/nixos-dotfiles`
+- [ ] https://github.com/pctrade/end4-pC | Patch/fix source referenced by `LeeKrane/nixos-dotfiles` for illogical-impulse
+- [ ] https://github.com/nix-community/nixvim | Standalone declarative Neovim flake input used in `LeeKrane/nixos-dotfiles`
+- [ ] https://github.com/nix-community/nix-index-database | Pre-built `nix-index` database flake input used in `LeeKrane/nixos-dotfiles`
+- [ ] https://github.com/nvmd/nixos-raspberrypi | NixOS Raspberry Pi 4/5 flake & binary cache used in `LeeKrane/nixos-dotfiles`
+- [ ] `darkly` Qt style (`pkgs.darkly`) | Modern Qt/KDE style paired with `kdePackages.plasma-integration` in `LeeKrane/nixos-dotfiles` (verify upstream repo)
+- [ ] `pay-respects` (`pkgs.pay-respects`) | Fast Rust replacement for `thefuck` wired into Fish in `LeeKrane/nixos-dotfiles`
+- [ ] `qview` (`pkgs.qview`) | Minimal fast Qt image viewer used as default MIME handler for AVIF/JXL/HEIC/PNG/SVG in `LeeKrane/nixos-dotfiles`
+- [ ] `plymouth-lone` | Custom minimal Plymouth boot splash packaged in `LeeKrane/nixos-dotfiles/pkgs/plymouth-lone`
+- [x] https://github.com/noctalia-dev/noctalia-greeter | Iteration 17: Shallow cloned (commit `6121839`, 2026-12-26, v1.7.3) and inspected `flake.nix`, `nix/{nixos-module,package}.nix`, `meson.build`, `examples/greeter.toml`, `README.md`, `PACKAGING.md`, `src/config/output_identity.c`, `src/compositor/output_render.c`, `src/render/text/cairo_text_renderer.cpp`, `src/tools/secure_appearance_sync.cpp`, and `src/render/core/image_decoder.cpp`
+- [ ] https://github.com/noctalia-dev/official-plugins | Official Noctalia plugins repo (`flake = false` path source for `flake.lock` pinning)
+- [x] https://github.com/kossLAN/qtengine | Iteration 13: Shallow cloned (commit `bea72c9`, 2026-12-17, v0.2.3) and inspected `README.md`, `flake.nix`, `nix/{default,module,hjem,options}.nix`, `shell.nix`, `Justfile`, `src/qt6/plugin/platformtheme.cpp`, `src/qt6/common/{config/configmanager.cpp,dbus/configwatcher.cpp}`, and `src/qt6/style/proxystyle.cpp`
+- [x] https://github.com/hyprwm/hyprqt6engine | Iteration 14: Shallow cloned (commit `2b521b6`, 2026-12-17) and inspected `README.md`, `flake.nix`, `nix/default.nix`, `CMakeLists.txt`, `common/common.cpp`, `common/config/ConfigManager.cpp`, `hyprqtplugin/PlatformTheme.cpp`, and `style/ProxyStyle.cpp`
+- [ ] https://github.com/kennylevinsen/greetd | Minimal login manager daemon backing `noctalia-greeter`
+- [ ] tack (Nix input-pinning CLI) | Alternative to flakes/npins documented in Noctalia NixOS installation guide (verify upstream repo)
+- [ ] https://github.com/noctalia-dev/noctalia/tree/cachix | CI-gated branch guaranteed to hit `https://noctalia.cachix.org` binary cache
+- [ ] https://github.com/Kirottu/anyrun | Wayland application launcher referenced in `celesrenata/nix-flakes` `flake.nix`
+- [ ] https://github.com/gorsbart/ags | Maintained AGS fork with additional features referenced in `celesrenata/nix-flakes` `flake.nix`
+- [ ] https://github.com/1jehuang/mermaid-rs-renderer | Pure Rust Mermaid diagram renderer flake (zero Chromium) used in `celesrenata/nix-flakes`
+- [ ] https://github.com/nix-community/nix-vscode-extensions | Declarative VSCode extensions flake input in `celesrenata/nix-flakes`
+- [ ] https://github.com/celesrenata/end-4-flakes | Forked NixOS/HM flake wrapper around `end-4/dots-hyprland` (`upstream-sync-2026` branch)
+- [ ] https://github.com/celesrenata/hyprmcp | Desktop intelligence MCP server for Hyprland + Quickshell (`ii-desktop-mcp` branch)
+- [ ] https://codeberg.org/ribbon-studios/protontweaks | Steam Proton tweaks NixOS module/overlay flake in `celesrenata/nix-flakes`
+- [ ] https://github.com/numtide/nix-gl-host | OpenGL wrapper for non-NixOS hosts referenced in `celesrenata/nix-flakes`
+- [ ] https://github.com/nix-community/nixGL | OpenGL wrapper overlay referenced in `celesrenata/nix-flakes`
+- [ ] `kde-material-you-colors` (`pkgs.kde-material-you-colors`) | Material You KDE/Qt color generator used outside Plasma in `celesrenata/nix-flakes` (verify upstream repo)
+- [ ] `input-leap` (`pkgs.input-leap`, `--use-ei`) | Wayland libei/EIS KVM switch paired with `clipboard-sync-wayland` in `celesrenata/nix-flakes` (verify upstream repo)
+- [ ] https://www.opencode.net/trialuser/qt6ct | Upstream `qt6ct` repository credited as foundation of `kossLAN/qtengine`
+- [ ] https://github.com/kossLAN/qtengine/wiki/Config-Options | Complete config schema reference for `qtengine` (`theme.*`, `misc.*`)
+- [ ] https://git.outfoxxed.me/outfoxxed/tidyfox | Custom `clang-tidy` plugin used in `kossLAN/qtengine` `shell.nix` and `Justfile`
+- [ ] https://discourse.nixos.org/t/qt-development-environment-on-a-flake-system/23707/5 | NixOS Qt flake devShell environment wrapper pattern referenced in `kossLAN/qtengine/shell.nix`
+- [ ] https://wiki.hypr.land/Hypr-Ecosystem/hyprqt6engine/ | Official config schema and documentation referenced in `hyprwm/hyprqt6engine/README.md`
+- [ ] https://github.com/hyprwm/hyprlang | Lightweight typed config language (`hyprlang`) flake input of `hyprwm/hyprqt6engine`
+- [ ] https://github.com/hyprwm/hyprutils | Shared C++ utility library (`Hyprutils::Path::findConfig`) flake input of `hyprwm/hyprqt6engine`
+- [ ] https://github.com/tinted-theming/home | Base16 styling specification (`styling.md`) referenced in `vogix-design-system/docs/research/sources/MANIFEST.toml`
+- [ ] https://github.com/tinted-theming/base24 | Base24 styling specification (`styling.md`) referenced in `vogix-design-system/docs/research/sources/MANIFEST.toml`
+- [ ] https://github.com/i-am-logger/vogix-design-system/blob/main/docs/conformance/vectors.json | Machine-readable Oklab/gamut/contrast conformance vectors for palette engines
+- [ ] https://github.com/0xERR0R/blocky | Modern Go DNS proxy/ad-blocker with DoH/DoT upstreams referenced via `services.blocky` in `mynixos/my/network/monitoring`
+- [ ] https://github.com/fln/addrwatch | Dual-stack IPv4 ARP / IPv6 NDP address pairing monitor packaged in `mynixos/packages/addrwatch`
+- [ ] https://github.com/OISF/suricata | Signature-based IDS with EVE JSON logging wired into `mynixos/my/network/monitoring`
+- [ ] https://github.com/zeek/zeek | Passive network protocol analysis framework emitting JSON logs in `mynixos/my/network/monitoring`
+- [ ] https://github.com/StevenBlack/hosts | Unified hosts blocklist (ads/malware/fakenews) consumed by Blocky in `mynixos`
+- [ ] https://urlhaus.abuse.ch/downloads/hostfile/ | Abuse.ch URLhaus malicious domain hostfile consumed by Blocky in `mynixos`
+- [ ] https://github.com/google/wuffs | Memory-safe image/compression decoding library (v0.4) vendored by `noctalia-greeter`
+- [ ] https://github.com/libjxl/libjxl | Reference JPEG XL decoder/encoder used for native `.jxl` wallpaper support in `noctalia-greeter`
+- [ ] https://github.com/marzer/tomlplusplus | Header-only C++ TOML parser used in `noctalia-greeter`
+- [ ] https://github.com/nothings/stb | Header-only image resizing (`stb_image_resize2.h`) overridden in `noctalia-greeter/nix/package.nix`
+- [ ] https://gitlab.freedesktop.org/wlroots/wlroots | `wlroots-0.20` compositor library powering `noctalia-greeter-compositor`
+- [ ] https://github.com/evilmartians/lefthook | Fast Go git hooks manager referenced in `noctalia-greeter/lefthook.yml`
+- [x] https://github.com/InioX/matugen-themes | Iteration 19: Shallow cloned (commit `81dbb64`, 2026-11-01) and inspected `README.md`, `post-hook-scripts/gtk-themes-reload.sh`, and templates (`gtk-colors.css`, `kvantum-colors.kvconfig`, `cosmic_theme.ron`, `cosmic_postprocess.py`, `wine.reg`, `steam.css`, `papirus-color`, `terminal-sequences`, `television.toml`)
+- [ ] https://github.com/Aiving/material-colors | Rust Material You color science crate (`hct`, `scheme`, `argb`) powering Matugen
+- [ ] https://github.com/DimitrisMilonopoulos/mitsugen | GNOME Shell Material You theming project referenced in Matugen README
+- [ ] https://iniox.github.io/docs/matugen | Official Matugen documentation (templates, filters, usage)
+- [ ] https://github.com/Senal-D-A-Gunaratna/matugen.nvim | Dedicated Neovim plugin consuming Matugen semantic JSON palette (referenced in `matugen-themes`)
+- [ ] https://github.com/frewacom/pywalfox | Upstream Pywalfox daemon/native host for live Firefox/Thunderbird theme updates (referenced in `matugen-themes`)
+- [ ] https://open-vsx.org/extension/haikalllp/matugen-theme | Matugen Theme extension for VS Code / VSCodium (referenced in `matugen-themes`)
+- [ ] `adwaita-steam-gtk` (AdwSteamGtk) | Skins Steam client via GTK4/libadwaita `--adw-*-rgb` CSS variables (referenced in `matugen-themes/templates/steam.css`; verify upstream repo URL)
+- [ ] `papirus-folders` CLI | Switches Papirus folder icon hues dynamically via Matugen `{{ closest_color }}` (referenced in `matugen-themes/templates/papirus-color`; verify upstream repo URL)
+- [ ] `television` fuzzy finder | Modern TUI fuzzy finder with native TOML themes (`television.toml`, referenced in `matugen-themes`)
+- [ ] `rmpc` (Rust MPD client) | Terminal music player with RON themes and Nix HM example in `matugen-themes/templates/rmpc/nix-hm-example`
+- [x] https://github.com/end-4/google-sans-flex | Iteration 28: Inspected repo contents, `README.md`, `LICENSE` (SIL OFL-1.1), and latest commit (`251aa5a`, 2025-11-18); cross-checked upstream `google/fonts/ofl/googlesansflex/METADATA.pb` (5-axis v5.000 vs mirror's 6-axis `GRAD` build)
+- [ ] https://www.musabase.com/2026/10/install-end-4-hyprland-dotfiles-on-nixos.html | Companion NixOS + end-4 installation and troubleshooting guide referenced in `end4-hyprland-nixos/README.md`
+- [ ] https://github.com/google/fonts | Source of variable fonts `ReadexPro[HEXP,wght].ttf` and `SpaceGrotesk[wght].ttf` fetched directly in `end4-hyprland-nixos/end4.nix`
+- [ ] `material-symbols` (`pkgs.material-symbols`) | Google Material Symbols icon font paired with variable UI sans in `end4-hyprland-nixos` (verify nixpkgs/upstream status)
+- [ ] `songrec` (`pkgs.songrec`) | Open-source Shazam-like audio recognition tool included in `end4-hyprland-nixos` widget dependencies
+- [ ] `ddcutil` (`pkgs.ddcutil`) + `hardware.i2c.enable` | External monitor DDC/CI hardware brightness control wired into `end4-hyprland-nixos`
+- [ ] https://github.com/vicinaehq/numen | Expression/unit calculator backend (`v0.9.0`) bundled as default flake input in `vicinae`
+- [ ] https://github.com/vicinaehq/soulver-cpp | Optional unfree SoulverCore calculator backend flake wrapper in `vicinae`
+- [ ] https://github.com/jkriege2/JKQtPlotter | Source of `jkqtmathtext` LaTeX math renderer fetched and patched by `vicinae/nix/vicinae.nix`
+- [ ] https://github.com/get-glaze/glaze | Fast header-only C++ JSON serialization library linked by `vicinae` (`USE_SYSTEM_GLAZE`)
+- [ ] https://github.com/ggml-org/whisper.cpp | Local speech-to-text dictation engine overridden in `vicinae/nix/vicinae.nix` with `GGML_VULKAN` and bundled `ggml` (no `llama-cpp`)
+- [ ] https://github.com/raycast/extensions | Upstream Raycast TypeScript/React extensions repo consumed via `sparseCheckout` in `vicinae`'s `mkRayCastExtension`
+- [x] https://github.com/LordGrimmauld/run0-sudo-shim | Iteration 22: Shallow cloned (commit `9fa985d`, 2026-07-01, v1.4.2; redirected from `GrimmTheShrimp/run0-sudo-shim`) and inspected `flake.nix`, `README.md`, `Cargo.toml`, `build.rs`, `treefmt.nix`, `src/run0-sudo-shim/{main,common}.rs`, and `src/run0-sudo-shim/sudo/mod.rs`
+- [ ] https://github.com/trifectatechfoundation/sudo-rs | Memory-safe Rust `sudo`/`su` drop-in referenced in `run0-sudo-shim` (`security.sudo-rs.enable`)
+- [ ] `polkit-stdin-agent` (`pkgs.polkit-stdin-agent`) | Non-interactive stdin Polkit agent pinned by `run0-sudo-shim` for `sudo --stdin` compatibility
+- [ ] https://github.com/polkit-org/polkit/pull/533 | Upstream Polkit persistent authentication PR (`polkit >= 127`) conditionally fetched in `run0-sudo-shim/flake.nix`
+- [ ] https://github.com/nix-community/nix-github-actions | `mkGithubMatrix` flake check matrix generator used in `run0-sudo-shim/flake.nix`
+- [x] https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/fonts/fontconfig.nix | Iteration 23: Fetched and read all 676 lines of upstream `nixos/modules/config/fonts/fontconfig.nix` (priorities `00`–`53`, `makeFontsCache`, `local.conf`, `aliases`, `allowBitmaps`/`allowType1`/`useEmbeddedBitmaps`, `subpixel`/`hinting` defaults, AppArmor abstraction wiring, removed `dpi`/`ultimate.*` options)
+- [x] https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/run0.nix | Iteration 32: Fetched upstream `run0.nix` (commit `498aab6`, 2026-06-23) and inspected `enable`, `persistentAuth.{enable,enableRemote}`, `wheelNeedsPassword`, `sudo-shim.{enable,package}`, mutual-exclusion assertions, and `org.freedesktop.systemd1.manage-units` Polkit rule
+- [ ] https://github.com/NixOS/nixpkgs/pull/194594 | Prior-art NixOS fontconfig default-rendering PR cited in `fontconfig.nix`
+- [ ] https://github.com/NixOS/nixpkgs/pull/222236 | Prior-art NixOS fontconfig default-rendering PR cited in `fontconfig.nix`
+- [ ] https://github.com/NixOS/nixpkgs/pull/222689 | Prior-art NixOS fontconfig default-rendering PR cited in `fontconfig.nix`
+- [ ] https://github.com/YaLTeR/niri | Upstream Niri scrollable-tiling Wayland compositor source (`niri-stable`/`niri-unstable` inputs in `niri-flake`, `flake = false`)
+- [ ] https://github.com/Supreeeme/xwayland-satellite | Upstream rootless XWayland integration for Wayland compositors (`xwayland-satellite` inputs in `niri-flake`, `flake = false`)
+- [ ] https://github.com/sodiboo/system/blob/main/personal/niri.mod.nix | Author's reference NixOS Niri configuration linked in `niri-flake/README.md`
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/wayland/niri.nix | Upstream nixpkgs Niri NixOS module (disabled by `niri-flake` via `disabledModules`)
+- [ ] https://github.com/DeterminateSystems/update-flake-lock | Automated GitHub Action for scheduled `flake.lock` PRs used by `niri-flake`
+- [x] https://github.com/noctalia-dev/xdg-desktop-portal-umbriel | Iteration 26: Shallow cloned (commit `5cf67d4`, 2026-12-26, v1.1.0) and inspected `README.md`, `flake.nix`, `nix/package.nix`, `meson_options.txt`, `VERSION`, `src/picker/theme.cpp`, `src/wayland/capture_transform.h`, `tools/sync-lib.sh`, and `protocols/umbriel-output-region-capture-v1.xml`
+- [ ] https://github.com/wlrfx/scenefx | Upstream SceneFX scene graph/renderer hard-forked as `umbrielfx` in `noctalia-dev/umbriel`
+- [ ] https://github.com/noctalia-dev/umbriel/blob/main/docs/user/appearance.md | Umbriel appearance, smooth corners, title bars, and blur configuration reference
+- [ ] https://github.com/noctalia-dev/umbriel/blob/main/docs/user/effects.md | Umbriel GLSL effect presets (`glass`, `liquid-glass`, `audio`, cursor trails) specification
+- [ ] https://github.com/noctalia-dev/umbriel/blob/main/protocols/umbriel-capture-scale-v1.xml | Umbriel protocol for physical-resolution screen capture independent of logical scene geometry
+- [ ] https://github.com/flatpak/xdg-desktop-portal | Upstream XDG desktop portal frontend (v1.22.1+ used with `GlobalShortcuts` v2 and `InputCapture` v2)
+- [ ] https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/blob/main/protocols/umbriel-global-shortcuts-v1.xml | Private Wayland bridge protocol for physical-approval-gated `GlobalShortcuts` v2 registration and chord overrides
+- [ ] https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/blob/main/protocols/umbriel-input-capture-v1.xml | Private Wayland bridge protocol for `InputCapture` v2 EIS handoff, barriers, and persistent grant revocation
+- [ ] https://github.com/sdbus-cpp/sdbus-cpp | Modern C++23 D-Bus library (`sdbus-c++ >= 2.0`, `pkgs.sdbus-cpp_2`) used by `xdg-desktop-portal-umbriel`
+- [ ] https://gitlab.freedesktop.org/libinput/libei | Wayland Emulated Input (`libei`/`libeis`) library used for `InputCapture` v2 EIS forwarding and test receiver helpers
+- [x] https://gitlab.gnome.org/GNOME/glycin | Iteration 29: Shallow cloned (commit `d70bad5`, 2026-12-01, v2.3.0-alpha, Rust 2024 / resolver 3 / MSRV 1.93) and inspected `README.md`, `meson.build`, `meson_options.txt`, `Cargo.toml`, `glycin-core/src/{sandbox,fontconfig,icc}.rs`, `glycin-loaders/glycin-image-rs/Cargo.toml`, and `glycin-loaders/glycin-svg/glycin-svg.conf`
+- [ ] `xdg-terminal-exec` (`pkgs.xdg-terminal-exec`) | Freedesktop default terminal launcher wrapped into Luciole's runtime `PATH` (verify upstream repo)
+- [ ] https://github.com/noctalia-dev/luciole/blob/main/nix/module-checks.nix | NixOS/HM/Hjem module evaluation and config validation checks in `luciole` `flake.nix`
+- [ ] https://github.com/noctalia-dev/luciole/blob/main/docs/user/scripts.md | Custom script extension model replacing embedded plugin systems in Luciole
+- [ ] https://github.com/noctalia-dev/luciole/blob/main/src/ui/palette_file.cpp | 28-role live-reloaded `colors.toml` parser preserving the last valid palette on error
+- [x] https://github.com/googlefonts/googlesans-flex | Iteration 39: Shallow cloned (commit `5d9c9bc`, 2026-12-11, v6.000) and inspected `README.md`, `README_WORKSPACE.md`, `CHANGELOG.md`, `Makefile`, `requirements.in`, `sources/{config.yaml,STAT.yaml,autobase.toml}`, `metadata/METADATA.pb`, and `qa/target_langs.txt`
+- [ ] https://github.com/google/fonts/tree/main/ofl/googlesansflex | Official `google/fonts` OFL directory with `METADATA.pb` (default `opsz=18`, subsets incl. `math`, `symbols`, `latin-ext`, `vietnamese`)
+- [ ] https://crates.io/crates/jxl | Pure-Rust JPEG XL decoder crate (with `all-simd` and `brotli`) used by `glycin-image-rs`
+- [ ] https://crates.io/crates/moxcms | Pure-Rust ICC color management crate (U8/U16/F32, CMYK) used by `glycin-core`
+- [ ] https://crates.io/crates/gufo | Rust image metadata library (EXIF/JPEG/PNG/TIFF/WebP/SVG) used by `glycin-image-rs`
+- [ ] https://crates.io/crates/hayro-jpeg2000 | Pure-Rust JPEG 2000 decoder crate used by `glycin-image-rs`
+- [ ] https://crates.io/crates/zune-jpeg | Fast pure-Rust JPEG decoder crate used by `glycin-image-rs`
+- [ ] https://gitlab.gnome.org/GNOME/glycin/-/blob/main/glycin-thumbnailer/src/main.rs | Standalone sandboxed `glycin-thumbnailer` replacement for legacy thumbnailers
+- [ ] https://github.com/zen-browser/desktop | Upstream Zen Browser source & release tracker backing `zen-browser-flake`
+- [ ] https://github.com/zen-browser/theme-store | Upstream Zen Mods theme store fetched by `zen-browser-flake/hm-module/mods.nix`
+- [ ] https://github.com/CosmoCreeper/Sine | Sine mod manager pinned in `zen-browser-flake/sources.json`
+- [ ] https://github.com/sineorg/bootloader | Sine browser bootloader pinned in `zen-browser-flake/sources.json`
+- [ ] https://github.com/catppuccin/zen-browser | Catppuccin theme for Zen Browser pinned in `zen-browser-flake/sources.json`
+- [ ] https://github.com/yokoffing/Betterfox | Betterfox `user.js` performance/privacy preset pinned in `zen-browser-flake/sources.json`
+- [ ] https://github.com/Arkenfox/user.js | Arkenfox hardened Firefox `user.js` preset pinned in `zen-browser-flake/sources.json`
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/polkit.nix | Upstream NixOS `security.polkit` module referenced for `security.polkit.settings.Polkitd.ExpirationSeconds` in `run0.nix`
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/sudo-rs.nix | Upstream NixOS `security.sudo-rs` module referenced in `run0.nix` mutual-exclusion assertion
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ru/run0-sudo-shim/package.nix | Upstream nixpkgs `pkgs.run0-sudo-shim` packaging consumed by `security.run0.sudo-shim.package`
+- [ ] https://github.com/SenchoPens/fromYaml | Pure-Nix YAML parser flake input used by `SenchoPens/base16.nix` to avoid IFD
+- [ ] https://github.com/Misterio77/nix-colors | Alternative Nix colorscheme library cited in `base16.nix` `slugify` helper
+- [ ] https://github.com/haozeke/base16-zathura | Base16 Zathura template repo (`default.mustache` & `recolor.mustache`) cited in `base16.nix`
+- [ ] https://github.com/tinted-theming/base16-vim | Base16 Vim/Neovim template repo cited in `base16.nix`
+- [ ] https://github.com/josephburnett/jd | `jd` JSON diff/patch tool (`pkgs.jd-diff-patch`) used by `base16.nix` `check-parsed-yaml`
+- [ ] https://github.com/imputnet/helium-linux | Upstream Helium Browser Linux binary releases (`tar.xz` + `.asc` GPG signatures) packaged by `cjavad/nixpille-helium`
+- [ ] https://helium.computer/ | Official Helium Browser homepage (privacy-focused Chromium fork using `services.helium.imput.net/ext` CWS proxy)
+- [ ] https://github.com/DeterminateSystems/nix-installer-action | GitHub Action for Nix installation used in `nixpille-helium` daily update CI
+- [ ] https://github.com/DeterminateSystems/magic-nix-cache-action | GitHub Action for CI Nix store caching used in `nixpille-helium` daily update CI
+- [x] https://github.com/lassekongo83/adw-colors | Iteration 36: Shallow cloned (commit `389dff2`, 2026-03-15) and inspected `README.md`, `docs/{HOWTO_CREATE,HOWTO_INSTALL}.md`, `themes/README.md`, `scripts/{parse-sass,install,functions}.sh`, `scripts/accent-color-change/accent-color-change.sh`, `src/sass/abstracts/{_functions,_mixins,_settings}.scss`, and `src/sass/adw-nord/{_defaults,gtk3-dark,gtk4-dark}.scss`
+- [ ] https://github.com/eylles/adw-gtk2-colorizer | GTK2 companion colorizer referenced in `adw-gtk3` README
+- [ ] https://github.com/dp0sk/adw-gimp3 | Libadwaita theme for GIMP 3 referenced in `adw-gtk3` README
+- [ ] https://github.com/nukusaba/Libadwaita-KDE/ | Libadwaita port for KDE referenced in `adw-gtk3` README
+- [ ] https://github.com/GabePoel/KvLibadwaita | Kvantum Libadwaita theme referenced in `adw-gtk3` README
+- [x] https://github.com/rafaelmardojai/thunderbird-gnome-theme | Iteration 40: Shallow cloned (commit `c61b897`, 2026-04-03) and inspected `README.md`, `configuration/user.js`, `userChrome.css`, `userContent.css`, `theme/gnome-theme.css`, `theme/parts/variables.css`, `theme/colors/{light,dark,dark-maia}.css`, `theme/icons/gen_icons_css.py`, and `scripts/{install,auto-install}.sh`
+- [ ] https://github.com/tkashkin/Adwaita-for-Steam | Adwaita skin for Steam referenced in `adw-gtk3` README
+- [ ] https://github.com/piousdeer/vscode-adwaita | Adwaita theme for VS Code referenced in `adw-gtk3` README
+- [ ] https://github.com/ricewind012/discord-gnome-theme | Adwaita/GNOME theme for Discord referenced in `adw-gtk3` README
+- [ ] https://github.com/birneee/obsidian-adwaita-theme | Adwaita theme for Obsidian referenced in `adw-gtk3` README
+- [ ] https://github.com/claymorwan/catppuccin/tree/main/adw | Community `adw-catppuccin` theme following the `adw-colors` GTK3/GTK4 named-color override architecture
+- [ ] https://gitlab.gnome.org/GNOME/libadwaita/-/blob/main/src/stylesheet/_colors.scss | Upstream canonical libadwaita GTK4 named-color and CSS variable reference cited in `adw-colors` docs
+- [ ] https://tinted-theming.github.io/studio/ | Tinted Studio live browser previewer for `base16`/`base24`/`tinted8` schemes (`#url=` raw YAML links from `studio-preview.yml`)
+- [ ] https://tinted-theming.github.io/tinted-gallery/ | Official Tinted Theming gallery for previewing `base16`/`base24` colorschemes
+- [ ] `@primer/primitives` (npm v11.10.0) | GitHub's upstream design token package driving `tinted-theming/schemes` automated GitHub scheme generation (verify upstream repo URL)
+- [ ] `tinted8` styling-spec `0.2.0` | Emerging three-layer (`palette`/`syntax`/`ui`) successor to base16/base24 in `tinted-theming/schemes/tinted8` (verify upstream spec repo URL)
+- [ ] https://gitlab.gnome.org/GNOME/adwaita-icon-theme | Upstream GNOME Adwaita symbolic icon source consumed by `firefox-gnome-theme/theme/icons/gen_icons_css.py`
+- [ ] https://gitlab.gnome.org/Teams/Design/icon-development-kit-www | Extra GNOME symbolic icons kit consumed by `firefox-gnome-theme/theme/icons/gen_icons_css.py`
+- [ ] https://flathub.org/apps/dev.qwery.AddWater | Companion GUI installer/updater for `firefox-gnome-theme` (verify upstream repo URL)
+- [ ] `Adaptive Tab Bar Colour` Firefox extension | Supported natively via `gnomeTheme.extensions.adaptiveTabBarColour` using `oklab`/`oklch` `color-mix()` in `firefox-gnome-theme` (verify upstream repo URL)
+- [ ] https://github.com/googlefonts/fontc | Rust font compiler invoked by `gftools builder --experimental-fontc` in `googlesans-flex` (`fontc>=0.6.0` for metrics linking)
+- [ ] https://github.com/googlefonts/fontspector | Rust successor to FontBakery used for source and TTF QA checks in `googlesans-flex/Makefile`
+- [ ] https://github.com/googlefonts/shaperglot | Language coverage verification CLI run against `qa/target_langs.txt` in `googlesans-flex/Makefile`
+- [ ] `autobase-cli` (Rust vertical metrics optimizer) | Invoked via `cargo install autobase-cli` with `sources/autobase.toml` in `googlesans-flex/Makefile` (verify upstream repo URL)
+- [ ] https://gitlab.gnome.org/World/design/icon-library/-/blob/master/update-icons.py | GNOME Icon Library icon bundling script cited as inspiration in `thunderbird-gnome-theme/theme/icons/gen_icons_css.py`
+- [ ] `Betterbird` (`eu.betterbird.Betterbird`) | Soft-fork of Thunderbird supported in `thunderbird-gnome-theme/scripts/auto-install.sh` (verify upstream repo URL and nixpkgs packaging)
+- [ ] GAP: Wayland screen locker for Umbriel/Noctalia (verify `gtklock`/`swaylock-effects`/`hyprlock`/Noctalia-native lock availability, NixOS module, security) | Iter 83 architecture gap
+- [ ] GAP: Wayland idle daemon (verify `swayidle`/`hypridle`/`stasis` options, systemd user integration, NixOS module) | Iter 83 architecture gap
+- [ ] GAP: Wayland clipboard manager (verify `cliphist`/`wl-clipboard`/`clipse` + secure persistence policy) | Iter 83 architecture gap
+- [ ] GAP: Wayland screenshot/annotation tool (verify `grim`+`slurp`/`satty`/`swappy`/`watershot`) | Iter 83 architecture gap
+- [ ] GAP: Wayland screen recording (verify `wl-screenrec`/`wf-recorder`/`gpu-screen-recorder` + portals) | Iter 83 architecture gap
+- [ ] GAP: Wi-Fi backend choice (verify `NetworkManager` vs `iwd` vs `systemd-networkd` for laptop roaming, NixOS options) | Iter 83 architecture gap
+- [ ] GAP: Firewall policy (verify stock `networking.firewall`/nftables defaults vs `nixos-fw`/`firewalld` absence; declarative rules) | Iter 83 architecture gap
+- [ ] GAP: Bluetooth stack (verify `hardware.bluetooth`+BlueZ, `blueman`/CLI-only, power/profile settings) | Iter 83 architecture gap
+- [ ] GAP: Intel iGPU + NVIDIA RTX 3050 hybrid graphics (verify `hardware.graphics`, PRIME offload/sync, NVIDIA open module, VAAPI/NVDEC, Wayland env) | Iter 83 architecture gap
+- [ ] GAP: Laptop power/thermals (verify `power-profiles-daemon` vs `auto-cpufreq`/TLP conflicts, `thermald`, `upower`) | Iter 83 architecture gap
+- [ ] GAP: Video player (verify `mpv`/`celluloid`/`haruna` + hw accel + Wayland) | Iter 83 architecture gap
+- [ ] GAP: Kernel/scheduler policy (verify stock kernel vs `linux-cachyos`/SCX `scx_*` schedulers; NixOS options/cachix) | Iter 83 architecture gap
+- [ ] https://wiki.nixos.org/wiki/NVIDIA | Verify PRIME offload/sync/reverseSync setup for Intel+NVIDIA laptop (bus ID discovery via lspci, `hardware.nvidia.prime.*`, offloadCmd). Relevant to RTX 3050 GA107 hybrid.
+- [ ] https://github.com/elFarto/nvidia-vaapi-driver | VA-API backend for NVIDIA; verify compatibility with Wayland/Umbriel + Firefox/Chromium and whether to prefer intel-media-driver (iHD) for Raptor Lake iGPU decode.
+- [ ] https://download.nvidia.com/XFree86/Linux-x86_64/README/dynamicpowermanagement.html | NVIDIA RTD3/power management docs; verify `hardware.nvidia.powerManagement.finegrained` + PRIME offload interaction for laptop battery use.
