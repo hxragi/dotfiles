@@ -62,12 +62,7 @@
         plugins = [
           {
             name = "hydro";
-            src = pkgs.runCommand "hydro-no-git-error" { } ''
-              cp -r ${pkgs.fishPlugins.hydro.src} $out
-              chmod -R u+w $out
-              substituteInPlace $out/conf.d/hydro.fish \
-                --replace-quiet "command git" "command -sq git; and command git"
-            '';
+            src = pkgs.fishPlugins.hydro.src;
           }
         ];
       };
