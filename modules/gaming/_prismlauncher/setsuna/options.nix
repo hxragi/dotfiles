@@ -65,7 +65,10 @@ let
   gameplay = {
     lang = "en_us";
     lastServer = "";
-    resourcePacks = [ ];
+    resourcePacks = [
+      "vanilla"
+      "file/noctarine-resourcepack.zip"
+    ];
     incompatibleResourcePacks = [ ];
     autoJump = false;
     rotateWithMinecart = false;
