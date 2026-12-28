@@ -1,5 +1,4 @@
-local icons_base =
-  "https://raw.githubusercontent.com/hxragi/dotfiles/main/modules/programs/_neovim/cord-icons/"
+local icons_base = "https://raw.githubusercontent.com/hxragi/dotfiles/main/modules/programs/_neovim/cord-icons/"
 
 local function vague(name)
   return { icon = icons_base .. name .. ".png" }
@@ -12,7 +11,7 @@ require("cord").setup({
   },
   idle = { enabled = false },
   display = {
-    theme = "void",
+    theme = "default",
     flavor = "dark",
   },
   assets = {
