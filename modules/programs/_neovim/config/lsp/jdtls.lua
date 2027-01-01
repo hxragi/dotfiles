@@ -18,7 +18,7 @@ return {
   end,
   filetypes = { "java" },
   root_markers = {
-    { ".project", "src" },
+    ".project",
     { "build.gradle", "build.gradle.kts", "pom.xml" },
     { "settings.gradle", "settings.gradle.kts", ".git" },
   },
