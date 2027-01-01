@@ -4,8 +4,8 @@ map({ "n", "v", "i" }, "<F1>", "<Nop>", { desc = "Disable accidental help" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
 -- Oil file explorer
-map("n", "-", "<cmd>Oil --float<CR>", { desc = "Open Oil file explorer" })
-map("n", "<leader>e", "<cmd>Oil --float<CR>", { desc = "Open Oil file explorer" })
+map("n", "-", "<cmd>Oil<CR>", { desc = "Open Oil file explorer" })
+map("n", "<leader>e", "<cmd>Oil<CR>", { desc = "Open Oil file explorer" })
 
 -- Snacks picker
 map("n", "<leader>ff", function()
