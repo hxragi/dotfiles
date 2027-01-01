@@ -31,7 +31,9 @@ let
 
           if status is-interactive
               set fish_greeting ""
+              set -g fish_history fish
               type -q direnv; and direnv hook fish | source
+              type -q zoxide; and zoxide init fish --cmd cd | source
           end
 
           function take --description "Create directory and enter it"
