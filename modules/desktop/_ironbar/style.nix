@@ -24,6 +24,12 @@ in
       font-size: ${toString fontSize}px;
     }
 
+    window,
+    .background {
+      background-color: @bg;
+      color: @fg;
+    }
+
     box,
     button,
     label,
