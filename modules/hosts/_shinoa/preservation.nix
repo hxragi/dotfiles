@@ -78,6 +78,7 @@
           ".local/share/PrismLauncher/instances"
           ".local/share/PrismLauncher/libraries"
           ".local/share/Steam"
+          ".local/share/Terraria"
           ".local/share/battlenet"
           ".local/share/cargo"
           ".local/share/containers/storage"
