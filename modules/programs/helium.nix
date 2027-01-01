@@ -84,9 +84,17 @@ in
           }'
 
           if [ -f "$prefs" ]; then
-            tmp="$(mktemp)"
+            if ${lib.getExe' pkgs.procps "pgrep"} -x helium >/dev/null 2>&1; then
+              exit 0
+            fi
+            tmp="$(mktemp "$prefs.XXXXXX")"
             if ${lib.getExe pkgs.jq} -c --argjson desired "$desired" '. * $desired' "$prefs" > "$tmp"; then
-              mv "$tmp" "$prefs"
+              if ! ${lib.getExe' pkgs.diffutils "cmp"} -s "$tmp" "$prefs"; then
+                chmod --reference="$prefs" "$tmp"
+                mv "$tmp" "$prefs"
+              else
+                rm -f "$tmp"
+              fi
             else
               rm -f "$tmp"
             fi
